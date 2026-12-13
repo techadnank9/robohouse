@@ -1,0 +1,108 @@
+{
+  "run_id": "g1_walk-g1_walk-rl_walk_0.5-20261213-125811",
+  "suite": {
+    "name": "g1_walk",
+    "path": "suites/g1_walk.yaml",
+    "sha256": "fdd30ca5eee090e8f47268c1ece1d35f8293871be7a8db1ba16545adc275bc10",
+    "n_tasks": 5,
+    "trials_per_task": 3
+  },
+  "adapter": {
+    "name": "g1_walk",
+    "sim": "mujoco",
+    "sim_version": "4.1.0",
+    "robot": "unitree_g1 12-dof (unitree_rl_gym)",
+    "model_sha256": "747ede40aa726b7352bae8353e95d0d0f908cec2257a27cbd78bc6e5a2d5a314",
+    "fixed_dt": 0.02,
+    "physics_dt": 0.002,
+    "torch_version": "2.15.0",
+    "torch_threads": 1,
+    "enhanced_determinism": "MuJoCo + single-thread torch CPU, same machine",
+    "controller": "rl_walk_0.5",
+    "controller_checksum": "motion.pt sha256 cf668f75b90d1abf",
+    "controller_note": "Unitree pretrained RL walking policy, commanded vx=0.5 m/s",
+    "adapter_kwargs": {
+      "controller": "rl_walk_0.5",
+      "capture_video": true,
+      "video_dir": null,
+      "fps": 25,
+      "width": 480,
+      "height": 270
+    }
+  },
+  "robot": "unitree_g1 12-dof (unitree_rl_gym)",
+  "controller": "rl_walk_0.5",
+  "controller_checksum": "motion.pt sha256 cf668f75b90d1abf",
+  "physics": {
+    "fixed_dt": 0.02,
+    "solver_iterations": null,
+    "enhanced_determinism": "MuJoCo + single-thread torch CPU, same machine"
+  },
+  "seeds": {
+    "base_seed": 0,
+    "trials_per_task": 3,
+    "derivation": "hbench.types.trial_seed(base_seed, task_index, trial_index)",
+    "per_task": {
+      "walk_flat": [
+        0,
+        1,
+        2
+      ],
+      "curb_step": [
+        10007,
+        10008,
+        10009
+      ],
+      "ramp_traverse": [
+        20014,
+        20015,
+        20016
+      ],
+      "step_field": [
+        30021,
+        30022,
+        30023
+      ],
+      "walk_push": [
+        40028,
+        40029,
+        40030
+      ]
+    }
+  },
+  "git": {
+    "commit": "5537a8b16ade387546a6503c651d2450b6b40c86",
+    "dirty": true
+  },
+  "platform": {
+    "os": "Darwin 27.0.0",
+    "machine": "arm64",
+    "cpu": "Apple M2",
+    "gpu": "Apple arm64 integrated",
+    "python": "3.12.13"
+  },
+  "packages": {
+    "hbench": "0.1.0",
+    "pyyaml": "6.0.4",
+    "numpy": "2.5.5",
+    "torch": "2.15.0"
+  },
+  "started_at": "2026-12-13T20:58:11+00:00",
+  "ended_at": "2026-12-13T21:00:02+00:00",
+  "command": [
+    "hbench",
+    "run",
+    "--suite",
+    "suites/g1_walk.yaml",
+    "--adapter",
+    "g1_walk",
+    "--trials",
+    "3",
+    "--adapter-arg",
+    "capture_video=true",
+    "--out",
+    "examples/g1_walk_videos",
+    "-q"
+  ],
+  "determinism_note": "Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift."
+}

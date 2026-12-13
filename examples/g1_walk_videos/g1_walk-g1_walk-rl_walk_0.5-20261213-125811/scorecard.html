@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanoid benchmark — g1_walk</title><style>
+:root{color-scheme:light}body{background:#f5f4ef;color:#20262a;font:15px Georgia,serif;margin:0}
+main{max-width:1120px;margin:36px auto;padding:36px;background:#fff;border-top:5px solid #243b48}
+h1{font-size:30px;margin-bottom:8px}h2{font-size:21px;margin-top:32px;border-bottom:1px solid #89969d;padding-bottom:8px}
+p{line-height:1.6}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:12px monospace;color:#52606a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th{text-align:left;background:#eef1f2}
+th,td{padding:10px 8px;border-bottom:1px solid #d9dfe1;vertical-align:top}td,code,pre,.number{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge,.tag{display:inline-block;padding:4px 8px;border:1px solid;border-radius:2px;font:12px monospace}
+.green{color:#166334;background:#edf8ef}.red{color:#982a27;background:#fff0ee}.grey{color:#596169;background:#f0f1f2}
+.tag{color:#735113;background:#fff8e6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5f5;padding:16px}
+.scroll{overflow-x:auto}svg{width:100%;height:auto}summary{cursor:pointer;padding:12px 0}footer{border-top:2px solid #243b48;margin-top:36px}a{color:#214e70}
+@media(max-width:700px){main{margin:0;padding:18px}th,td{padding:7px}}@media print{main{margin:0;padding:0}details{display:block}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}</style></head><body><main><p class="eyebrow">HBENCH / laboratory test report</p><h1>Humanoid benchmark — g1_walk</h1><p>Robot: unitree_g1 12-dof (unitree_rl_gym) · Controller: rl_walk_0.5 · Suite: g1_walk · Run: g1_walk-g1_walk-rl_walk_0.5-20261213-125811 · Date: 2026-12-13T20:58:11+00:00</p><span class="badge green">15/15 reproduced exactly (n=15)</span><h2>Overall score</h2><p class="number">93.3% [mean Wilson bounds 39.2%, 98.8%] (n=5 measured tasks; n=15 trials; n=5 planned tasks)</p><p>Scores are unweighted means of measured task success rates; unrun tasks are excluded. Aggregate brackets are means of task Wilson bounds, not a confidence interval for the aggregate. Task intervals are Wilson 95% CIs. Times use successful trials only; IQR shows Q1–Q3 (linear interpolation).</p><h2>Task success rates</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 295" role="img" aria-label="Task success rates with Wilson 95% confidence intervals"><text x="0" y="24" font-size="13" font-family="monospace">walk_flat</text><rect x="240" y="10" width="300" height="18" fill="#edf0f1"/><rect x="240" y="10" width="300.0" height="18" fill="#78949e"/><path d="M 371.5481758652947 19 H 540.0 M 371.5481758652947 13 V 25 M 540.0 13 V 25" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="24" font-family="monospace" font-size="12">100.0% [43.8%, 100.0%] (n=3)</text><text x="0" y="76" font-size="13" font-family="monospace">curb_step</text><rect x="240" y="62" width="300" height="18" fill="#edf0f1"/><rect x="240" y="62" width="300.0" height="18" fill="#78949e"/><path d="M 371.5481758652947 71 H 540.0 M 371.5481758652947 65 V 77 M 540.0 65 V 77" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="76" font-family="monospace" font-size="12">100.0% [43.8%, 100.0%] (n=3)</text><text x="0" y="128" font-size="13" font-family="monospace">ramp_traverse</text><rect x="240" y="114" width="300" height="18" fill="#edf0f1"/><rect x="240" y="114" width="300.0" height="18" fill="#78949e"/><path d="M 371.5481758652947 123 H 540.0 M 371.5481758652947 117 V 129 M 540.0 117 V 129" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="128" font-family="monospace" font-size="12">100.0% [43.8%, 100.0%] (n=3)</text><text x="0" y="180" font-size="13" font-family="monospace">step_field</text><rect x="240" y="166" width="300" height="18" fill="#edf0f1"/><rect x="240" y="166" width="200.0" height="18" fill="#78949e"/><path d="M 302.29648653794635 175 H 521.5529054171518 M 302.29648653794635 169 V 181 M 521.5529054171518 169 V 181" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="180" font-family="monospace" font-size="12">66.7% [20.8%, 93.9%] (n=3)</text><text x="0" y="232" font-size="13" font-family="monospace">walk_push</text><rect x="240" y="218" width="300" height="18" fill="#edf0f1"/><rect x="240" y="218" width="300.0" height="18" fill="#78949e"/><path d="M 371.5481758652947 227 H 540.0 M 371.5481758652947 221 V 233 M 540.0 221 V 233" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="232" font-family="monospace" font-size="12">100.0% [43.8%, 100.0%] (n=3)</text></svg><h2>mobility</h2><p class="number">93.3% [mean Wilson bounds 39.2%, 98.8%] (n=5 measured tasks; n=15 trials; n=5 planned tasks)</p><div class="scroll"><table><thead><tr><th>Task</th><th>n</th><th>Success rate [95% CI]</th><th>Median time, seconds (IQR)</th><th>Falls/trial</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>walk_flat</td><td>n=3</td><td>100.0% [43.8%, 100.0%] (n=3)</td><td>6.66 (6.65–6.66; n=3)</td><td>0.00 (n=3)</td><td>hbench control task (not in NIST list)</td><td>provisional</td></tr><tr><td>curb_step</td><td>n=3</td><td>100.0% [43.8%, 100.0%] (n=3)</td><td>6.92 (6.84–7.09; n=3)</td><td>0.00 (n=3)</td><td>https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark</td><td>provisional</td></tr><tr><td>ramp_traverse</td><td>n=3</td><td>100.0% [43.8%, 100.0%] (n=3)</td><td>11.16 (10.20–12.42; n=3)</td><td>0.00 (n=3)</td><td>https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark</td><td>provisional</td></tr><tr><td>step_field</td><td>n=3</td><td>66.7% [20.8%, 93.9%] (n=3)</td><td>7.01 (7.00–7.01; n=2)</td><td>0.33 (n=3)</td><td>https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark</td><td>provisional</td></tr><tr><td>walk_push</td><td>n=3</td><td>100.0% [43.8%, 100.0%] (n=3)</td><td>7.12 (7.00–7.12; n=3)</td><td>0.00 (n=3)</td><td>hbench (disturbance rejection while walking; not in NIST list)</td><td>provisional</td></tr></tbody></table></div><h2>Failure breakdown</h2><div class="scroll"><table><thead><tr><th>Failure reason</th><th>Count</th></tr></thead><tbody><tr><td>fall</td><td>1 (n=15 trials)</td></tr></tbody></table></div><h2>Trial videos</h2><p>Sim recordings next to this file in videos/ (showing 1 failures and 2 passes of n=15 recorded trials).</p><div class="gallery"><figure class="trace"><video src="videos/step_field_seed30021.mp4" controls muted loop playsinline preload="metadata" width="480"></video><figcaption>step_field · seed 30021 · FAIL: fall</figcaption></figure><figure class="trace"><video src="videos/walk_flat_seed0.mp4" controls muted loop playsinline preload="metadata" width="480"></video><figcaption>walk_flat · seed 0 · PASS</figcaption></figure><figure class="trace"><video src="videos/walk_flat_seed1.mp4" controls muted loop playsinline preload="metadata" width="480"></video><figcaption>walk_flat · seed 1 · PASS</figcaption></figure></div><details><summary>Per-trial observations (n=15)</summary><div class="scroll"><table><thead><tr><th>Task</th><th>Seed (n=1/trial)</th><th>Success (n=1)</th><th>Reason</th><th>Time, seconds</th><th>State hash</th><th>Video</th></tr></thead><tbody><tr><td>walk_flat</td><td>0</td><td>true</td><td>—</td><td>6.66 (n=1)</td><td>f22a1b780c8f</td><td><a href="videos/walk_flat_seed0.mp4">videos/walk_flat_seed0.mp4</a></td></tr><tr><td>walk_flat</td><td>1</td><td>true</td><td>—</td><td>6.64 (n=1)</td><td>9a37a48e7950</td><td><a href="videos/walk_flat_seed1.mp4">videos/walk_flat_seed1.mp4</a></td></tr><tr><td>walk_flat</td><td>2</td><td>true</td><td>—</td><td>6.66 (n=1)</td><td>0313f124dcab</td><td><a href="videos/walk_flat_seed2.mp4">videos/walk_flat_seed2.mp4</a></td></tr><tr><td>curb_step</td><td>10007</td><td>true</td><td>—</td><td>6.76 (n=1)</td><td>7b0868835f61</td><td><a href="videos/curb_step_seed10007.mp4">videos/curb_step_seed10007.mp4</a></td></tr><tr><td>curb_step</td><td>10008</td><td>true</td><td>—</td><td>6.92 (n=1)</td><td>647c7c75c3d5</td><td><a href="videos/curb_step_seed10008.mp4">videos/curb_step_seed10008.mp4</a></td></tr><tr><td>curb_step</td><td>10009</td><td>true</td><td>—</td><td>7.26 (n=1)</td><td>7101585123b2</td><td><a href="videos/curb_step_seed10009.mp4">videos/curb_step_seed10009.mp4</a></td></tr><tr><td>ramp_traverse</td><td>20014</td><td>true</td><td>—</td><td>13.68 (n=1)</td><td>2d3ab3112929</td><td><a href="videos/ramp_traverse_seed20014.mp4">videos/ramp_traverse_seed20014.mp4</a></td></tr><tr><td>ramp_traverse</td><td>20015</td><td>true</td><td>—</td><td>9.24 (n=1)</td><td>505ef5caed98</td><td><a href="videos/ramp_traverse_seed20015.mp4">videos/ramp_traverse_seed20015.mp4</a></td></tr><tr><td>ramp_traverse</td><td>20016</td><td>true</td><td>—</td><td>11.16 (n=1)</td><td>906711072d92</td><td><a href="videos/ramp_traverse_seed20016.mp4">videos/ramp_traverse_seed20016.mp4</a></td></tr><tr><td>step_field</td><td>30021</td><td>false</td><td>fall</td><td>11.90 (n=1)</td><td>bdb97049adef</td><td><a href="videos/step_field_seed30021.mp4">videos/step_field_seed30021.mp4</a></td></tr><tr><td>step_field</td><td>30022</td><td>true</td><td>—</td><td>7.02 (n=1)</td><td>a270bda2a4ef</td><td><a href="videos/step_field_seed30022.mp4">videos/step_field_seed30022.mp4</a></td></tr><tr><td>step_field</td><td>30023</td><td>true</td><td>—</td><td>7.00 (n=1)</td><td>94b05ab9462c</td><td><a href="videos/step_field_seed30023.mp4">videos/step_field_seed30023.mp4</a></td></tr><tr><td>walk_push</td><td>40028</td><td>true</td><td>—</td><td>7.12 (n=1)</td><td>c453e15fcd47</td><td><a href="videos/walk_push_seed40028.mp4">videos/walk_push_seed40028.mp4</a></td></tr><tr><td>walk_push</td><td>40029</td><td>true</td><td>—</td><td>7.12 (n=1)</td><td>4074ec689bd2</td><td><a href="videos/walk_push_seed40029.mp4">videos/walk_push_seed40029.mp4</a></td></tr><tr><td>walk_push</td><td>40030</td><td>true</td><td>—</td><td>6.88 (n=1)</td><td>cd978556e744</td><td><a href="videos/walk_push_seed40030.mp4">videos/walk_push_seed40030.mp4</a></td></tr></tbody></table></div></details><footer><h2>Regenerate</h2><pre>hbench run --suite suites/g1_walk.yaml --adapter g1_walk --trials 3 --adapter-arg capture_video=true --out examples/g1_walk_videos -q</pre><details><summary>Full manifest JSON</summary><pre>{
+  &quot;run_id&quot;: &quot;g1_walk-g1_walk-rl_walk_0.5-20261213-125811&quot;,
+  &quot;suite&quot;: {
+    &quot;name&quot;: &quot;g1_walk&quot;,
+    &quot;path&quot;: &quot;suites/g1_walk.yaml&quot;,
+    &quot;sha256&quot;: &quot;fdd30ca5eee090e8f47268c1ece1d35f8293871be7a8db1ba16545adc275bc10&quot;,
+    &quot;n_tasks&quot;: 5,
+    &quot;trials_per_task&quot;: 3
+  },
+  &quot;adapter&quot;: {
+    &quot;name&quot;: &quot;g1_walk&quot;,
+    &quot;sim&quot;: &quot;mujoco&quot;,
+    &quot;sim_version&quot;: &quot;4.1.0&quot;,
+    &quot;robot&quot;: &quot;unitree_g1 12-dof (unitree_rl_gym)&quot;,
+    &quot;model_sha256&quot;: &quot;747ede40aa726b7352bae8353e95d0d0f908cec2257a27cbd78bc6e5a2d5a314&quot;,
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;physics_dt&quot;: 0.002,
+    &quot;torch_version&quot;: &quot;2.15.0&quot;,
+    &quot;torch_threads&quot;: 1,
+    &quot;enhanced_determinism&quot;: &quot;MuJoCo + single-thread torch CPU, same machine&quot;,
+    &quot;controller&quot;: &quot;rl_walk_0.5&quot;,
+    &quot;controller_checksum&quot;: &quot;motion.pt sha256 cf668f75b90d1abf&quot;,
+    &quot;controller_note&quot;: &quot;Unitree pretrained RL walking policy, commanded vx=0.5 m/s&quot;,
+    &quot;adapter_kwargs&quot;: {
+      &quot;controller&quot;: &quot;rl_walk_0.5&quot;,
+      &quot;capture_video&quot;: true,
+      &quot;video_dir&quot;: null,
+      &quot;fps&quot;: 25,
+      &quot;width&quot;: 480,
+      &quot;height&quot;: 270
+    }
+  },
+  &quot;robot&quot;: &quot;unitree_g1 12-dof (unitree_rl_gym)&quot;,
+  &quot;controller&quot;: &quot;rl_walk_0.5&quot;,
+  &quot;controller_checksum&quot;: &quot;motion.pt sha256 cf668f75b90d1abf&quot;,
+  &quot;physics&quot;: {
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;solver_iterations&quot;: null,
+    &quot;enhanced_determinism&quot;: &quot;MuJoCo + single-thread torch CPU, same machine&quot;
+  },
+  &quot;seeds&quot;: {
+    &quot;base_seed&quot;: 0,
+    &quot;trials_per_task&quot;: 3,
+    &quot;derivation&quot;: &quot;hbench.types.trial_seed(base_seed, task_index, trial_index)&quot;,
+    &quot;per_task&quot;: {
+      &quot;walk_flat&quot;: [
+        0,
+        1,
+        2
+      ],
+      &quot;curb_step&quot;: [
+        10007,
+        10008,
+        10009
+      ],
+      &quot;ramp_traverse&quot;: [
+        20014,
+        20015,
+        20016
+      ],
+      &quot;step_field&quot;: [
+        30021,
+        30022,
+        30023
+      ],
+      &quot;walk_push&quot;: [
+        40028,
+        40029,
+        40030
+      ]
+    }
+  },
+  &quot;git&quot;: {
+    &quot;commit&quot;: &quot;5537a8b16ade387546a6503c651d2450b6b40c86&quot;,
+    &quot;dirty&quot;: true
+  },
+  &quot;platform&quot;: {
+    &quot;os&quot;: &quot;Darwin 27.0.0&quot;,
+    &quot;machine&quot;: &quot;arm64&quot;,
+    &quot;cpu&quot;: &quot;Apple M2&quot;,
+    &quot;gpu&quot;: &quot;Apple arm64 integrated&quot;,
+    &quot;python&quot;: &quot;3.12.13&quot;
+  },
+  &quot;packages&quot;: {
+    &quot;hbench&quot;: &quot;0.1.0&quot;,
+    &quot;pyyaml&quot;: &quot;6.0.4&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;,
+    &quot;torch&quot;: &quot;2.15.0&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-13T20:58:11+00:00&quot;,
+  &quot;ended_at&quot;: &quot;2026-12-13T21:00:02+00:00&quot;,
+  &quot;command&quot;: [
+    &quot;hbench&quot;,
+    &quot;run&quot;,
+    &quot;--suite&quot;,
+    &quot;suites/g1_walk.yaml&quot;,
+    &quot;--adapter&quot;,
+    &quot;g1_walk&quot;,
+    &quot;--trials&quot;,
+    &quot;3&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;capture_video=true&quot;,
+    &quot;--out&quot;,
+    &quot;examples/g1_walk_videos&quot;,
+    &quot;-q&quot;
+  ],
+  &quot;determinism_note&quot;: &quot;Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.&quot;
+}</pre></details></footer></main></body></html>

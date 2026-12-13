@@ -5,3 +5,4 @@ results/*/videos/
 .pytest_cache/
 .codex-logs/
 third_party/
+site/
