@@ -10,10 +10,10 @@
 | 0:10 | Step 1: Unity drawer run | "This drawer was built in the Unity Editor and exported by Unity's Kinema. Physics runs in MuJoCo, the policy was trained with Kinema's PPO, and hbench runs seeded trials. Then verify reruns every seed: 3 of 3 reproduced exactly." |
 | 0:30 | Step 2–3: G1 walking + verify | "Same harness, a different robot: Unitree's own walking policy on seeded curbs, ramps, step fields and pushes. Fifteen trials, all reproduced exactly." |
 | 0:45 | Step 4: drift caught | "If a sim is not deterministic, verify catches it. Today it also caught a real concurrency bug in our own harness." |
-| 1:00 | Step 5: paired table | "Same seeds for both controllers, so we can use a paired test. Strong vs weak on the Unity drawer: 50 out of 50 vs 9 out of 50, p of about 10 to the minus 12. The lever latch passes 45 of 50 even for the weak policy, which tells us that task is too easy. That's the benchmark doing its job." |
+| 1:00 | Step 5: paired table | "Same seeds for both controllers, so we can use a paired test. Strong vs weak on the Unity drawer: 50 out of 50 vs 0 out of 50. On the Unitree G1 arm, 50 vs 38, and the test still separates them, p under 0.001. The Panda lever passes 46 of 50 even for the weak policy, so that task is too easy. And reviewing trials caught a drawer you could open without its handle; we withdrew those results and fixed the scene. That's the benchmark doing its job." |
 | 1:20 | Site: curb curve | "Difficulty curves find the edge: this policy clears curbs below 3.8 centimetres and none above 5.5. And a faster walking command clears curbs better, which only the paired test detects." |
 | 1:35 | Step 6: latency | "Latency before and after: ONNX makes inference 5.5 times faster with identical actions, but physics is 96% of the loop, so we report both honestly. Both clear 50 Hz by 26 times." |
-| 1:50 | Site / close | "1,275 real-physics trials, every one reproduced. Simulation only, thresholds marked provisional. Drop in the official NIST arena export and it runs the same way." |
+| 1:50 | Site / close | "1,875 real-physics trials, every one reproduced. Simulation only, thresholds marked provisional. Drop in the official NIST arena export and it runs the same way." |
 
 Backup if anything breaks live: open the results site and `examples/*/scorecard.html` (committed, offline, no network needed).
 

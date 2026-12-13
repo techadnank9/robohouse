@@ -1,4 +1,4 @@
-# Unity -> Kinema -> hbench: Kaushik's Unity scenes (nist_arena/), exported with Kinema's exporter.
+# Unity -> Kinema -> hbench, Panda arm, Kaushik's v2 exports (nist_arena/). Policies trained locally (runs/ gitignored).
 suite: kinema_nist_unity_weak
 trials_per_task: 50
 base_seed: 11
@@ -13,10 +13,10 @@ tasks:
   success: kinema_success
   source: Unity-authored scene exported with Kinema (hbench-built, not the official arena)
   provisional: true
-  description: Pull the drawer bar 0.20 m out and hold (Unity-built scene exported by Kinema; NIST "Open drawers" proxy)
+  description: 'Pull the drawer by its bar 0.20 m out and hold (v2: panel shrouded so the bar is the only way to open it)'
   params:
     task_spec: nist_arena/drawer/task.yaml
-    run_dir: runs/unity_drawer_weak
+    run_dir: runs/v2_drawer_it25
     threshold_source: provisional (hbench)
 - id: lever_latch
   category: manipulation
@@ -25,8 +25,8 @@ tasks:
   success: kinema_success
   source: Unity-authored scene exported with Kinema (hbench-built, not the official arena)
   provisional: true
-  description: Press the spring-return lever to 40 deg and hold (Unity-built scene exported by Kinema; NIST arena lever latch proxy)
+  description: Press the spring-return lever to 40 deg and hold
   params:
     task_spec: nist_arena/lever_latch/task.yaml
-    run_dir: runs/unity_lever_latch_weak
+    run_dir: runs/v2_lever_latch_it25
     threshold_source: provisional (hbench)

@@ -1,0 +1,32 @@
+# Unity -> Kinema -> hbench, Unitree G1 (braced torso, right arm), Kaushik's G1 exports. Weak = 100 iterations (25 gives 0/50).
+suite: kinema_nist_g1_weak
+trials_per_task: 50
+base_seed: 42
+robot: unitree_g1 (Kinema, mujoco_menagerie)
+controller: rlkit_ppo_100iters
+fixed_dt: 0.02
+tasks:
+- id: drawer_g1
+  category: manipulation
+  scene: standin_drawer_g1
+  timeout_s: 6.0
+  success: kinema_success
+  source: Unity-authored scene exported with Kinema (hbench-built, not the official arena)
+  provisional: true
+  description: 'Unitree G1, right arm, torso braced: pull the drawer bar out and hold'
+  params:
+    task_spec: nist_arena/drawer_g1/task.yaml
+    run_dir: runs/v5_drawer_g1_it100
+    threshold_source: provisional (hbench)
+- id: lever_latch_g1
+  category: manipulation
+  scene: standin_lever_g1
+  timeout_s: 5.0
+  success: kinema_success
+  source: Unity-authored scene exported with Kinema (hbench-built, not the official arena)
+  provisional: true
+  description: 'Unitree G1, right arm, torso braced: press the lever and hold'
+  params:
+    task_spec: nist_arena/lever_latch_g1/task.yaml
+    run_dir: runs/v5_lever_latch_g1_it100
+    threshold_source: provisional (hbench)

@@ -8,7 +8,7 @@ OUT="results/demo"
 say() { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }
 latest() { echo "$OUT/$(ls -t "$OUT" | head -1)"; }
 
-if [ -x third_party/kinema/kinema-modules/.venv-kinema/bin/python ] && [ -d third_party/kinema/kinema-modules/runs/unity_drawer_strong ]; then
+if [ -x third_party/kinema/kinema-modules/.venv-kinema/bin/python ] && [ -d third_party/kinema/kinema-modules/runs/v2_drawer_strong ]; then
   say "1. Unity -> Kinema -> hbench: a drawer authored in the Unity Editor, exported by Kinema, run in MuJoCo (3 seeded trials)"
   $H run --suite suites/kinema_nist_unity.yaml --adapter kinema --only drawer --trials 3 --out "$OUT" --no-report
   KIN=$(latest)
@@ -31,6 +31,8 @@ $H verify "$(latest)" --adapter-arg drift=true | grep -E "reproduced" || true
 say "5. Strong vs weak controller on the same seeds (paired exact McNemar), from the committed 50-trial runs"
 UA=$(ls -d examples/kinema_nist_unity/kinema_nist_unity-* | head -1); UB=$(ls -d examples/kinema_nist_unity/*weak* | head -1)
 $H power --runs "$UA" "$UB" | grep -E "^\| (Task|drawer|lever)"
+GA=$(ls -d examples/kinema_nist_g1/kinema_nist_g1-* | head -1); GB=$(ls -d examples/kinema_nist_g1/kinema_nist_g1_weak-* | head -1)
+$H power --runs "$GA" "$GB" | grep -E "^\| (drawer|lever)"
 A=$(ls -d examples/g1_walk/*rl_walk_0.5* | head -1); B=$(ls -d examples/g1_walk/*rl_walk_0.8* | head -1)
 $H power --runs "$A" "$B" | grep -E "^\| curb"
 

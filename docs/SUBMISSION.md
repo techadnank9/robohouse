@@ -30,15 +30,16 @@ Humanoid capability is reported as demo videos and single success rates, with no
 1. **Unitree G1 walking**, Unitree's own pretrained policy (unmodified), 40 seeded trials per task:
    - **Capability edge:** curbs 100% below 3.8 cm and 0% above 5.5 cm; ramps 100% up to 9.3°; lateral shoves survived up to about 190 N.
    - **Same seeds, paired test:** a faster walking command clears curbs better, 28/40 vs 19/40, paired p = 0.004. The unpaired test (p = 0.07) misses it.
-2. **Unity → Kinema → hbench**, Panda arm, strong vs weak PPO, 50 seeded trials each:
-   - drawer: 50/50 vs 9/50 (p = 9e-13);
-   - lever latch: 50/50 vs 45/50 (p = 0.06, too easy to separate controllers: a benchmark-design finding);
-   - stand-in cabinet 50/50 vs 2/50, door 49/50 vs 0/50.
+2. **Unity → Kinema → hbench**, strong vs undertrained PPO, 50 seeded trials each, paired exact McNemar:
+   - Panda arm: drawer 50/50 vs 0/50 (p = 2e-15); lever latch 50/50 vs 46/50 (p = 0.13, too easy to separate controllers: a benchmark-design finding).
+   - Unitree G1 humanoid (right arm, torso braced): drawer 50/50 vs 38/50 (p = 5e-4); lever latch 50/50 vs 0/50 (p = 2e-15). Dose-response across 500 / 100 / 25 iterations / no action: drawer 50 / 39 / 0 / 0, lever 50 / 0 / 0 / 0.
+   - Stand-in cabinet 50/50 vs 2/50, door 49/50 vs 0/50.
+   - Review caught an exploit: version 1 of the drawer could be opened without its bar (fingers wedged behind the panel). We withdrew those results and fixed the scene (v2), which is exactly why a benchmark needs inspectable trials.
 3. **Latency:**
    - Policy inference: 0.0333 ms in PyTorch vs 0.0061 ms in ONNX Runtime (5.5×), with actions matching to 1.9e-06.
    - The control loop gains only 3.7%, because physics is 96% of each tick. Both clear the required 50 Hz by 26×.
    - hbench's `--workers 4` runs trials 1.66× faster with identical hashes.
-4. **Reproducibility:** 1,275 real-physics trials across all committed runs, every one reproduced exactly on rerun.
+4. **Reproducibility:** 1,875 real-physics trials across all committed runs, every one reproduced exactly on rerun.
 
 ## Why it matters beyond the demo
 - **Results that can be checked:** any lab can publish a results file (suite, seeds, manifest, hashes) that others rerun and check.
@@ -47,6 +48,7 @@ Humanoid capability is reported as demo videos and single success rates, with no
 
 ## Honest limits
 - **Simulation only.** No result here is a claim about a physical robot.
+- **G1 manipulation is braced:** the G1 tasks hold the torso in a static brace (no balance controller), so they test arm manipulation, not loco-manipulation; peak wrist speed is unrealistic (> 5 m/s).
 - **Our thresholds:** all thresholds and terrain ranges are ours and marked provisional; NIST publishes the task list, not pass criteria.
 - **Not the official arena:** the Unity scenes are ours. The official Ultimate Bots NIST arena was not available to us in time.
 - **Determinism is local:** it holds per machine and build; `verify` flags runs on a different OS or CPU.

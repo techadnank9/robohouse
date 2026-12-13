@@ -19,6 +19,27 @@ Scores are unweighted means of measured task success rates; unrun tasks are excl
 | 3 | rl_walk_0.5 / unitree_g1 12-dof (unitree_rl_gym) | 79.0% | 200/200 reproduced exactly (n=200) | mujoco / g1_walk | 747ede40aa72 / not recorded | 200 | 2026-12-13T21:27:34+00:00 | not assessed | 47.5% [32.9%, 62.5%] (n=40) provisional | 87.5% [73.9%, 94.5%] (n=40) provisional | 82.5% [68.0%, 91.3%] (n=40) provisional | 100.0% [91.2%, 100.0%] (n=40) provisional | 77.5% [62.5%, 87.7%] (n=40) provisional | [scorecard](../examples/g1_walk/g1_walk-g1_walk-rl_walk_0.5-20261213-132734/scorecard.html) |
 
 
+## kinema_nist_g1
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | drawer_g1 | lever_latch_g1 | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | rlkit_policy / panda | 100.0% | 100/100 reproduced exactly (n=100) | kinema / kinema | not recorded / not recorded | 100 | 2026-12-13T23:27:03+00:00 | not assessed (single run) | 100.0% [92.9%, 100.0%] (n=50) provisional | 100.0% [92.9%, 100.0%] (n=50) provisional | [scorecard](../examples/kinema_nist_g1/kinema_nist_g1-kinema-rlkit_policy-20261213-152703/scorecard.html) |
+
+
+## kinema_nist_g1_standin
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | drawer_g1_it100 | drawer_g1_it25 | drawer_g1_strong | drawer_g1_zero | lever_latch_g1_it100 | lever_latch_g1_it25 | lever_latch_g1_strong | lever_latch_g1_zero | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | rlkit_policy / panda | 34.8% | 400/400 reproduced exactly (n=400) | kinema / kinema | not recorded / not recorded | 400 | 2026-12-13T23:30:14+00:00 | not assessed (single run) | 78.0% [64.8%, 87.2%] (n=50) provisional | 0.0% [0.0%, 7.1%] (n=50) provisional | 100.0% [92.9%, 100.0%] (n=50) provisional | 0.0% [0.0%, 7.1%] (n=50) provisional | 0.0% [0.0%, 7.1%] (n=50) provisional | 0.0% [0.0%, 7.1%] (n=50) provisional | 100.0% [92.9%, 100.0%] (n=50) provisional | 0.0% [0.0%, 7.1%] (n=50) provisional | [scorecard](../examples/kinema_nist_g1/kinema_nist_g1_standin-kinema-rlkit_policy-20261213-153014/scorecard.html) |
+
+
+## kinema_nist_g1_weak
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | drawer_g1 | lever_latch_g1 | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | rlkit_policy / panda | 38.0% | 100/100 reproduced exactly (n=100) | kinema / kinema | not recorded / not recorded | 100 | 2026-12-13T23:28:08+00:00 | not assessed (single run) | 76.0% [62.6%, 85.7%] (n=50) provisional | 0.0% [0.0%, 7.1%] (n=50) provisional | [scorecard](../examples/kinema_nist_g1/kinema_nist_g1_weak-kinema-rlkit_policy-20261213-152808/scorecard.html) |
+
+
 ## kinema_nist_standin
 
 | Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | cabinet | door | drawer | lever_latch | Run scorecard |
@@ -37,14 +58,14 @@ Scores are unweighted means of measured task success rates; unrun tasks are excl
 
 | Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | drawer | lever_latch | Run scorecard |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | rlkit_policy / panda | 100.0% | 100/100 reproduced exactly (n=100) | kinema / kinema | not recorded / not recorded | 100 | 2026-12-13T22:23:49+00:00 | not assessed (single run) | 100.0% [92.9%, 100.0%] (n=50) provisional | 100.0% [92.9%, 100.0%] (n=50) provisional | [scorecard](../examples/kinema_nist_unity/kinema_nist_unity-kinema-rlkit_policy-20261213-142349/scorecard.html) |
+| 1 | rlkit_policy / panda | 100.0% | 100/100 reproduced exactly (n=100) | kinema / kinema | not recorded / not recorded | 100 | 2026-12-13T23:20:18+00:00 | not assessed (single run) | 100.0% [92.9%, 100.0%] (n=50) provisional | 100.0% [92.9%, 100.0%] (n=50) provisional | [scorecard](../examples/kinema_nist_unity/kinema_nist_unity-kinema-rlkit_policy-20261213-152018/scorecard.html) |
 
 
 ## kinema_nist_unity_weak
 
 | Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | drawer | lever_latch | Run scorecard |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | rlkit_policy / panda | 54.0% | 100/100 reproduced exactly (n=100) | kinema / kinema | not recorded / not recorded | 100 | 2026-12-13T22:24:18+00:00 | not assessed (single run) | 18.0% [9.8%, 30.8%] (n=50) provisional | 90.0% [78.6%, 95.7%] (n=50) provisional | [scorecard](../examples/kinema_nist_unity/kinema_nist_unity_weak-kinema-rlkit_policy-20261213-142418/scorecard.html) |
+| 1 | rlkit_policy / panda | 46.0% | 100/100 reproduced exactly (n=100) | kinema / kinema | not recorded / not recorded | 100 | 2026-12-13T23:21:04+00:00 | not assessed (single run) | 0.0% [0.0%, 7.1%] (n=50) provisional | 92.0% [81.2%, 96.8%] (n=50) provisional | [scorecard](../examples/kinema_nist_unity/kinema_nist_unity_weak-kinema-rlkit_policy-20261213-152104/scorecard.html) |
 
 
 ## kinema_tutorial

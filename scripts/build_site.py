@@ -122,7 +122,7 @@ def main():
         links.append(f"<li><a href='{escape(str(rel))}/scorecard.html'>{escape(man['run_id'])}</a> <small>{escape(man['adapter']['name'])} · {badge}</small></li>")
     # Unity -> Kinema -> hbench (Kaushik's Unity exports) and the stand-in arena, computed from trials
     def arena_rows(folder, label_note):
-        strong = [p for p in (EX / folder).glob("*/") if "weak" not in p.name and (p / "trials.jsonl").exists()]
+        strong = [p for p in (EX / folder).glob("*/") if "weak" not in p.name and "standin-" not in p.name.replace("nist_standin", "") and (p / "trials.jsonl").exists()]
         weak = [p for p in (EX / folder).glob("*/") if "weak" in p.name and (p / "trials.jsonl").exists()]
         if not strong or not weak:
             return ""
@@ -136,7 +136,7 @@ def main():
                        f"<td class='{'hit' if pv < 0.05 else ''}'>p={pv:.2g}<small>{oa} seeds only strong passed, {ob} only weak</small></td></tr>")
         return "".join(out)
     unity_rows = arena_rows("kinema_nist_unity", "Unity scene, Kinema export")
-    standin_rows = arena_rows("kinema_nist_standin", "MuJoCo stand-in")
+    standin_rows = arena_rows("kinema_nist_g1", "Unitree G1, Unity scene") + arena_rows("kinema_nist_standin", "MuJoCo stand-in")
     lat = json.loads((ROOT / "docs/latency_reach.json").read_text()) if (ROOT / "docs/latency_reach.json").exists() else None
     lat_html = ""
     if lat:
@@ -216,7 +216,7 @@ code{{background:var(--pane);padding:2px 6px;border-radius:4px;overflow-wrap:any
 <div class="scroll"><table><thead><tr><th>Task (NIST proxy)</th><th>rl_walk_0.5 [95% CI]</th><th>rl_walk_0.8 [95% CI]</th><th>Paired exact McNemar</th></tr></thead><tbody>{rows}</tbody></table></div>
 
 <h2>Unity → Kinema → hbench: NIST-style manipulation</h2>
-<p>Drawer and lever latch authored in the Unity Editor and exported with Unity's Kinema exporter (our scenes, not the official NIST arena), plus a MuJoCo stand-in for cabinet and door. Panda arm; a strong PPO policy vs a 25-iteration one, 50 seeded trials each, same seeds.</p>
+<p>Drawer and lever latch authored in the Unity Editor and exported with Unity's Kinema exporter (our scenes, not the official NIST arena), for a Panda arm and for the Unitree G1's right arm (torso braced), plus a MuJoCo stand-in for cabinet and door. A strong PPO policy vs an undertrained one (25 iterations; 100 for G1), 50 seeded trials each, same seeds.</p>
 <div class="scroll"><table><thead><tr><th>Task</th><th>Strong [95% CI]</th><th>Weak [95% CI]</th><th>Paired exact McNemar</th></tr></thead><tbody>{unity_rows}{standin_rows}</tbody></table></div>
 <p class="note">A task where both pass (lever latch) does not separate controllers: its threshold is too easy from the arm's start pose. All thresholds are ours (provisional).</p>
 

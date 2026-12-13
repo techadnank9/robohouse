@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanoid benchmark — kinema_nist_unity</title><style>
+:root{color-scheme:light}body{background:#f5f4ef;color:#20262a;font:15px Georgia,serif;margin:0}
+main{max-width:1120px;margin:36px auto;padding:36px;background:#fff;border-top:5px solid #243b48}
+h1{font-size:30px;margin-bottom:8px}h2{font-size:21px;margin-top:32px;border-bottom:1px solid #89969d;padding-bottom:8px}
+p{line-height:1.6}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:12px monospace;color:#52606a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th{text-align:left;background:#eef1f2}
+th,td{padding:10px 8px;border-bottom:1px solid #d9dfe1;vertical-align:top}td,code,pre,.number{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge,.tag{display:inline-block;padding:4px 8px;border:1px solid;border-radius:2px;font:12px monospace}
+.green{color:#166334;background:#edf8ef}.red{color:#982a27;background:#fff0ee}.grey{color:#596169;background:#f0f1f2}
+.tag{color:#735113;background:#fff8e6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5f5;padding:16px}
+.scroll{overflow-x:auto}svg{width:100%;height:auto}summary{cursor:pointer;padding:12px 0}footer{border-top:2px solid #243b48;margin-top:36px}a{color:#214e70}
+@media(max-width:700px){main{margin:0;padding:18px}th,td{padding:7px}}@media print{main{margin:0;padding:0}details{display:block}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}</style></head><body><main><p class="eyebrow">HBENCH / laboratory test report</p><h1>Humanoid benchmark — kinema_nist_unity</h1><p>Robot: panda · Controller: rlkit_policy · Suite: kinema_nist_unity · Run: kinema_nist_unity-kinema-rlkit_policy-20261213-152018 · Date: 2026-12-13T23:20:18+00:00</p><span class="badge green">100/100 reproduced exactly (n=100)</span><h2>Overall score</h2><p class="number">100.0% [mean Wilson bounds 92.9%, 100.0%] (n=2 measured tasks; n=100 trials; n=2 planned tasks)</p><p>Scores are unweighted means of measured task success rates; unrun tasks are excluded. Aggregate brackets are means of task Wilson bounds, not a confidence interval for the aggregate. Task intervals are Wilson 95% CIs. Times use successful trials only; IQR shows Q1–Q3 (linear interpolation).</p><h2>Task success rates</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 139" role="img" aria-label="Task success rates with Wilson 95% confidence intervals"><text x="0" y="24" font-size="13" font-family="monospace">drawer</text><rect x="240" y="10" width="300" height="18" fill="#edf0f1"/><rect x="240" y="10" width="300.0" height="18" fill="#78949e"/><path d="M 518.5949897477044 19 H 540.0 M 518.5949897477044 13 V 25 M 540.0 13 V 25" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="24" font-family="monospace" font-size="12">100.0% [92.9%, 100.0%] (n=50)</text><text x="0" y="76" font-size="13" font-family="monospace">lever_latch</text><rect x="240" y="62" width="300" height="18" fill="#edf0f1"/><rect x="240" y="62" width="300.0" height="18" fill="#78949e"/><path d="M 518.5949897477044 71 H 540.0 M 518.5949897477044 65 V 77 M 540.0 65 V 77" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="76" font-family="monospace" font-size="12">100.0% [92.9%, 100.0%] (n=50)</text></svg><h2>manipulation</h2><p class="number">100.0% [mean Wilson bounds 92.9%, 100.0%] (n=2 measured tasks; n=100 trials; n=2 planned tasks)</p><div class="scroll"><table><thead><tr><th>Task</th><th>n</th><th>Success rate [95% CI]</th><th>Median time, seconds (IQR)</th><th>Falls/trial</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>drawer</td><td>n=50</td><td>100.0% [92.9%, 100.0%] (n=50)</td><td>0.50 (0.48–0.58; n=50)</td><td>0.00 (n=50)</td><td>Unity-authored scene exported with Kinema (hbench-built, not the official arena)</td><td>provisional</td></tr><tr><td>lever_latch</td><td>n=50</td><td>100.0% [92.9%, 100.0%] (n=50)</td><td>0.29 (0.28–0.30; n=50)</td><td>0.00 (n=50)</td><td>Unity-authored scene exported with Kinema (hbench-built, not the official arena)</td><td>provisional</td></tr></tbody></table></div><h2>Failure breakdown</h2><p>No failures (n=100 trials).</p><h2>Latency and throughput</h2><p>Wall-clock timing on the machine in the manifest, measured per control tick. Timing varies run to run and is never compared by verify.</p><table><thead><tr><th>Task</th><th>Policy ms/tick (mean)</th><th>Physics ms/tick</th><th>Control Hz achievable</th><th>Real-time factor</th><th>Trials</th></tr></thead><tbody><tr><td>drawer</td><td>0.330 (p99 max 3.384)</td><td>5.636</td><td>187 vs 50.0 required</td><td>3.7×</td><td>n=50</td></tr><tr><td>lever_latch</td><td>0.609 (p99 max 14.654)</td><td>7.296</td><td>148 vs 50.0 required</td><td>3.0×</td><td>n=50</td></tr></tbody></table><p class="number">Run throughput: 2.661 trials/s with 4 worker(s), 100 trials in 37.577 s.</p><details><summary>Per-trial observations (n=100)</summary><div class="scroll"><table><thead><tr><th>Task</th><th>Seed (n=1/trial)</th><th>Success (n=1)</th><th>Reason</th><th>Time, seconds</th><th>State hash</th><th>Video</th></tr></thead><tbody><tr><td>drawer</td><td>11000036</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>3e1402262828</td><td><a href="videos/drawer_003.svg">videos/drawer_003.svg</a></td></tr><tr><td>drawer</td><td>11000037</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>49a7b865d80c</td><td><a href="videos/drawer_004.svg">videos/drawer_004.svg</a></td></tr><tr><td>drawer</td><td>11000038</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>c04fa4770dc9</td><td><a href="videos/drawer_005.svg">videos/drawer_005.svg</a></td></tr><tr><td>drawer</td><td>11000034</td><td>true</td><td>—</td><td>0.60 (n=1)</td><td>9d6211b7c133</td><td><a href="videos/drawer_001.svg">videos/drawer_001.svg</a></td></tr><tr><td>drawer</td><td>11000039</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>d16ba9dd8c45</td><td><a href="videos/drawer_006.svg">videos/drawer_006.svg</a></td></tr><tr><td>drawer</td><td>11000035</td><td>true</td><td>—</td><td>0.50 (n=1)</td><td>f0d5e9ef1b1f</td><td><a href="videos/drawer_002.svg">videos/drawer_002.svg</a></td></tr><tr><td>drawer</td><td>11000033</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>30d242a7b73e</td><td><a href="videos/drawer_000.svg">videos/drawer_000.svg</a></td></tr><tr><td>drawer</td><td>11000040</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>bcba4a6352b5</td><td><a href="videos/drawer_007.svg">videos/drawer_007.svg</a></td></tr><tr><td>drawer</td><td>11000041</td><td>true</td><td>—</td><td>0.78 (n=1)</td><td>7eb0158c8f0e</td><td><a href="videos/drawer_008.svg">videos/drawer_008.svg</a></td></tr><tr><td>drawer</td><td>11000043</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>183da58fc009</td><td><a href="videos/drawer_010.svg">videos/drawer_010.svg</a></td></tr><tr><td>drawer</td><td>11000044</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>b9c305bfc830</td><td><a href="videos/drawer_011.svg">videos/drawer_011.svg</a></td></tr><tr><td>drawer</td><td>11000042</td><td>true</td><td>—</td><td>1.10 (n=1)</td><td>23a46d74ca7e</td><td><a href="videos/drawer_009.svg">videos/drawer_009.svg</a></td></tr><tr><td>drawer</td><td>11000047</td><td>true</td><td>—</td><td>0.80 (n=1)</td><td>26f0da9e4be7</td><td><a href="videos/drawer_014.svg">videos/drawer_014.svg</a></td></tr><tr><td>drawer</td><td>11000046</td><td>true</td><td>—</td><td>0.50 (n=1)</td><td>c4183a1ab40b</td><td><a href="videos/drawer_013.svg">videos/drawer_013.svg</a></td></tr><tr><td>drawer</td><td>11000045</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>e921160ebf58</td><td><a href="videos/drawer_012.svg">videos/drawer_012.svg</a></td></tr><tr><td>drawer</td><td>11000048</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>c1716ac84291</td><td><a href="videos/drawer_015.svg">videos/drawer_015.svg</a></td></tr><tr><td>drawer</td><td>11000049</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>829873aa05fd</td><td><a href="videos/drawer_016.svg">videos/drawer_016.svg</a></td></tr><tr><td>drawer</td><td>11000050</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>92974d3ee19b</td><td><a href="videos/drawer_017.svg">videos/drawer_017.svg</a></td></tr><tr><td>drawer</td><td>11000051</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>3db7e4b30a73</td><td><a href="videos/drawer_018.svg">videos/drawer_018.svg</a></td></tr><tr><td>drawer</td><td>11000052</td><td>true</td><td>—</td><td>0.50 (n=1)</td><td>c1c15e75ec50</td><td><a href="videos/drawer_019.svg">videos/drawer_019.svg</a></td></tr><tr><td>drawer</td><td>11000055</td><td>true</td><td>—</td><td>0.76 (n=1)</td><td>1697762c75bd</td><td><a href="videos/drawer_022.svg">videos/drawer_022.svg</a></td></tr><tr><td>drawer</td><td>11000054</td><td>true</td><td>—</td><td>0.78 (n=1)</td><td>ca7f86954328</td><td><a href="videos/drawer_021.svg">videos/drawer_021.svg</a></td></tr><tr><td>drawer</td><td>11000053</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>84bac22d78c5</td><td><a href="videos/drawer_020.svg">videos/drawer_020.svg</a></td></tr><tr><td>drawer</td><td>11000056</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>7c6a61ce2a1e</td><td><a href="videos/drawer_023.svg">videos/drawer_023.svg</a></td></tr><tr><td>drawer</td><td>11000059</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>c2512306ddac</td><td><a href="videos/drawer_026.svg">videos/drawer_026.svg</a></td></tr><tr><td>drawer</td><td>11000057</td><td>true</td><td>—</td><td>0.68 (n=1)</td><td>2acc20605549</td><td><a href="videos/drawer_024.svg">videos/drawer_024.svg</a></td></tr><tr><td>drawer</td><td>11000060</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>10ebadcd5cc4</td><td><a href="videos/drawer_027.svg">videos/drawer_027.svg</a></td></tr><tr><td>drawer</td><td>11000058</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>e7bf21f988f6</td><td><a href="videos/drawer_025.svg">videos/drawer_025.svg</a></td></tr><tr><td>drawer</td><td>11000061</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>8f727233017a</td><td><a href="videos/drawer_028.svg">videos/drawer_028.svg</a></td></tr><tr><td>drawer</td><td>11000062</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>800de69e44e1</td><td><a href="videos/drawer_029.svg">videos/drawer_029.svg</a></td></tr><tr><td>drawer</td><td>11000063</td><td>true</td><td>—</td><td>0.88 (n=1)</td><td>465a23941785</td><td><a href="videos/drawer_030.svg">videos/drawer_030.svg</a></td></tr><tr><td>drawer</td><td>11000064</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>78aef3fe2b9c</td><td><a href="videos/drawer_031.svg">videos/drawer_031.svg</a></td></tr><tr><td>drawer</td><td>11000066</td><td>true</td><td>—</td><td>0.60 (n=1)</td><td>271d5521dda4</td><td><a href="videos/drawer_033.svg">videos/drawer_033.svg</a></td></tr><tr><td>drawer</td><td>11000065</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>6765ae4282e4</td><td><a href="videos/drawer_032.svg">videos/drawer_032.svg</a></td></tr><tr><td>drawer</td><td>11000067</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>c302c4feb0ea</td><td><a href="videos/drawer_034.svg">videos/drawer_034.svg</a></td></tr><tr><td>drawer</td><td>11000069</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>4a63a16c076f</td><td><a href="videos/drawer_036.svg">videos/drawer_036.svg</a></td></tr><tr><td>drawer</td><td>11000070</td><td>true</td><td>—</td><td>0.94 (n=1)</td><td>e6804ad5a319</td><td><a href="videos/drawer_037.svg">videos/drawer_037.svg</a></td></tr><tr><td>drawer</td><td>11000068</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>21de4ffbadb4</td><td><a href="videos/drawer_035.svg">videos/drawer_035.svg</a></td></tr><tr><td>drawer</td><td>11000071</td><td>true</td><td>—</td><td>0.70 (n=1)</td><td>7da3545fc314</td><td><a href="videos/drawer_038.svg">videos/drawer_038.svg</a></td></tr><tr><td>drawer</td><td>11000072</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>a15eee09ee29</td><td><a href="videos/drawer_039.svg">videos/drawer_039.svg</a></td></tr><tr><td>drawer</td><td>11000074</td><td>true</td><td>—</td><td>0.50 (n=1)</td><td>7a443d3f37df</td><td><a href="videos/drawer_041.svg">videos/drawer_041.svg</a></td></tr><tr><td>drawer</td><td>11000073</td><td>true</td><td>—</td><td>0.46 (n=1)</td><td>00b156c431d7</td><td><a href="videos/drawer_040.svg">videos/drawer_040.svg</a></td></tr><tr><td>drawer</td><td>11000075</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>bd17d239021f</td><td><a href="videos/drawer_042.svg">videos/drawer_042.svg</a></td></tr><tr><td>drawer</td><td>11000076</td><td>true</td><td>—</td><td>0.50 (n=1)</td><td>8ad5bc2d1108</td><td><a href="videos/drawer_043.svg">videos/drawer_043.svg</a></td></tr><tr><td>drawer</td><td>11000077</td><td>true</td><td>—</td><td>0.50 (n=1)</td><td>9c7b01ab90d9</td><td><a href="videos/drawer_044.svg">videos/drawer_044.svg</a></td></tr><tr><td>drawer</td><td>11000078</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>1c5235fce740</td><td><a href="videos/drawer_045.svg">videos/drawer_045.svg</a></td></tr><tr><td>drawer</td><td>11000080</td><td>true</td><td>—</td><td>0.48 (n=1)</td><td>ca2d1e3a3e35</td><td><a href="videos/drawer_047.svg">videos/drawer_047.svg</a></td></tr><tr><td>drawer</td><td>11000079</td><td>true</td><td>—</td><td>0.64 (n=1)</td><td>e6225e4a11a4</td><td><a href="videos/drawer_046.svg">videos/drawer_046.svg</a></td></tr><tr><td>drawer</td><td>11000081</td><td>true</td><td>—</td><td>0.52 (n=1)</td><td>230fb88cc00f</td><td><a href="videos/drawer_048.svg">videos/drawer_048.svg</a></td></tr><tr><td>drawer</td><td>11000082</td><td>true</td><td>—</td><td>0.74 (n=1)</td><td>bae9938d1abf</td><td><a href="videos/drawer_049.svg">videos/drawer_049.svg</a></td></tr><tr><td>lever_latch</td><td>11010040</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>82d05bdf4193</td><td><a href="videos/lever_latch_000.svg">videos/lever_latch_000.svg</a></td></tr><tr><td>lever_latch</td><td>11010041</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>5fded9276873</td><td><a href="videos/lever_latch_001.svg">videos/lever_latch_001.svg</a></td></tr><tr><td>lever_latch</td><td>11010042</td><td>true</td><td>—</td><td>0.26 (n=1)</td><td>7ff5986a2fcf</td><td><a href="videos/lever_latch_002.svg">videos/lever_latch_002.svg</a></td></tr><tr><td>lever_latch</td><td>11010045</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>e3c9a946b3b2</td><td><a href="videos/lever_latch_005.svg">videos/lever_latch_005.svg</a></td></tr><tr><td>lever_latch</td><td>11010044</td><td>true</td><td>—</td><td>0.36 (n=1)</td><td>5e85181a0f96</td><td><a href="videos/lever_latch_004.svg">videos/lever_latch_004.svg</a></td></tr><tr><td>lever_latch</td><td>11010043</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>633fbc5573e3</td><td><a href="videos/lever_latch_003.svg">videos/lever_latch_003.svg</a></td></tr><tr><td>lever_latch</td><td>11010046</td><td>true</td><td>—</td><td>0.32 (n=1)</td><td>5d8e9fdf2bc1</td><td><a href="videos/lever_latch_006.svg">videos/lever_latch_006.svg</a></td></tr><tr><td>lever_latch</td><td>11010047</td><td>true</td><td>—</td><td>0.32 (n=1)</td><td>8d580cf229c2</td><td><a href="videos/lever_latch_007.svg">videos/lever_latch_007.svg</a></td></tr><tr><td>lever_latch</td><td>11010048</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>f9329faa1a4c</td><td><a href="videos/lever_latch_008.svg">videos/lever_latch_008.svg</a></td></tr><tr><td>lever_latch</td><td>11010050</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>50bc4c4bc012</td><td><a href="videos/lever_latch_010.svg">videos/lever_latch_010.svg</a></td></tr><tr><td>lever_latch</td><td>11010049</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>694fe4c745b1</td><td><a href="videos/lever_latch_009.svg">videos/lever_latch_009.svg</a></td></tr><tr><td>lever_latch</td><td>11010053</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>626e5c146b3e</td><td><a href="videos/lever_latch_013.svg">videos/lever_latch_013.svg</a></td></tr><tr><td>lever_latch</td><td>11010054</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>7991c178125a</td><td><a href="videos/lever_latch_014.svg">videos/lever_latch_014.svg</a></td></tr><tr><td>lever_latch</td><td>11010052</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>fff5cb2eb5ff</td><td><a href="videos/lever_latch_012.svg">videos/lever_latch_012.svg</a></td></tr><tr><td>lever_latch</td><td>11010051</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>89f5558a2a81</td><td><a href="videos/lever_latch_011.svg">videos/lever_latch_011.svg</a></td></tr><tr><td>lever_latch</td><td>11010055</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>45d8d239dcc6</td><td><a href="videos/lever_latch_015.svg">videos/lever_latch_015.svg</a></td></tr><tr><td>lever_latch</td><td>11010056</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>5f485cd598bd</td><td><a href="videos/lever_latch_016.svg">videos/lever_latch_016.svg</a></td></tr><tr><td>lever_latch</td><td>11010057</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>aa42c4b06776</td><td><a href="videos/lever_latch_017.svg">videos/lever_latch_017.svg</a></td></tr><tr><td>lever_latch</td><td>11010058</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>3ec37812057a</td><td><a href="videos/lever_latch_018.svg">videos/lever_latch_018.svg</a></td></tr><tr><td>lever_latch</td><td>11010059</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>502750c97543</td><td><a href="videos/lever_latch_019.svg">videos/lever_latch_019.svg</a></td></tr><tr><td>lever_latch</td><td>11010060</td><td>true</td><td>—</td><td>0.32 (n=1)</td><td>a824457896f0</td><td><a href="videos/lever_latch_020.svg">videos/lever_latch_020.svg</a></td></tr><tr><td>lever_latch</td><td>11010062</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>77daff0d26c8</td><td><a href="videos/lever_latch_022.svg">videos/lever_latch_022.svg</a></td></tr><tr><td>lever_latch</td><td>11010061</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>52ab7b4f726f</td><td><a href="videos/lever_latch_021.svg">videos/lever_latch_021.svg</a></td></tr><tr><td>lever_latch</td><td>11010063</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>c5d5bdd8cfcb</td><td><a href="videos/lever_latch_023.svg">videos/lever_latch_023.svg</a></td></tr><tr><td>lever_latch</td><td>11010064</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>ca1971183eae</td><td><a href="videos/lever_latch_024.svg">videos/lever_latch_024.svg</a></td></tr><tr><td>lever_latch</td><td>11010065</td><td>true</td><td>—</td><td>0.32 (n=1)</td><td>5a5b7fb4ec67</td><td><a href="videos/lever_latch_025.svg">videos/lever_latch_025.svg</a></td></tr><tr><td>lever_latch</td><td>11010066</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>3d7a4fa63bbd</td><td><a href="videos/lever_latch_026.svg">videos/lever_latch_026.svg</a></td></tr><tr><td>lever_latch</td><td>11010068</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>7d17c95f341c</td><td><a href="videos/lever_latch_028.svg">videos/lever_latch_028.svg</a></td></tr><tr><td>lever_latch</td><td>11010067</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>1467af22bdb5</td><td><a href="videos/lever_latch_027.svg">videos/lever_latch_027.svg</a></td></tr><tr><td>lever_latch</td><td>11010069</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>a408877045e4</td><td><a href="videos/lever_latch_029.svg">videos/lever_latch_029.svg</a></td></tr><tr><td>lever_latch</td><td>11010070</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>3a481dd95947</td><td><a href="videos/lever_latch_030.svg">videos/lever_latch_030.svg</a></td></tr><tr><td>lever_latch</td><td>11010071</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>6f97a545ffbd</td><td><a href="videos/lever_latch_031.svg">videos/lever_latch_031.svg</a></td></tr><tr><td>lever_latch</td><td>11010072</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>2a5c35da26fd</td><td><a href="videos/lever_latch_032.svg">videos/lever_latch_032.svg</a></td></tr><tr><td>lever_latch</td><td>11010073</td><td>true</td><td>—</td><td>0.36 (n=1)</td><td>cb0295a3698d</td><td><a href="videos/lever_latch_033.svg">videos/lever_latch_033.svg</a></td></tr><tr><td>lever_latch</td><td>11010074</td><td>true</td><td>—</td><td>0.34 (n=1)</td><td>d51686667998</td><td><a href="videos/lever_latch_034.svg">videos/lever_latch_034.svg</a></td></tr><tr><td>lever_latch</td><td>11010075</td><td>true</td><td>—</td><td>0.36 (n=1)</td><td>4100c5fc5848</td><td><a href="videos/lever_latch_035.svg">videos/lever_latch_035.svg</a></td></tr><tr><td>lever_latch</td><td>11010076</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>63f7b3a2be6a</td><td><a href="videos/lever_latch_036.svg">videos/lever_latch_036.svg</a></td></tr><tr><td>lever_latch</td><td>11010079</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>67a2a4f77d39</td><td><a href="videos/lever_latch_039.svg">videos/lever_latch_039.svg</a></td></tr><tr><td>lever_latch</td><td>11010080</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>73333af63355</td><td><a href="videos/lever_latch_040.svg">videos/lever_latch_040.svg</a></td></tr><tr><td>lever_latch</td><td>11010078</td><td>true</td><td>—</td><td>0.32 (n=1)</td><td>d9e7dabe5637</td><td><a href="videos/lever_latch_038.svg">videos/lever_latch_038.svg</a></td></tr><tr><td>lever_latch</td><td>11010077</td><td>true</td><td>—</td><td>0.26 (n=1)</td><td>ce4417278e19</td><td><a href="videos/lever_latch_037.svg">videos/lever_latch_037.svg</a></td></tr><tr><td>lever_latch</td><td>11010083</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>6452d12de451</td><td><a href="videos/lever_latch_043.svg">videos/lever_latch_043.svg</a></td></tr><tr><td>lever_latch</td><td>11010081</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>60b2c214e6ac</td><td><a href="videos/lever_latch_041.svg">videos/lever_latch_041.svg</a></td></tr><tr><td>lever_latch</td><td>11010082</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>f2e817194fd9</td><td><a href="videos/lever_latch_042.svg">videos/lever_latch_042.svg</a></td></tr><tr><td>lever_latch</td><td>11010084</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>5d716699b2be</td><td><a href="videos/lever_latch_044.svg">videos/lever_latch_044.svg</a></td></tr><tr><td>lever_latch</td><td>11010085</td><td>true</td><td>—</td><td>0.28 (n=1)</td><td>3ffc3db11eae</td><td><a href="videos/lever_latch_045.svg">videos/lever_latch_045.svg</a></td></tr><tr><td>lever_latch</td><td>11010088</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>5df539667ca7</td><td><a href="videos/lever_latch_048.svg">videos/lever_latch_048.svg</a></td></tr><tr><td>lever_latch</td><td>11010086</td><td>true</td><td>—</td><td>0.36 (n=1)</td><td>e831f958e5ee</td><td><a href="videos/lever_latch_046.svg">videos/lever_latch_046.svg</a></td></tr><tr><td>lever_latch</td><td>11010087</td><td>true</td><td>—</td><td>0.30 (n=1)</td><td>1f3c43492f07</td><td><a href="videos/lever_latch_047.svg">videos/lever_latch_047.svg</a></td></tr><tr><td>lever_latch</td><td>11010089</td><td>true</td><td>—</td><td>0.32 (n=1)</td><td>208915d1f7f6</td><td><a href="videos/lever_latch_049.svg">videos/lever_latch_049.svg</a></td></tr></tbody></table></div></details><footer><h2>Regenerate</h2><pre>hbench run --suite suites/kinema_nist_unity.yaml --adapter kinema --workers 4 --out examples/kinema_nist_unity -q</pre><details><summary>Full manifest JSON</summary><pre>{
+  &quot;run_id&quot;: &quot;kinema_nist_unity-kinema-rlkit_policy-20261213-152018&quot;,
+  &quot;suite&quot;: {
+    &quot;name&quot;: &quot;kinema_nist_unity&quot;,
+    &quot;path&quot;: &quot;suites/kinema_nist_unity.yaml&quot;,
+    &quot;sha256&quot;: &quot;0ec6be409f04763d2ba44e4e2eab722793f7bfaf82cb5f0094e3905122b4c679&quot;,
+    &quot;n_tasks&quot;: 2,
+    &quot;trials_per_task&quot;: 50
+  },
+  &quot;adapter&quot;: {
+    &quot;name&quot;: &quot;kinema&quot;,
+    &quot;sim&quot;: &quot;kinema&quot;,
+    &quot;sim_version&quot;: &quot;3.16.0&quot;,
+    &quot;mujoco_version&quot;: &quot;3.16.0&quot;,
+    &quot;backend&quot;: &quot;mujoco_cpu&quot;,
+    &quot;task_spec_path&quot;: &quot;~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml&quot;,
+    &quot;task_spec_sha256&quot;: &quot;a8fa24c9bd86b6f614124ad7dc30ae1f6a0d7fcc6fea527e8e0788a99a02eeb8&quot;,
+    &quot;policy_checkpoint_path&quot;: &quot;~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/runs/reach/ckpt/final.pt&quot;,
+    &quot;policy_checkpoint_sha256&quot;: &quot;4a55f1230e3a3d50f36cb47ab0a55d5b6a66fedba66e93d509986a750b937a09&quot;,
+    &quot;controller&quot;: &quot;rlkit_policy&quot;,
+    &quot;controller_checksum&quot;: &quot;4a55f1230e3a3d50f36cb47ab0a55d5b6a66fedba66e93d509986a750b937a09&quot;,
+    &quot;robot&quot;: &quot;panda&quot;,
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;adapter_kwargs&quot;: {
+      &quot;cmd&quot;: &quot;~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/.venv-kinema/bin/python ~/Documents/robohouse-hbench/examples/kinema_shim/kinema_shim.py --task-spec ~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml --run-dir runs/reach&quot;,
+      &quot;host&quot;: null,
+      &quot;port&quot;: null,
+      &quot;mode&quot;: &quot;trial&quot;,
+      &quot;timeout_s&quot;: 120.0
+    }
+  },
+  &quot;robot&quot;: &quot;panda&quot;,
+  &quot;controller&quot;: &quot;rlkit_policy&quot;,
+  &quot;controller_checksum&quot;: &quot;4a55f1230e3a3d50f36cb47ab0a55d5b6a66fedba66e93d509986a750b937a09&quot;,
+  &quot;physics&quot;: {
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;solver_iterations&quot;: null,
+    &quot;enhanced_determinism&quot;: null
+  },
+  &quot;seeds&quot;: {
+    &quot;base_seed&quot;: 11,
+    &quot;trials_per_task&quot;: 50,
+    &quot;derivation&quot;: &quot;hbench.types.trial_seed(base_seed, task_index, trial_index)&quot;,
+    &quot;per_task&quot;: {
+      &quot;drawer&quot;: [
+        11000033,
+        11000034,
+        11000035,
+        11000036,
+        11000037,
+        11000038,
+        11000039,
+        11000040,
+        11000041,
+        11000042,
+        11000043,
+        11000044,
+        11000045,
+        11000046,
+        11000047,
+        11000048,
+        11000049,
+        11000050,
+        11000051,
+        11000052,
+        11000053,
+        11000054,
+        11000055,
+        11000056,
+        11000057,
+        11000058,
+        11000059,
+        11000060,
+        11000061,
+        11000062,
+        11000063,
+        11000064,
+        11000065,
+        11000066,
+        11000067,
+        11000068,
+        11000069,
+        11000070,
+        11000071,
+        11000072,
+        11000073,
+        11000074,
+        11000075,
+        11000076,
+        11000077,
+        11000078,
+        11000079,
+        11000080,
+        11000081,
+        11000082
+      ],
+      &quot;lever_latch&quot;: [
+        11010040,
+        11010041,
+        11010042,
+        11010043,
+        11010044,
+        11010045,
+        11010046,
+        11010047,
+        11010048,
+        11010049,
+        11010050,
+        11010051,
+        11010052,
+        11010053,
+        11010054,
+        11010055,
+        11010056,
+        11010057,
+        11010058,
+        11010059,
+        11010060,
+        11010061,
+        11010062,
+        11010063,
+        11010064,
+        11010065,
+        11010066,
+        11010067,
+        11010068,
+        11010069,
+        11010070,
+        11010071,
+        11010072,
+        11010073,
+        11010074,
+        11010075,
+        11010076,
+        11010077,
+        11010078,
+        11010079,
+        11010080,
+        11010081,
+        11010082,
+        11010083,
+        11010084,
+        11010085,
+        11010086,
+        11010087,
+        11010088,
+        11010089
+      ]
+    }
+  },
+  &quot;git&quot;: {
+    &quot;commit&quot;: &quot;293002bf0bf7d576c75f2948678984ff963348ed&quot;,
+    &quot;dirty&quot;: true
+  },
+  &quot;platform&quot;: {
+    &quot;os&quot;: &quot;Darwin 27.0.0&quot;,
+    &quot;machine&quot;: &quot;arm64&quot;,
+    &quot;cpu&quot;: &quot;Apple M2&quot;,
+    &quot;gpu&quot;: &quot;Apple arm64 integrated&quot;,
+    &quot;python&quot;: &quot;3.12.13&quot;
+  },
+  &quot;packages&quot;: {
+    &quot;hbench&quot;: &quot;0.1.0&quot;,
+    &quot;pyyaml&quot;: &quot;6.0.4&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;,
+    &quot;torch&quot;: &quot;2.15.0&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-13T23:20:18+00:00&quot;,
+  &quot;ended_at&quot;: &quot;2026-12-13T23:20:55+00:00&quot;,
+  &quot;command&quot;: [
+    &quot;hbench&quot;,
+    &quot;run&quot;,
+    &quot;--suite&quot;,
+    &quot;suites/kinema_nist_unity.yaml&quot;,
+    &quot;--adapter&quot;,
+    &quot;kinema&quot;,
+    &quot;--workers&quot;,
+    &quot;4&quot;,
+    &quot;--out&quot;,
+    &quot;examples/kinema_nist_unity&quot;,
+    &quot;-q&quot;
+  ],
+  &quot;determinism_note&quot;: &quot;Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.&quot;,
+  &quot;throughput&quot;: {
+    &quot;workers&quot;: 4,
+    &quot;trials&quot;: 100,
+    &quot;wall_s&quot;: 37.577,
+    &quot;trials_per_s&quot;: 2.661
+  }
+}</pre></details></footer></main></body></html>

@@ -178,8 +178,18 @@ def main():
     parser.add_argument('--run-dir', default='runs/reach')
     args = parser.parse_args()
     # Kinema resolves run config/robot assets relative to its checkout.
-    # one cache per process: parallel workers composing the same scene into a shared cache race on the file
-    os.environ.setdefault('SCENE2MJCF_CACHE', str(ROOT / '.codex-logs/tmp/kinema-cache' / str(os.getpid())))
+    # One scene cache per process (parallel workers composing the same scene into a shared cache race on the
+    # file), but fetched robot models (menagerie/, e.g. the G1) are shared: link them in from the base cache.
+    if 'SCENE2MJCF_CACHE' not in os.environ:
+        base = ROOT / '.codex-logs/tmp/kinema-cache'
+        mine = base / 'proc' / str(os.getpid())
+        mine.mkdir(parents=True, exist_ok=True)
+        shared = base / 'menagerie'
+        shared.mkdir(parents=True, exist_ok=True)
+        link = mine / 'menagerie'
+        if not link.exists():
+            link.symlink_to(shared, target_is_directory=True)
+        os.environ['SCENE2MJCF_CACHE'] = str(mine)
     os.chdir(KINEMA)
     protocol_out = sys.stdout
     with redirect_stdout(sys.stderr):

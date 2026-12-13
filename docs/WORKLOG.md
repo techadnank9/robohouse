@@ -9,6 +9,13 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Also added two live viewers: `scripts/play_policy.py` (any Kinema run) and `scripts/play_g1_walk.py` (g1_walk adapter; first six curb trials match the committed run seed for seed).
 - Open: README and site still quote the tutorial numbers (C5); latency not measured on the G1 drawer policy.
 
+## 15:40 Combined Kaushik's v2 + G1 exports and Jason's drawer latency (Lane C)
+- **Withdrew** the 14:25 Panda drawer results (v1 exploit: drawer opened without the bar, found in Kaushik's review). `examples/kinema_nist_unity/` now holds v2 runs.
+- Retrained locally with Kaushik's settings (policies in gitignored `runs/v2_*`, `runs/v5_*`). Panda v2: drawer 50/50 vs 0/50 (25 it., paired p = 2e-15), lever 50/50 vs 46/50 (p = 0.13). Matches Kaushik's independent numbers (50/0, lever 46).
+- G1 (braced, right arm), `examples/kinema_nist_g1/`: strong 500 it. vs 100 it.: drawer 50/50 vs 38/50 (p = 5e-4), lever 50/50 vs 0/50 (p = 2e-15). Kaushik's 4-level suite (`nist_arena/hbench_suite_g1.yaml`): drawer 50/39/0/0, lever 50/0/0/0. His 100-iteration lever policy scored 10/50, ours 0/50: undertrained policies differ across training runs; strong policies match.
+- Shim: per-process scene cache now links a shared `menagerie/` (fetched robots), so G1 works with `--workers` (fetch once: command in nist_arena/README.md).
+- README, SUBMISSION, DEMO talk track, demo.sh (adds G1 paired table) and site builder updated; Jason's 6.5x drawer latency added to README.
+
 ## 15:05 Lane A: Unitree G1 variants of drawer + lever latch
 - `nist_arena/drawer_g1` and `nist_arena/lever_latch_g1`: `robot: g1`, right arm only, torso held by a static front/back brace (no balance controller; unbraced it tips over and nothing trained in three attempts). Exported from Unity by the same builder. Stand-ins, provisional thresholds.
 - Verified, 50 seeded trials each (`nist_arena/hbench_suite_g1.yaml`): PPO 500/100/25 iterations and zero action = drawer 50/41/0/0, lever 50/10/0/0 of 50; 400/400 reproduced; both pass the two Kinema self-checks and `check_arena_export.py`.
