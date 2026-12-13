@@ -124,6 +124,9 @@ class G1WalkAdapter(MujocoG1Adapter):
             os.unlink(tmp)
         self.m.opt.timestep = SIM_DT
         self.d = mj.MjData(self.m)
+        if self._renderer is not None:  # terrain changes the model every trial: renderer must follow it
+            self._renderer.close()
+            self._renderer = None
         self.pelvis = self.m.body("pelvis").id
         self.torso = self.pelvis
         jit = float(p.get("start_jitter_rad", 0.02))

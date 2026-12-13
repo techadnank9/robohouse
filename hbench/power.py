@@ -86,6 +86,36 @@ def fisher_exact_p(a_succ: int, a_n: int, b_succ: int, b_n: int) -> float:
     return min(1., total / math.comb(a_n+b_n, a_n))
 
 
+def mcnemar_exact_p(b: int, c: int) -> float:
+    """Two-sided exact McNemar p for paired binary outcomes: b = A pass/B fail, c = A fail/B pass."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
+def _paired(run_a, run_b) -> dict[str, tuple[int, int, int]]:
+    """Pair trials by (task_id, seed). Returns task -> (pairs, b, c)."""
+    def load(root):
+        out = {}
+        for line in (Path(root)/'trials.jsonl').read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                if 'seed' in r:
+                    out[(r['task_id'], r['seed'])] = bool(r['success'])
+        return out
+    a, b = load(run_a), load(run_b)
+    res: dict[str, list[int]] = {}
+    for key in a.keys() & b.keys():
+        t = res.setdefault(key[0], [0, 0, 0])
+        t[0] += 1
+        t[1] += int(a[key] and not b[key])
+        t[2] += int(b[key] and not a[key])
+    return {k: tuple(v) for k, v in res.items()}
+
+
 def compare_run_power(run_a: str | Path, run_b: str | Path) -> list[list[str]]:
     """CLI rows for the union of observed tasks; absent arms are not tested."""
     arms = []
@@ -99,6 +129,7 @@ def compare_run_power(run_a: str | Path, run_b: str | Path) -> list[list[str]]:
             pair[0] += int(bool(record['success']))
             pair[1] += 1
         arms.append(counts)
+    paired = _paired(run_a, run_b)
     rows = []
     for task in sorted(arms[0].keys() | arms[1].keys()):
         sa, na = arms[0].get(task, (0, 0))
@@ -107,5 +138,7 @@ def compare_run_power(run_a: str | Path, run_b: str | Path) -> list[list[str]]:
         if na and nb:
             pvalue = f'{fisher_exact_p(sa, na, sb, nb):.6g}'
             needed = str(trials_to_distinguish(sa/na, sb/nb))
-        rows.append([task, f'{sa}/{na}', f'{sb}/{nb}', pvalue, needed])
+        pairs, bb, cc = paired.get(task, (0, 0, 0))
+        mc = f'{mcnemar_exact_p(bb, cc):.6g} ({pairs} seed pairs; {bb} A-only, {cc} B-only)' if pairs else 'no shared seeds'
+        rows.append([task, f'{sa}/{na}', f'{sb}/{nb}', pvalue, mc, needed])
     return rows

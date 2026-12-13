@@ -140,6 +140,18 @@ hbench verify results/<run> --sample 0 --adapter-arg capture_video=false
 
 Tasks: `stand_still`, `push_recovery_lateral` (seeded 100-200 N torso shove), `push_recovery_sagittal` (20-80 N), `slope_stand` (seeded 0-6 deg pitch/roll, proxy for NIST "Pitch & Roll Ramps"). Controller is a posture hold on the G1's own position actuators, no training: `hold_stiff` (stock gains) vs `hold_soft` (40%). Committed example (`examples/mujoco_g1/`): hold_stiff 57/80, hold_soft 46/80, **80/80 reproduced exactly on both**, MP4 per trial embedded in the scorecard. All thresholds provisional.
 
+## Walking: Unitree's pretrained RL policy on NIST-style terrain
+
+`g1_walk` runs Unitree's own pretrained G1 locomotion policy (`unitree_rl_gym/deploy/pre_train/g1/motion.pt`, BSD-3) exactly as their MuJoCo deploy script does. We do not train or modify it; we only set the commanded speed (`rl_walk_0.5` or `rl_walk_0.8` m/s).
+
+```sh
+uv pip install mujoco torch && bash scripts/fetch_g1.sh
+hbench run --suite suites/g1_walk.yaml --adapter g1_walk --adapter-arg capture_video=true
+hbench run --suite suites/g1_walk.yaml --adapter g1_walk --controller rl_walk_0.8
+```
+
+Every trial gets fresh, seeded terrain: `curb_step` (2-10 cm curb, proxy for NIST "Curbs"), `ramp_traverse` (3-12 deg, NIST "Ramps"), `step_field` (0-6 cm blocks, NIST "Step fields"), `walk_push` (100-300 N shove while walking), plus a `walk_flat` control. Success = pelvis reaches 3 m without falling or leaving a 1.2 m lane. Ranges and goal are ours (provisional). Torch runs single-threaded so reruns reproduce exactly.
+
 ## Any other sim: the process adapter
 
 If the robot is driven through ROS, a vendor API, or a custom Unity bridge instead of ML-Agents, write a small shim that speaks newline-delimited JSON over stdio or TCP: see [docs/PROCESS_PROTOCOL.md](docs/PROCESS_PROTOCOL.md) and `examples/process_shim/`.

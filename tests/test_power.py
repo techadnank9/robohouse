@@ -58,3 +58,10 @@ def test_cli(capsys, tmp_path):
     assert 'walk' in output and '0.023014' in output
     with pytest.raises(SystemExit):
         main(['power', '--p', '.6'])
+
+
+def test_mcnemar_exact():
+    from hbench.power import mcnemar_exact_p
+    assert mcnemar_exact_p(0, 0) == 1.0
+    assert abs(mcnemar_exact_p(7, 0) - 0.015625) < 1e-9   # 2 * 0.5**7
+    assert mcnemar_exact_p(3, 3) == 1.0

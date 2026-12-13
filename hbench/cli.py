@@ -233,7 +233,7 @@ def main(argv: list[str] | None = None) -> int:
                 headers = ['p1', 'p2', 'alpha', 'power', 'n per arm']
                 rows = [[a.p1, a.p2, .05, .8, trials_to_distinguish(a.p1, a.p2)]]
             else:
-                headers = ['Task', 'A successes/n', 'B successes/n', 'Fisher exact p', 'n per arm']
+                headers = ['Task', 'A successes/n', 'B successes/n', 'Fisher exact p (unpaired)', 'McNemar exact p (paired by seed)', 'n per arm']
                 rows = compare_run_power(*a.runs)
             print(_table(headers, rows)[0])
             if not precision:
