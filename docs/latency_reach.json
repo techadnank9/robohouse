@@ -1,0 +1,46 @@
+{
+  "run": "runs/reach",
+  "onnx": "runs/reach/onnx/policy.onnx",
+  "task_spec": "01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml",
+  "batch_size": 1,
+  "threads": 1,
+  "observations": 2000,
+  "rounds": 5,
+  "required_hz": 50.0,
+  "physics_step": {
+    "calls": 2000,
+    "mean_ms": 0.7360449590196367,
+    "p50_ms": 0.704374979250133,
+    "p99_ms": 1.2969336367677897,
+    "max_ms": 4.851042001973838
+  },
+  "pytorch": {
+    "calls": 10000,
+    "mean_ms": 0.033330428990302606,
+    "p50_ms": 0.032750016544014215,
+    "p99_ms": 0.05112792074214673,
+    "max_ms": 0.17025001579895616,
+    "policy_only_hz": 30002.614136498127,
+    "control_loop_hz": 1299.7556402039224
+  },
+  "onnx_runtime": {
+    "calls": 10000,
+    "mean_ms": 0.006084494473179802,
+    "p50_ms": 0.005375011824071407,
+    "p99_ms": 0.01337495690677315,
+    "max_ms": 0.07016700692474842,
+    "policy_only_hz": 164352.1913624802,
+    "control_loop_hz": 1347.4738070204883
+  },
+  "action_max_abs_diff": 1.9073486328125e-06,
+  "action_max_abs_value": 6.960577964782715,
+  "machine": {
+    "cpu": "arm",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "onnxruntime": "1.32.0"
+  },
+  "speedup_mean": 5.477929043607772,
+  "speedup_p99": 3.8226605961066893
+}

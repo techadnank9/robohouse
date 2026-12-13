@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 14:05 Lane B: Kinema on Jason's Mac, tutorial policies, latency before/after
+- Kinema venv rebuilt on a second machine (Apple M5, py3.12, mujoco 3.16.0) from the README's install order; `scene2mjcf check` and `taskdef inspect` pass on the tutorial task; hbench tests 72 passed, 2 skipped.
+- B1: tutorial reach trained again. Strong (150 iterations, 15.9 s): 64/64 in `rlkit eval`. Weak (25 iterations, 2.7 s): 6/64. Run dirs `runs/reach` and `runs/reach_weak` (local, gitignored).
+- B3: `scripts/latency.py` + `docs/LATENCY.md` + `docs/latency_reach.json`. PyTorch eager 0.0333 ms mean / 0.0511 ms p99 vs ONNX Runtime 0.0061 ms / 0.0134 ms (5.5x mean), 10,000 calls each, batch 1, one thread; max action difference 1.9e-06. Control loop 1,300 to 1,347 Hz (+3.7%) because physics is 96% of the tick; required 50 Hz.
+- Open: B2 on the official arena export (stand-in policies were already trained in Lane C, see 14:00). Unity in-engine ONNX not measured. `suites/kinema_tutorial_weak.yaml` expects `runs/reach_short`; the weak run here is named `runs/reach_weak`.
+
 ## 14:00 Stand-in arena benchmarked (C1b)
 - PPO per station on CPU (300 iterations, ~55 s each) + a 25-iteration weak baseline. hbench, 50 seeded trials each, `--workers 4`: strong 190/200, weak 52/200; 400/400 reproduced.
 - Per station (strong vs weak, paired exact McNemar): cabinet 50/50 vs 2/50, door 49/50 vs 0/50, drawer 41/50 vs 0/50 (all p < 1e-12), lever latch 50/50 vs 50/50.

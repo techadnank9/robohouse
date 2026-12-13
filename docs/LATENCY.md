@@ -1,0 +1,64 @@
+# Policy inference latency: PyTorch vs ONNX Runtime
+
+Track 3 asks for measured latency or frequency with before and after numbers. This is the per-step
+inference cost of one trained policy, before (PyTorch eager) and after (ONNX export run by ONNX Runtime).
+
+Measured Dec 13 2026 on an Apple M5 Mac (macOS 27.2.1, Python 3.12.14, torch 2.15.0, onnxruntime 1.32.0).
+Raw numbers: [latency_reach.json](latency_reach.json). Script: [scripts/latency.py](../scripts/latency.py).
+
+## Result
+
+Policy: Kinema tutorial reach (Panda arm), PPO, 150 iterations, 256-128-64 MLP, state observations.
+
+| Runtime | Calls | Mean | p50 | p99 | Max | Policy-only rate |
+|---|---|---|---|---|---|---|
+| Before: PyTorch eager | 10,000 | 0.0333 ms | 0.0328 ms | 0.0511 ms | 0.170 ms | 30,003 Hz |
+| After: ONNX Runtime | 10,000 | 0.0061 ms | 0.0054 ms | 0.0134 ms | 0.070 ms | 164,352 Hz |
+| Speedup (before / after) | | 5.5x | 6.1x | 3.8x | 2.4x | 5.5x |
+
+**Actions still match:** the largest difference between the two runtimes over all 2,000 observations is
+1.9e-06, on actions as large as 6.96 (float32 rounding).
+
+## What it means for the control loop
+
+The policy must run at 50 Hz (control step 0.02 s). One control tick is policy inference plus one physics
+step. The physics step, measured in the same run on one MuJoCo CPU environment, takes 0.736 ms on average
+(p50 0.704 ms, p99 1.297 ms, 2,000 steps).
+
+| Runtime | Policy | Physics | Tick | Control rate achievable | Policy share of tick |
+|---|---|---|---|---|---|
+| Before: PyTorch eager | 0.0333 ms | 0.736 ms | 0.769 ms | 1,300 Hz | 4.3% |
+| After: ONNX Runtime | 0.0061 ms | 0.736 ms | 0.742 ms | 1,347 Hz | 0.8% |
+
+So ONNX makes inference 5.5x faster, but in simulation the whole loop gains only 3.7%, because physics is
+96% of the tick. Both runtimes clear the required 50 Hz by a factor of at least 26. The inference saving
+matters where the policy is the bottleneck: many policies on one CPU, or an onboard computer much slower
+than this laptop.
+
+## Method
+
+- Same machine, same inputs, same process. Batch size 1, one CPU thread for each runtime.
+- Inputs are 2,000 real observations, collected by rolling the policy out in one MuJoCo environment (seed 42).
+- Both paths take the raw observation as a numpy array and return a numpy action. The observation
+  normalizer is inside both (folded into the ONNX graph by Kinema's exporter).
+- 300 warm-up calls each, not timed. Then 5 rounds over all 2,000 observations, alternating which runtime
+  goes first, so drift on the machine hits both equally.
+- ONNX file: `python -m policydeploy onnx --run runs/reach --out runs/reach/onnx/policy.onnx` (opset 17).
+  The exporter's own check reported a max difference of 2.9e-06.
+
+## Limits
+
+- One small MLP policy on one laptop CPU. A camera policy, a larger network or a GPU would give different numbers.
+- Timing varies between runs and machines; `hbench verify` does not compare it.
+- Not measured: Unity's in-engine ONNX runtime (Kinema module 5), which needs a Unity Editor.
+
+## Reproduce
+
+In `third_party/kinema/kinema-modules`, with the Kinema venv:
+
+```bash
+P=.venv-kinema/bin/python
+$P -m rlkit train --task-spec 01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml --backend mujoco_cpu --device cpu --envs 64 --iters 150 --run-name reach
+$P -m policydeploy onnx --run runs/reach --out runs/reach/onnx/policy.onnx
+$P ../../../scripts/latency.py --run runs/reach --onnx runs/reach/onnx/policy.onnx --out ../../../docs/latency_reach.json
+```
