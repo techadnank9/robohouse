@@ -64,8 +64,8 @@ Setup: the Kinema venv at `third_party/kinema/kinema-modules/.venv-kinema` (see 
 - [x] **C3. Suites** (`suites/kinema_nist_unity*.yaml` for Kaushik's exports): one entry per exported task, `source: "workshop scene"`; `provisional: false` only where the threshold comes from the export or the organizers.
 - [x] **C4. Benchmark runs** (14:25, `examples/kinema_nist_unity/`: drawer 50/50 vs 9/50 p=9e-13, lever 50/50 vs 45/50 p=0.06, 200/200 reproduced; first attempt showed 97 crashes from a parallel cache race, fixed): strong vs weak policy per task, 50 trials each, `--workers 4`, `hbench verify --sample 0`, `hbench compare` (paired McNemar), commit to `examples/kinema_nist/`.
 - [ ] **C5. Latency in the scorecards:** fold Jason's `docs/LATENCY.md` before/after table into the README and the site. Re-measure hbench throughput at 1 / 4 / 8 workers on an idle machine, checking hashes are identical.
-- [ ] **C6. Rebuild and republish the site** (`scripts/build_site.py`) with the arena results; update `scripts/demo.sh` to include one arena task.
-- [ ] **C7. Submission text + 2-minute talk track** (README "Headline results", `docs/DEMO.md`); rehearse at 5:15.
+- [x] **C6. Rebuild and republish the site** (14:40: front page now has Unity→Kinema + stand-in table and latency before/after; `scripts/demo.sh` runs the Unity drawer first, 25 s total) (`scripts/build_site.py`) with the arena results; update `scripts/demo.sh` to include one arena task.
+- [x] **C7. Submission text + 2-minute talk track** (14:40: `docs/SUBMISSION.md`, timed table at the top of `docs/DEMO.md`; rehearse at 5:15) (README "Headline results", `docs/DEMO.md`); rehearse at 5:15.
 - [ ] **C8. Share the results site** from claude.ai (owner only): https://claude.ai/artifact/KfJ9dbhAwMbWhLoa5MMQMd
 - [ ] **C9. (optional) CI:** `gh auth refresh -h github.com -s workflow`, then move `ci/hbench.yml` to `.github/workflows/`.
 

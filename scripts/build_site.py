@@ -120,7 +120,33 @@ def main():
         badge = f"{v['reproduced']}/{v['checked']} reproduced" if v else "not verified"
         rel = run.relative_to(ROOT)
         links.append(f"<li><a href='{escape(str(rel))}/scorecard.html'>{escape(man['run_id'])}</a> <small>{escape(man['adapter']['name'])} · {badge}</small></li>")
-    html = TEMPLATE.format(
+    # Unity -> Kinema -> hbench (Kaushik's Unity exports) and the stand-in arena, computed from trials
+    def arena_rows(folder, label_note):
+        strong = [p for p in (EX / folder).glob("*/") if "weak" not in p.name and (p / "trials.jsonl").exists()]
+        weak = [p for p in (EX / folder).glob("*/") if "weak" in p.name and (p / "trials.jsonl").exists()]
+        if not strong or not weak:
+            return ""
+        rs_s, _, _ = load(strong[0]); rs_w, _, _ = load(weak[0]); pr = _paired(strong[0], weak[0])
+        out = []
+        for t in sorted({r["task_id"] for r in rs_s}):
+            a, b = rate(rs_s, t), rate(rs_w, t)
+            pairs, oa, ob = pr.get(t, (0, 0, 0)); pv = mcnemar_exact_p(oa, ob)
+            out.append(f"<tr><td>{t}<small>{label_note}</small></td><td><b>{a[0]}/{a[1]}</b><small>[{a[2]:.0%}, {a[3]:.0%}]</small></td>"
+                       f"<td><b>{b[0]}/{b[1]}</b><small>[{b[2]:.0%}, {b[3]:.0%}]</small></td>"
+                       f"<td class='{'hit' if pv < 0.05 else ''}'>p={pv:.2g}<small>{oa} seeds only strong passed, {ob} only weak</small></td></tr>")
+        return "".join(out)
+    unity_rows = arena_rows("kinema_nist_unity", "Unity scene, Kinema export")
+    standin_rows = arena_rows("kinema_nist_standin", "MuJoCo stand-in")
+    lat = json.loads((ROOT / "docs/latency_reach.json").read_text()) if (ROOT / "docs/latency_reach.json").exists() else None
+    lat_html = ""
+    if lat:
+        pt, ox, ph = lat["pytorch"], lat["onnx_runtime"], lat["physics_step"]
+        lat_html = (f"<div class='scroll'><table><thead><tr><th>Runtime</th><th>Policy mean</th><th>p99</th><th>Control loop (policy + physics)</th></tr></thead><tbody>"
+                    f"<tr><td>Before: PyTorch eager</td><td><b>{pt['mean_ms']:.4f} ms</b></td><td>{pt['p99_ms']:.4f} ms</td><td>{pt['control_loop_hz']:,.0f} Hz</td></tr>"
+                    f"<tr><td>After: ONNX Runtime</td><td><b>{ox['mean_ms']:.4f} ms</b></td><td>{ox['p99_ms']:.4f} ms</td><td>{ox['control_loop_hz']:,.0f} Hz</td></tr>"
+                    f"</tbody></table></div><p class='note'>{lat['speedup_mean']:.1f}x faster inference over {pt['calls']:,} calls; actions match to {lat['action_max_abs_diff']:.1e}. "
+                    f"Physics is {ph['mean_ms']:.3f} ms per step, so the whole loop gains only {100*(ox['control_loop_hz']/pt['control_loop_hz']-1):.1f}%. Required: {lat['required_hz']:.0f} Hz.</p>")
+    html = TEMPLATE.format(unity_rows=unity_rows, standin_rows=standin_rows, lat_html=lat_html,
         checked=total_checked, rep=total_rep, rows="".join(rows), bars=bars, vids="".join(vids),
         links="".join(links), repo=REPO_URL,
         slow_curb=pct(*rate(rs_slow, "curb_step")[:2]), fast_curb=pct(*rate(rs_fast, "curb_step")[:2]),
@@ -188,6 +214,14 @@ code{{background:var(--pane);padding:2px 6px;border-radius:4px;overflow-wrap:any
 <h2>Same seeds, paired test</h2>
 <p>Both controllers saw identical terrain on every seed, so outcomes pair up. Exact McNemar counts seeds where only one controller passed.</p>
 <div class="scroll"><table><thead><tr><th>Task (NIST proxy)</th><th>rl_walk_0.5 [95% CI]</th><th>rl_walk_0.8 [95% CI]</th><th>Paired exact McNemar</th></tr></thead><tbody>{rows}</tbody></table></div>
+
+<h2>Unity → Kinema → hbench: NIST-style manipulation</h2>
+<p>Drawer and lever latch authored in the Unity Editor and exported with Unity's Kinema exporter (our scenes, not the official NIST arena), plus a MuJoCo stand-in for cabinet and door. Panda arm; a strong PPO policy vs a 25-iteration one, 50 seeded trials each, same seeds.</p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Strong [95% CI]</th><th>Weak [95% CI]</th><th>Paired exact McNemar</th></tr></thead><tbody>{unity_rows}{standin_rows}</tbody></table></div>
+<p class="note">A task where both pass (lever latch) does not separate controllers: its threshold is too easy from the arm's start pose. All thresholds are ours (provisional).</p>
+
+<h2>Latency before and after</h2>
+{lat_html}
 
 <h2>Full reports</h2>
 <p><a href="leaderboard.html">Leaderboard</a> across every run. Each scorecard has per-task intervals, difficulty curves, a failure gallery, trial videos, an LLM-written analysis (Nebius AI Studio, labelled) and the exact command plus manifest to regenerate it.</p>

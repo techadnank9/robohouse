@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 14:40 Submission text, talk track, demo, site (Lane C)
+- `docs/SUBMISSION.md`: problem, what we built, results, why it matters, honest limits, reused vs built. Numbers re-derived from verify files: 1,275 / 1,275 real-physics trials reproduced, 0 crashes.
+- `docs/DEMO.md`: timed 2-minute talk track matched to `scripts/demo.sh` steps.
+- `scripts/demo.sh`: Unity drawer (Kinema) first, then G1 walking + verify, drift caught, paired tables (Unity drawer/lever, G1 curbs), latency table. 25 s.
+- Site front page: Unity→Kinema and stand-in table (computed from trials) + latency before/after (from docs/latency_reach.json).
+
 ## 14:25 Unity exports benchmarked; parallel Kinema bug fixed (Lane C)
 - Kaushik's `nist_arena/{drawer,lever_latch}` (Unity 6000.7 scenes exported with Kinema) pass `scripts/check_arena_export.py`.
 - Trained strong (300 it.) + weak (25 it.) PPO for both; Kinema's own `rlkit eval`: drawer strong 100%, weak 17%.
