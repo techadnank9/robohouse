@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "obs_state_terms": {
+    "joint_pos": [
+      0,
+      7
+    ],
+    "joint_vel": [
+      7,
+      14
+    ],
+    "last_action": [
+      14,
+      21
+    ],
+    "rel_3": [
+      21,
+      24
+    ],
+    "rel_4": [
+      24,
+      27
+    ]
+  },
+  "obs_stack": 1,
+  "cameras": [],
+  "entities": null,
+  "action": {
+    "controller": "joint_position",
+    "dim": 7,
+    "discrete": []
+  },
+  "decimation": 10,
+  "max_episode_steps": 300
+}

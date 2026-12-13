@@ -2,6 +2,11 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 15:50 Lane A: G1 drawer policy + Unity viewer recipe
+- `policies/standin_drawer_g1/`: the trained G1 drawer policy as ONNX (50/50 in hbench), its layout file, a viewer camera, and the steps to build Kinema's standalone viewer app for it.
+- Built and ran the viewer on macOS (Unity 6000.7.0f1): G1 opens the drawer in a Unity window, 6/6 episodes in a 3 s test. The app itself is not committed: it embeds Kinema (pre-release, team only).
+- Open: no video recorded yet; lever and Panda viewers not built.
+
 ## 15:15 Lane B: latency before/after on the Unity drawer policy (version 2 export)
 - Trained `runs/unity_drawer_strong` on Jason's Mac from `nist_arena/drawer/task.yaml` (300 iterations, 64 envs, 119.6 s; 64/64 in `rlkit eval`), exported to ONNX, ran `scripts/latency.py`.
 - PyTorch eager 0.0473 ms mean / 0.1515 ms p99 vs ONNX Runtime 0.0073 ms / 0.0290 ms (6.5x mean, 5.2x p99), 10,000 calls each; max action difference 3.3e-06. Control loop 938 to 974 Hz (+3.9%); required 50 Hz. Added as a section in `docs/LATENCY.md`, raw data in `docs/latency_drawer.json`.
