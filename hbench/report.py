@@ -1,0 +1,155 @@
+"""Portable, self-contained laboratory scorecards."""
+from __future__ import annotations
+
+from html import escape
+import json
+from pathlib import Path
+import shlex
+from urllib.parse import quote, urlsplit
+
+import yaml
+
+from .stats import summarize
+
+CSS = '''
+:root{color-scheme:light}body{background:#f5f4ef;color:#20262a;font:15px Georgia,serif;margin:0}
+main{max-width:1120px;margin:36px auto;padding:36px;background:#fff;border-top:5px solid #243b48}
+h1{font-size:30px;margin-bottom:8px}h2{font-size:21px;margin-top:32px;border-bottom:1px solid #89969d;padding-bottom:8px}
+p{line-height:1.6}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:12px monospace;color:#52606a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th{text-align:left;background:#eef1f2}
+th,td{padding:10px 8px;border-bottom:1px solid #d9dfe1;vertical-align:top}td,code,pre,.number{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge,.tag{display:inline-block;padding:4px 8px;border:1px solid;border-radius:2px;font:12px monospace}
+.green{color:#166334;background:#edf8ef}.red{color:#982a27;background:#fff0ee}.grey{color:#596169;background:#f0f1f2}
+.tag{color:#735113;background:#fff8e6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5f5;padding:16px}
+.scroll{overflow-x:auto}svg{width:100%;height:auto}summary{cursor:pointer;padding:12px 0}footer{border-top:2px solid #243b48;margin-top:36px}a{color:#214e70}
+@media(max-width:700px){main{margin:0;padding:18px}th,td{padding:7px}}@media print{main{margin:0;padding:0}details{display:block}}
+'''
+
+
+def _load(run_dir: str | Path):
+    root = Path(run_dir)
+    records = [json.loads(line) for line in (root/'trials.jsonl').read_text().splitlines() if line.strip()]
+    manifest = json.loads((root/'manifest.json').read_text())
+    suite = yaml.safe_load((root/'suite.yaml').read_text()) or {}
+    return root, records, manifest, summarize(records, suite)
+
+
+def _rate(task: dict | None) -> str:
+    if not task or not task['n']:
+        return 'not measured (n=0; Wilson 95% CI [0.0%, 100.0%])'
+    return f"{task['success_rate']:.1%} [{task['ci_low']:.1%}, {task['ci_high']:.1%}] (n={task['n']})"
+
+
+def _md(value) -> str:
+    return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('|', '&#124;').replace('\n', ' ')
+
+
+def _table(headers, rows) -> tuple[str, str]:
+    md = '| ' + ' | '.join(map(_md, headers)) + ' |\n|' + '|'.join('---' for _ in headers) + '|\n'
+    md += ''.join('| ' + ' | '.join(map(_md, row)) + ' |\n' for row in rows)
+    html = '<div class="scroll"><table><thead><tr>' + ''.join(f'<th>{escape(str(h))}</th>' for h in headers) + '</tr></thead><tbody>'
+    html += ''.join('<tr>' + ''.join(f'<td>{escape(str(v))}</td>' for v in row) + '</tr>' for row in rows)
+    return md, html + '</tbody></table></div>'
+
+
+def _document(title, body):
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><style>{CSS}</style></head><body><main>{body}</main></body></html>'
+
+
+def _badge(verify):
+    if not verify or verify.get('badge') == 'not_verified' or not verify.get('checked'):
+        return 'not verified', 'grey'
+    drifted = verify.get('drifted', [])
+    if drifted or verify.get('badge') == 'drifted' or verify.get('reproduced', 0) != verify['checked']:
+        count = len({(r.get('task_id'), r.get('trial_index', r.get('seed'))) for r in drifted})
+        count = max(count, verify['checked'] - verify.get('reproduced', 0))
+        return f"{count} drifted (n={verify['checked']})", 'red'
+    return f"{verify['reproduced']}/{verify['checked']} reproduced exactly (n={verify['checked']})", 'green'
+
+
+def _chart(tasks):
+    height = 35 + 52*len(tasks)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 {height}" role="img" aria-label="Task success rates with Wilson 95% confidence intervals">']
+    for i, task in enumerate(tasks):
+        y = 24 + i*52
+        parts.append(f'<text x="0" y="{y}" font-size="13" font-family="monospace">{escape(task["task_id"])}</text>')
+        if task['n']:
+            x, width = 240, 300
+            lo, hi = x+width*task['ci_low'], x+width*task['ci_high']
+            parts.extend([f'<rect x="{x}" y="{y-14}" width="{width}" height="18" fill="#edf0f1"/>',
+                          f'<rect x="{x}" y="{y-14}" width="{width*task["success_rate"]}" height="18" fill="#78949e"/>',
+                          f'<path d="M {lo} {y-5} H {hi} M {lo} {y-11} V {y+1} M {hi} {y-11} V {y+1}" stroke="#162f3b" stroke-width="2" fill="none"/>'])
+        parts.append(f'<text x="560" y="{y}" font-family="monospace" font-size="12">{escape(_rate(task))}</text>')
+    return ''.join(parts) + '</svg>'
+
+
+def _score(aggregate):
+    n = f"n={aggregate['n_tasks']} measured tasks; n={aggregate['n_trials']} trials; n={aggregate['n_tasks_total']} planned tasks"
+    if aggregate['score'] is None:
+        return f'not measured ({n})'
+    return f"{aggregate['score']:.1%} [mean Wilson bounds {aggregate['ci_low']:.1%}, {aggregate['ci_high']:.1%}] ({n})"
+
+
+def _video_link(path):
+    if not path:
+        return None
+    value = str(path)
+    # Keep links local to the artifact, and never emit executable URL schemes.
+    if urlsplit(value).scheme or value.startswith('//'):
+        return None
+    return quote(value, safe='/._-')
+
+
+def write_report(run_dir: str | Path) -> tuple[Path, Path]:
+    root, records, manifest, summary = _load(run_dir)
+    verify_path = root/'verify.json'
+    badge, color = _badge(json.loads(verify_path.read_text()) if verify_path.exists() else None)
+    suite_meta = manifest.get('suite', {})
+    suite_name = suite_meta.get('name', 'unknown') if isinstance(suite_meta, dict) else suite_meta
+    title = f"Humanoid benchmark — {suite_name}"
+    metadata = f"Robot: {manifest.get('robot', 'unknown')} · Controller: {manifest.get('controller', 'unknown')} · Suite: {suite_name} · Run: {manifest.get('run_id', root.name)} · Date: {manifest.get('started_at', 'unknown')}"
+    md = [f'# { _md(title)}', _md(metadata), badge, '## Overall score', _score(summary['overall'])]
+    html = [f'<p class="eyebrow">HBENCH / laboratory test report</p><h1>{escape(title)}</h1><p>{escape(metadata)}</p><span class="badge {color}">{escape(badge)}</span>', '<h2>Overall score</h2>', f'<p class="number">{escape(_score(summary["overall"]))}</p>']
+    note = 'Scores are unweighted means of measured task success rates; unrun tasks are excluded. Aggregate brackets are means of task Wilson bounds, not a confidence interval for the aggregate. Task intervals are Wilson 95% CIs. Times use successful trials only; IQR shows Q1–Q3 (linear interpolation).'
+    md.append(note)
+    html.append(f'<p>{note}</p><h2>Task success rates</h2>' + _chart(summary['tasks']))
+    headers = ['Task', 'n', 'Success rate [95% CI]', 'Median time, seconds (IQR)', 'Falls/trial', 'Source', 'Status']
+    for category in summary['categories']:
+        rows = []
+        for task in summary['tasks']:
+            if task['category'] != category['category']:
+                continue
+            n = task['n']
+            times = '— (n=0)'
+            if task['median_time_s'] is not None:
+                q1, q3 = task['iqr_time_s']
+                times = f"{task['median_time_s']:.2f} ({q1:.2f}–{q3:.2f}; n={task['n_times']})"
+            falls = f"{task['falls_mean']:.2f} (n={n})" if n else '— (n=0)'
+            rows.append([task['task_id'], f'n={n}', _rate(task), times, falls, task['source'], 'provisional' if task['provisional'] else 'specified'])
+        m, h = _table(headers, rows)
+        md += [f"## {_md(category['category'])}", _score(category), m]
+        html += [f"<h2>{escape(category['category'])}</h2><p class=\"number\">{escape(_score(category))}</p>", h]
+    failure_rows = [[reason, f"{count} (n={summary['overall']['n_trials']} trials)"] for reason, count in summary['failures'].items()]
+    m, h = _table(['Failure reason', 'Count'], failure_rows)
+    md += ['## Failure breakdown', m if failure_rows else f"No failures (n={len(records)} trials)."]
+    html += ['<h2>Failure breakdown</h2>', h if failure_rows else f'<p>No failures (n={len(records)} trials).</p>']
+    trial_rows = [[r['task_id'], r.get('seed', '—'), str(bool(r['success'])).lower(), r.get('failure_reason') or '—', f"{r['sim_time_s']:.2f} (n=1)", str(r.get('state_hash', ''))[:12], r.get('video_path') or '—'] for r in records]
+    m, h = _table(['Task', 'Seed (n=1/trial)', 'Success (n=1)', 'Reason', 'Time, seconds', 'State hash', 'Video'], trial_rows)
+    # Replace only escaped video cells with safe, relative anchors.
+    for path in dict.fromkeys(r.get('video_path') for r in records if r.get('video_path')):
+        href = _video_link(path)
+        if href:
+            h = h.replace(f'<td>{escape(path)}</td>', f'<td><a href="{escape(href, quote=True)}">{escape(path)}</a></td>')
+            m = m.replace(_md(path), f'[{_md(path)}]({href})')
+    md += [f'<details><summary>Per-trial observations (n={len(records)})</summary>\n\n{m}\n</details>']
+    html += [f'<details><summary>Per-trial observations (n={len(records)})</summary>{h}</details>']
+    command = manifest.get('command', 'not recorded')
+    if isinstance(command, list):
+        command = shlex.join(str(arg) for arg in command)
+    manifest_json = json.dumps(manifest, indent=2, ensure_ascii=False)
+    md += ['## Regenerate', f'```sh\n{command}\n```', f'<details><summary>Full manifest JSON</summary>\n\n```json\n{manifest_json}\n```\n</details>']
+    html += [f'<footer><h2>Regenerate</h2><pre>{escape(command)}</pre><details><summary>Full manifest JSON</summary><pre>{escape(manifest_json)}</pre></details></footer>']
+    md_path, html_path = root/'scorecard.md', root/'scorecard.html'
+    md_path.write_text('\n\n'.join(md)+'\n', encoding='utf-8')
+    html_path.write_text(_document(title, ''.join(html)), encoding='utf-8')
+    return md_path, html_path
