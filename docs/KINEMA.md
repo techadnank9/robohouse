@@ -124,3 +124,17 @@ load and are not part of the state hash or determinism verification. Simulation
 time is control steps times the backend timestep and decimation. This adapter
 supports state-observation declarative tasks; camera policies need a renderer
 and are outside this shim's scope. The tutorial uses a Panda arm, not a humanoid.
+
+## NIST arena stand-in (until the official export lands)
+
+`nist_arena_standin/{drawer,lever_latch,cabinet,door}` follows the exact export layout (props.xml + task.yaml per task, `robot: panda`, geometric success predicate). It is NOT the official Ultimate Bots arena; dimensions and thresholds are ours.
+
+```bash
+K=third_party/kinema/kinema-modules
+$K/.venv-kinema/bin/python scripts/check_arena_export.py nist_arena_standin      # sanity-check every task
+cd $K && .venv-kinema/bin/python -m rlkit train --task-spec ../../../nist_arena_standin/drawer/task.yaml \
+   --backend mujoco_cpu --device cpu --envs 64 --iters 300 --seed 0 --run-name standin_drawer_strong   # ~50 s
+cd - && .venv/bin/hbench run --suite suites/kinema_nist_standin.yaml --adapter kinema --workers 4
+```
+
+When Kaushik's official export lands in `nist_arena/<task>/`: run the checker on it, copy the two stand-in suites, point `task_spec` at `nist_arena/<task>/task.yaml`, set `source: "workshop scene"`, and train the same strong + weak pair.
