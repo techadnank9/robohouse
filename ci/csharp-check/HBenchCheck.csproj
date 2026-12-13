@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER</DefineConstants>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory).nuget</RestorePackagesPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode>true</RestoreLockedMode>
+    <NuGetAudit>false</NuGetAudit>
+    <MLRuntime>$(MSBuildThisFileDirectory).deps/ml-agents/com.unity.ml-agents/Runtime</MLRuntime>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="RocketModFix.UnityEngine.Redist" Version="2022.3.62.3" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" />
+    <Compile Include="../../unity/Assets/HBench/*.cs" />
+    <Compile Include="Stubs/*.cs" />
+    <Compile Include="$(MLRuntime)/SideChannels/SideChannel.cs;$(MLRuntime)/SideChannels/SideChannelManager.cs;$(MLRuntime)/SideChannels/IncomingMessage.cs;$(MLRuntime)/SideChannels/OutgoingMessage.cs" />
+    <Compile Include="$(MLRuntime)/UnityAgentsException.cs;$(MLRuntime)/Actuators/ActionSpec.cs;$(MLRuntime)/Actuators/ActionSegment.cs;$(MLRuntime)/Actuators/IActionReceiver.cs;$(MLRuntime)/Actuators/IDiscreteActionMask.cs;$(MLRuntime)/Actuators/IHeuristicProvider.cs;$(MLRuntime)/Policies/BrainParameters.cs" />
+  </ItemGroup>
+  <Target Name="FetchPackages" BeforeTargets="CollectPackageReferences">
+    <Exec Command="sh &quot;$(MSBuildThisFileDirectory)fetch-packages.sh&quot;" />
+  </Target>
+  <Target Name="FetchMLAgents" BeforeTargets="PrepareForBuild">
+    <Exec Command="sh &quot;$(MSBuildThisFileDirectory)fetch-mlagents.sh&quot;" />
+  </Target>
+</Project>

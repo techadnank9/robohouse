@@ -214,3 +214,14 @@ These C# cases require the Editor/build; the Python tests alone do not validate 
 
 - [ML-Agents low-level Python API](https://github.com/Unity-Technologies/ml-agents/blob/develop/com.unity.ml-agents/Documentation~/Python-LLAPI-Documentation.md)
 - [Unity Physics.Simulate](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/simulate)
+
+## Editor-free C# compile check
+
+Run `ci/csharp-check/check.sh` from the repository root with .NET 8 installed at
+`~/.dotnet/dotnet`. It compiles all HBench scripts against NuGet
+`RocketModFix.UnityEngine.Redist` 2022.3.62.3 and Newtonsoft.Json 13.0.3, using pinned
+ML-Agents side-channel/action source plus signature-only Academy/Agent/policy/sensor
+stubs. The check passes with zero errors; no script fixes were needed. See
+[`ci/csharp-check/README.md`](../ci/csharp-check/README.md) for exact source coverage.
+This checks the Unity 2022.3 branch; serialization, scene wiring, native execution,
+package compatibility and Unity 6 still require the actual Editor/build.
