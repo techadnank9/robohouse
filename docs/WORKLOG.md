@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 14:50 Lane A: drawer + lever latch exports, version 2 (retrain needed)
+- Review of version 1 found the drawer was opened without the pull bar (fingers wedged behind the front panel). Version 2 shrouds the panel, slows the arm (action scale 0.25) and adds contact and velocity reward terms; success conditions unchanged. Details in `nist_arena/README.md`.
+- Verified, 50 seeded trials each through `hbench --adapter kinema`: drawer 300/100/25 iterations and zero action = 50/6/0/0 of 50; lever 50/50/46/0 of 50; 400/400 reproduced. Drawer rollout contacts: hand to pull bar only. Both pass `scripts/check_arena_export.py`.
+- **Lane B/C: policies trained on the 14:05 exports no longer match these task files; retrain.** Use the drawer for strong-vs-weak contrast; the lever is still easy.
+- Open: Unitree G1 variants of both tasks are being trained now (not pushed yet); official arena still not received.
+
 ## 14:40 Submission text, talk track, demo, site (Lane C)
 - `docs/SUBMISSION.md`: problem, what we built, results, why it matters, honest limits, reused vs built. Numbers re-derived from verify files: 1,275 / 1,275 real-physics trials reproduced, 0 crashes.
 - `docs/DEMO.md`: timed 2-minute talk track matched to `scripts/demo.sh` steps.

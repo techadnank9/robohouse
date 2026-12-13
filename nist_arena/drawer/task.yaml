@@ -5,13 +5,16 @@ robot: "panda"
 props: .
 control_dt: 0.02
 episode_seconds: 6
-action: {kind: position_offset, actuators: ["actuator1", "actuator2", "actuator3", "actuator4", "actuator5", "actuator6", "actuator7"], scale: 0.5, key: "home"}
+action: {kind: position_offset, actuators: ["actuator1", "actuator2", "actuator3", "actuator4", "actuator5", "actuator6", "actuator7"], scale: 0.25, key: "home"}
 reset: {key: "home", joint_noise: 0.1}
 goals:
   - {name: "drawer_open", center: [0.36, 0, 0.35], half_extents: [0, 0, 0], marker: 0.02, marker_rgba: [1, 0.75, 0.1, 1]}
 quantities:
   reach: {distance: ["body:hand@0,0,0.1034", "body:props/drawer"]}
   open: {distance: ["body:props/drawer", "goal:drawer_open"]}
+  touch: {contact: ["subtree:hand", "geom:props/pull_bar_geom"]}
+  bump: {contact: ["subtree:link0", "geom:props/carcass_body_geom"]}
+  bump_hood: {contact: ["subtree:link0", "geom:props/carcass_hood_geom"]}
 observations:
   - joint_pos
   - joint_vel
@@ -20,7 +23,10 @@ observations:
   - {rel: ["goal:drawer_open", "body:props/drawer"]}
 rewards:
   - {expr: "1 - tanh(10 * reach)", weight: 1}
+  - {expr: "touch", weight: 0.5}
   - {potential: "1 - tanh(5 * open)", weight: 20, gamma: 0.98}
+  - {expr: "bump + bump_hood", weight: -1}
   - {success: 10}
-  - {action_rate: 0.01}
+  - {action_rate: 0.05}
+  - {joint_vel: 0.0005}
 success: {when: "open < 0.03", hold_steps: 10, terminate: true}

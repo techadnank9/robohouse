@@ -6,8 +6,8 @@ package code, only our own scene exported to MJCF and `task.yaml`.
 
 | Folder | Task name | Apparatus | Success (pass criterion) | Where the threshold comes from |
 |---|---|---|---|---|
-| `drawer/` | `standin_drawer` | Drawer on a slide joint (0 to 0.22 m travel, damping 4), pull bar in front | `open < 0.03`: pull bar within 3 cm of the point 0.20 m out (drawer at least 0.17 m open), held 10 control steps | Ours. 0.20 m is the example in the team handoff contract (TASKS.md). Provisional. |
-| `lever_latch/` | `standin_lever` | Spring-return lever on a hinge (0 to 50 deg, spring 3, damper 0.05) | `press < 0.03`: press point within 3 cm of where it sits at 40 deg (lever past about 26 deg), held 10 steps | Ours. Provisional. |
+| `drawer/` | `standin_drawer` | Drawer on a slide joint (0 to 0.22 m travel, damping 8), pull bar in front; the front panel is shrouded by the carcass so only the bar can be pulled | `open < 0.03`: pull bar within 3 cm of the point 0.20 m out (drawer at least 0.17 m open), held 10 control steps | Ours. 0.20 m is the example in the team handoff contract (TASKS.md). Provisional. |
+| `lever_latch/` | `standin_lever` | Spring-return lever on a hinge (0 to 50 deg, spring 6, damper 0.1) | `press < 0.03`: press point within 3 cm of where it sits at 40 deg (lever past about 26 deg), held 10 steps | Ours. Provisional. |
 
 Not exported yet: `cabinet/`, `door/`.
 
@@ -20,7 +20,7 @@ Not exported yet: `cabinet/`, `door/`.
 - Exported with Kinema's exporter in batch mode:
   `-executeMethod Sky.Kinema.Editor.KinemaTaskExporter.ExportFromCommandLine -kinemaScene <scene> -kinemaRoot <root> -kinemaOut nist_arena/<task>`
 - Robot: `panda` (Kinema's bundled sample robot), base at the origin facing +x. Action: `position_offset` on the
-  seven arm actuators, scale 0.5, from the `home` keyframe. The gripper is not actuated.
+  seven arm actuators, scale 0.25, from the `home` keyframe. The gripper is not actuated.
 - Seeding: `reset: {key: home, joint_noise: 0.1}`, so seeded starts differ in the arm's joint angles. The
   apparatus itself does not vary between trials (no spawn regions).
 - There is no `meshes/` folder: every collider is a box, so the exporter wrote no mesh files.
@@ -39,11 +39,28 @@ Not exported yet: `cabinet/`, `door/`.
 - `scripts/check_arena_export.py nist_arena`: both OK (not touching at home, not solved at rest, a joint value
   reaches success, handle within 0.45 m of the fingertip).
 
-## First numbers (Apple M4, MuJoCo CPU, 64 envs)
+## Version 2 (14:50): what changed and why
 
-- PPO, 150 iterations, about 20 s per task: 64/64 eval episodes succeed on both tasks.
-- Through `hbench --adapter kinema`, 20 seeded trials each: trained policy 20/20 on both; zero-action policy 0/20
-  on both; 20 distinct final states out of 20 with the trained policy.
-- **Both tasks are easy.** Training success is already about 45% after 10 iterations, and the trained arm
-  finishes in under half a second of simulated time (the Panda's position actuators have no speed limit here).
-  A 25-iteration "weak" baseline will probably pass most trials; use about 10 iterations or fewer for contrast.
+A contact log of the first export showed the trained arm never touched the pull bar: it wedged its fingers into a
+5 mm gap behind the drawer front and dragged the panel. Version 2 closes that gap to 1 mm, shrouds the panel
+edges (hood, sill, cheeks), halves the action scale (0.5 to 0.25), doubles the drawer damping and lever spring,
+and adds reward terms: contact with the pull bar (+), contact with the carcass or backplate (-), action rate
+and joint velocity (-). The success conditions are unchanged. **Policies trained on version 1 must be retrained.**
+
+## Numbers for version 2 (Apple M4, MuJoCo CPU, 64 envs, `hbench --adapter kinema`, 50 seeded trials each)
+
+| Policy | drawer | lever_latch |
+|---|---|---|
+| PPO 300 iterations (about 50 s) | 50/50 | 50/50 |
+| PPO 100 iterations | 6/50 | 50/50 |
+| PPO 25 iterations | 0/50 | 46/50 |
+| Zero action | 0/50 | 0/50 |
+
+`hbench verify --sample 0`: 400 of 400 trials reproduced exactly. In a logged drawer rollout the only robot-prop
+contact is hand to pull bar.
+
+Known weak points:
+- **The lever is still too easy**: a 25-iteration policy passes 46/50. Use the drawer for strong-vs-weak contrast.
+- The lever is struck by the palm, and two arm links brush the backplate on the way, despite the penalty.
+- Peak hand speed is still about 2.7 m/s; successful trials finish in 0.3 to 0.5 s of simulated time.
+- The apparatus does not vary between trials; only the arm's start pose is seeded.
