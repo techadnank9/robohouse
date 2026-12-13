@@ -1,5 +1,11 @@
 # Two-minute demo
 
+**One command (13 s, real physics, no Unity):** `bash scripts/demo.sh`. It runs Unitree's walking policy on 5 seeded terrains, verifies 15/15 trials reproduce exactly, shows a nondeterministic sim getting caught (0/9), prints the paired McNemar comparison (stiff vs soft hold on slopes: 7 seeds only stiff survives, 0 the other way, p=0.016), and opens the scorecard.
+
+Talk track: "Humanoid claims are marketing videos. This is a results file you can rerun." / "Every number has its n and a 95% interval." / "Verify reruns each seed and diffs a hash of the final joint state." / "Same seeds for both controllers, so we can use a paired test and need far fewer trials." / "Unity, MuJoCo, ROS or a vendor API: one adapter interface."
+
+The sections below are the longer manual script with Unity and fallbacks.
+
 ## Prepare before presenting
 
 From the repository root:
