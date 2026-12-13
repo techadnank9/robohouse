@@ -1,5 +1,5 @@
 {
-  "run_id": "g1_walk-g1_walk-rl_walk_0.5-20261213-125640",
+  "run_id": "g1_walk-g1_walk-rl_walk_0.8-20261213-132758",
   "suite": {
     "name": "g1_walk",
     "path": "suites/g1_walk.yaml",
@@ -18,11 +18,11 @@
     "torch_version": "2.15.0",
     "torch_threads": 1,
     "enhanced_determinism": "MuJoCo + single-thread torch CPU, same machine",
-    "controller": "rl_walk_0.5",
+    "controller": "rl_walk_0.8",
     "controller_checksum": "motion.pt sha256 cf668f75b90d1abf",
-    "controller_note": "Unitree pretrained RL walking policy, commanded vx=0.5 m/s",
+    "controller_note": "Unitree pretrained RL walking policy, commanded vx=0.8 m/s",
     "adapter_kwargs": {
-      "controller": "rl_walk_0.5",
+      "controller": "rl_walk_0.8",
       "capture_video": false,
       "video_dir": null,
       "fps": 25,
@@ -31,7 +31,7 @@
     }
   },
   "robot": "unitree_g1 12-dof (unitree_rl_gym)",
-  "controller": "rl_walk_0.5",
+  "controller": "rl_walk_0.8",
   "controller_checksum": "motion.pt sha256 cf668f75b90d1abf",
   "physics": {
     "fixed_dt": 0.02,
@@ -256,7 +256,7 @@
     }
   },
   "git": {
-    "commit": "5537a8b16ade387546a6503c651d2450b6b40c86",
+    "commit": "cff21f4b5454b3e676370e5d3ec6bea812d0b5dc",
     "dirty": true
   },
   "platform": {
@@ -272,8 +272,8 @@
     "numpy": "2.5.5",
     "torch": "2.15.0"
   },
-  "started_at": "2026-12-13T20:56:40+00:00",
-  "ended_at": "2026-12-13T20:57:00+00:00",
+  "started_at": "2026-12-13T21:27:58+00:00",
+  "ended_at": "2026-12-13T21:28:16+00:00",
   "command": [
     "hbench",
     "run",
@@ -282,12 +282,20 @@
     "--adapter",
     "g1_walk",
     "--controller",
-    "rl_walk_0.5",
+    "rl_walk_0.8",
     "--trials",
     "40",
+    "--workers",
+    "4",
     "--out",
     "examples/g1_walk",
     "-q"
   ],
-  "determinism_note": "Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift."
+  "determinism_note": "Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.",
+  "throughput": {
+    "workers": 4,
+    "trials": 200,
+    "wall_s": 17.659,
+    "trials_per_s": 11.326
+  }
 }

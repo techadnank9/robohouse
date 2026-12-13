@@ -1,6 +1,6 @@
 # HANDOFF: hbench (RoboHouse Hack, Track 3 Humanoids)
 
-Status as of Dec 13 2026, ~1:05 PM PST. Submission deadline 6:00 PM, live demo right after.
+Status as of Dec 13 2026, ~1:30 PM PST. Agents: also read AGENTS.md (rules) and docs/WORKLOG.md (recent changes). Submission deadline 6:00 PM, live demo right after.
 
 ## What it is
 `hbench`: one command runs a humanoid through seeded NIST-style tasks and writes a scorecard anyone can rerun to the same numbers. Pitch: "Humanoid claims are marketing videos. This is a results file you can rerun." We benchmark existing controllers; we do not train anything.
@@ -23,7 +23,7 @@ Status as of Dec 13 2026, ~1:05 PM PST. Submission deadline 6:00 PM, live demo r
   - `unity`: ML-Agents side channel plus C# harness. Compiles with 0 errors via `ci/csharp-check`, but never run in a real Editor.
   - `process`: JSON-lines bridge over stdio or TCP, for ROS or a vendor API.
 - `explain`: LLM-written failure analysis via Nebius AI Studio, labelled on the scorecard. Needs `NEBIUS_API_KEY` in the environment; never commit it.
-- 67 tests pass: `.venv/bin/python -m pytest -q`
+- 73 tests pass: `.venv/bin/python -m pytest -q`
 
 ## Headline results (g1_walk, MuJoCo sim, 40 trials per task)
 - Curbs: 100% below 3.8 cm, 0% above 5.5 cm. Ramps: 100% up to 9.3°, 44% beyond. Pushes: survives up to ~190 N.

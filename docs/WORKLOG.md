@@ -1,0 +1,38 @@
+# Work log (newest first)
+
+All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
+
+## 13:30 Docs for agents and teammates
+- README rewritten top to bottom; added `AGENTS.md` (rules for any agent), `CLAUDE.md` (pointer for Claude Code), this work log.
+- Re-ran both G1 walking runs with `--workers 4` and timing: identical outcomes to the earlier serial runs (158/200, 173/200; curbs 19/40 vs 28/40, paired p=0.004). Both 200/200 reproduced.
+- Open: NIST arena export from Ultimate Bots for the Kinema adapter.
+
+## 13:24 Unity Kinema integration (Track 3 pipeline)
+- Read the organizer Track 3 doc: Unity's Kinema = Unity authors scenes and renders, Python runs MuJoCo; the NIST arena (door, lever latch, cabinets, drawers) exists in Unity. Sponsors OK'd keeping this repo public.
+- Kinema unpacked to `third_party/kinema/kinema-modules` (gitignored) with its own venv (py3.12, mujoco 3.16).
+- `--adapter kinema` (Codex) via the process protocol; `suites/kinema_tutorial*.yaml`. PPO trained 150 iterations in 23 s on CPU: 50/50; 25 iterations: 6/50. 100/100 reproduced.
+- Per-trial latency (policy ms, physics ms, control Hz achievable vs 50 Hz required, real-time factor) on scorecards; `--workers N` parallel runner, identical hashes to serial (9.1 to 15.1 trials/s with 4 workers; 8 workers was slower until worker threads were pinned to 1).
+- Manifests now write the home folder as `~`; verify expands it back.
+
+## 13:00 Results site and difficulty curves
+- Trials record seeded `conditions` (curb height, ramp angle, push force); scorecards plot success vs each. Found the policy's edge: curbs 100% under 3.8 cm, 0% over 5.5 cm.
+- `scripts/build_site.py` builds a results site from trial data; published privately as a Claude artifact.
+- Paired exact McNemar added to compare and `hbench power` (both controllers share seeds).
+
+## 12:45 G1 walking with Unitree's pretrained policy
+- `g1_walk` adapter: unitree_rl_gym `motion.pt`, run exactly as Unitree's MuJoCo deploy script, on seeded curb, ramp, step field and push terrain. Videos fixed (renderer must follow the per-trial model).
+- Leaderboard and power analysis (Codex). One-command demo `scripts/demo.sh` (13 s).
+
+## 12:30 Real physics and hedges
+- `mujoco_g1` adapter (G1 standing, push recovery, slopes) with MP4 per trial: hold_stiff 57/80, hold_soft 46/80, 80/80 reproduced.
+- `process` adapter (Codex): JSON-lines bridge for ROS / vendor APIs.
+- C# compile check without a Unity Editor (`ci/csharp-check`, .NET 8 + Unity 2022.3 reference assemblies): 0 errors; an injected bad API call does fail the build.
+
+## 12:05 Nebius and explain
+- Nebius key is an AI Studio inference key (no VMs). `hbench explain` writes a labelled LLM analysis from summary stats only.
+
+## 11:50 Core build (4 parts in parallel: Claude + 3 Codex jobs)
+- Part 1 (Claude): runner, mock adapter, manifest, CLI run/report/verify/compare, crash isolation, resume.
+- Part 2 (Codex): Wilson / bootstrap stats, self-contained HTML scorecard, compare.
+- Part 3 (Codex): Unity ML-Agents adapter + C# harness.
+- Part 4 (Codex): NIST-traced suites, README, demo script. NIST page has no thresholds; transcribed its task list from images (`docs/nist_source.md`).

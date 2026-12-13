@@ -14,9 +14,23 @@ Scores are unweighted means of measured task success rates; unrun tasks are excl
 
 | Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | curb_step | ramp_traverse | step_field | walk_flat | walk_push | Run scorecard |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | rl_walk_0.5 / unitree_g1 12-dof (unitree_rl_gym) | 100.0% | not verified | mujoco / g1_walk | 747ede40aa72 / not recorded | 7 | 2026-12-13T20:58:11+00:00 | unknown (different or empty task sets) | 100.0% [43.8%, 100.0%] (n=3) provisional | 100.0% [20.7%, 100.0%] (n=1) provisional | not measured (n=0; CI [0%, 100%]) | 100.0% [43.8%, 100.0%] (n=3) provisional | not measured (n=0; CI [0%, 100%]) | [scorecard](../examples/g1_walk_videos/g1_walk-g1_walk-rl_walk_0.5-20261213-125811/scorecard.html) |
-| 2 | rl_walk_0.8 / unitree_g1 12-dof (unitree_rl_gym) | 86.5% | 200/200 reproduced exactly (n=200) | mujoco / g1_walk | 747ede40aa72 / not recorded | 200 | 2026-12-13T20:57:02+00:00 | not assessed | 70.0% [54.6%, 81.9%] (n=40) provisional | 100.0% [91.2%, 100.0%] (n=40) provisional | 72.5% [57.2%, 83.9%] (n=40) provisional | 100.0% [91.2%, 100.0%] (n=40) provisional | 90.0% [76.9%, 96.0%] (n=40) provisional | [scorecard](../examples/g1_walk/g1_walk-g1_walk-rl_walk_0.8-20261213-125702/scorecard.html) |
-| 3 | rl_walk_0.5 / unitree_g1 12-dof (unitree_rl_gym) | 79.0% | 200/200 reproduced exactly (n=200) | mujoco / g1_walk | 747ede40aa72 / not recorded | 200 | 2026-12-13T20:56:40+00:00 | not assessed | 47.5% [32.9%, 62.5%] (n=40) provisional | 87.5% [73.9%, 94.5%] (n=40) provisional | 82.5% [68.0%, 91.3%] (n=40) provisional | 100.0% [91.2%, 100.0%] (n=40) provisional | 77.5% [62.5%, 87.7%] (n=40) provisional | [scorecard](../examples/g1_walk/g1_walk-g1_walk-rl_walk_0.5-20261213-125640/scorecard.html) |
+| 1 | rl_walk_0.5 / unitree_g1 12-dof (unitree_rl_gym) | 93.3% | 15/15 reproduced exactly (n=15) | mujoco / g1_walk | 747ede40aa72 / not recorded | 15 | 2026-12-13T20:58:11+00:00 | no (intervals overlap) | 100.0% [43.8%, 100.0%] (n=3) provisional | 100.0% [43.8%, 100.0%] (n=3) provisional | 66.7% [20.8%, 93.9%] (n=3) provisional | 100.0% [43.8%, 100.0%] (n=3) provisional | 100.0% [43.8%, 100.0%] (n=3) provisional | [scorecard](../examples/g1_walk_videos/g1_walk-g1_walk-rl_walk_0.5-20261213-125811/scorecard.html) |
+| 2 | rl_walk_0.8 / unitree_g1 12-dof (unitree_rl_gym) | 86.5% | 200/200 reproduced exactly (n=200) | mujoco / g1_walk | 747ede40aa72 / not recorded | 200 | 2026-12-13T21:27:58+00:00 | not assessed | 70.0% [54.6%, 81.9%] (n=40) provisional | 100.0% [91.2%, 100.0%] (n=40) provisional | 72.5% [57.2%, 83.9%] (n=40) provisional | 100.0% [91.2%, 100.0%] (n=40) provisional | 90.0% [76.9%, 96.0%] (n=40) provisional | [scorecard](../examples/g1_walk/g1_walk-g1_walk-rl_walk_0.8-20261213-132758/scorecard.html) |
+| 3 | rl_walk_0.5 / unitree_g1 12-dof (unitree_rl_gym) | 79.0% | 200/200 reproduced exactly (n=200) | mujoco / g1_walk | 747ede40aa72 / not recorded | 200 | 2026-12-13T21:27:34+00:00 | not assessed | 47.5% [32.9%, 62.5%] (n=40) provisional | 87.5% [73.9%, 94.5%] (n=40) provisional | 82.5% [68.0%, 91.3%] (n=40) provisional | 100.0% [91.2%, 100.0%] (n=40) provisional | 77.5% [62.5%, 87.7%] (n=40) provisional | [scorecard](../examples/g1_walk/g1_walk-g1_walk-rl_walk_0.5-20261213-132734/scorecard.html) |
+
+
+## kinema_tutorial
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | tutorial_reach | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | rlkit_policy / panda | 100.0% | 50/50 reproduced exactly (n=50) | kinema / kinema | not recorded / not recorded | 50 | 2026-12-13T21:24:31+00:00 | not assessed (single run) | 100.0% [92.9%, 100.0%] (n=50) | [scorecard](../examples/kinema/kinema_tutorial-kinema-rlkit_policy-20261213-132431/scorecard.html) |
+
+
+## kinema_tutorial_weak
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | tutorial_reach | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | rlkit_policy / panda | 12.0% | 50/50 reproduced exactly (n=50) | kinema / kinema | not recorded / not recorded | 50 | 2026-12-13T21:24:41+00:00 | not assessed (single run) | 12.0% [5.6%, 23.8%] (n=50) | [scorecard](../examples/kinema/kinema_tutorial_weak-kinema-rlkit_policy-20261213-132441/scorecard.html) |
 
 
 ## mujoco_g1
