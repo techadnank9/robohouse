@@ -24,6 +24,7 @@ nist_arena/
 ```
 
 - **Robot:** `robot: panda` (bundled, trains in minutes on CPU) for the manipulation tasks. `robot: g1` / `g1_with_hands` is supported by Kinema but is unlikely to get a working policy today.
+- **Make tasks discriminate:** place each station so the robot's home pose does not already almost solve it (our stand-in lever latch is a 50/50-for-everyone ceiling for exactly that reason).
 - **Success:** every `task.yaml` must have a `success:` predicate (e.g. drawer slide joint > 0.20 m held 10 steps, door hinge > 60°). It is the pass criterion hbench reports, so write down where each threshold came from.
 - **Seeding:** a `reset:` with `joint_noise` and/or `KinemaSpawnRegion`, so seeded trials differ.
 - **Self-check before pushing:** `python -m scene2mjcf check nist_arena/<task>` (round trip), `python -m taskdef inspect --task-spec nist_arena/<task>/task.yaml` (parses and compiles), and `python scripts/check_arena_export.py nist_arena` (robot not touching props at home, success not already true, the prop joint CAN reach success, handle within reach), all in the Kinema venv.
@@ -58,6 +59,7 @@ Setup: the Kinema venv at `third_party/kinema/kinema-modules/.venv-kinema` (see 
 ## Lane C: Adnan + Claude/Codex (harness, MuJoCo wrap, demo)
 
 - [x] **C1. MuJoCo-native arena stand-in** (done 13:55: `nist_arena_standin/` drawer, lever_latch, cabinet, door; generator `scripts/make_nist_standin.py`; all 4 pass the checker) (start now; don't wait on A): a small MJCF with a drawer (slide), lever latch (hinge), cabinet door (hinge) and room door (hinge), with the Panda from Kinema's bundled robot, plus matching `task.yaml` files in the exact Lane A layout under `nist_arena_standin/`. This lets B and C run the full pipeline before Kaushik's export arrives, and becomes the fallback if it never does. Clearly labelled "stand-in, not the official NIST arena".
+- [x] **C1b. Stand-in benchmarked** (14:00): strong vs weak PPO per station, 50 trials, 400/400 reproduced. cabinet 50 vs 2, door 49 vs 0, drawer 41 vs 0, lever 50 vs 50 (ceiling: lever is directly under the Panda's home pose). Policies in `third_party/kinema/kinema-modules/runs/standin_*` (~55 s each on CPU).
 - [ ] **C2. Validate every export when it lands** (tool ready: `third_party/kinema/kinema-modules/.venv-kinema/bin/python scripts/check_arena_export.py nist_arena`; Kaushik can run it himself before pushing) (MuJoCo wrap): load `props.xml` composed with the robot (`python -m scene2mjcf compose`), check it compiles in MuJoCo 3.16, check that the `success` predicate can trigger (scripted joint motion), and check that seeded resets actually vary. Report problems back to Kaushik within 15 minutes of each push.
 - [ ] **C3. `suites/kinema_nist_arena.yaml`**: one entry per exported task, `source: "workshop scene"`; `provisional: false` only where the threshold comes from the export or the organizers.
 - [ ] **C4. Benchmark runs:** strong vs weak policy per task, 50 trials each, `--workers 4`, `hbench verify --sample 0`, `hbench compare` (paired McNemar), commit to `examples/kinema_nist/`.

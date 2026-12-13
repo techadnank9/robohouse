@@ -1,0 +1,57 @@
+# NIST arena STAND-IN (not the official Ultimate Bots arena), Kinema + Panda, weak policy.
+# Swap task_spec to nist_arena/<task>/task.yaml once Kaushik's official export lands.
+suite: kinema_nist_standin_weak
+trials_per_task: 50
+base_seed: 7
+robot: panda (Kinema bundled)
+controller: rlkit_ppo_25iters
+fixed_dt: 0.02
+tasks:
+- id: drawer
+  category: manipulation
+  scene: standin_drawer
+  timeout_s: 5
+  success: kinema_success
+  source: hbench NIST-arena stand-in (not the official arena)
+  provisional: true
+  description: Open drawer by pulling the U-handle 15 cm (proxy for NIST "Open drawers")
+  params:
+    task_spec: nist_arena_standin/drawer/task.yaml
+    run_dir: runs/standin_drawer_weak
+    threshold_source: provisional (hbench)
+- id: lever_latch
+  category: manipulation
+  scene: standin_lever_latch
+  timeout_s: 4
+  success: kinema_success
+  source: hbench NIST-arena stand-in (not the official arena)
+  provisional: true
+  description: Push the lever latch 55 deg down against its spring (proxy for the NIST arena lever latch)
+  params:
+    task_spec: nist_arena_standin/lever_latch/task.yaml
+    run_dir: runs/standin_lever_latch_weak
+    threshold_source: provisional (hbench)
+- id: cabinet
+  category: manipulation
+  scene: standin_cabinet
+  timeout_s: 4
+  success: kinema_success
+  source: hbench NIST-arena stand-in (not the official arena)
+  provisional: true
+  description: Push the cabinet door 45 deg open (proxy for NIST "Open cabinets")
+  params:
+    task_spec: nist_arena_standin/cabinet/task.yaml
+    run_dir: runs/standin_cabinet_weak
+    threshold_source: provisional (hbench)
+- id: door
+  category: manipulation
+  scene: standin_door
+  timeout_s: 5
+  success: kinema_success
+  source: hbench NIST-arena stand-in (not the official arena)
+  provisional: true
+  description: Push a spring-closing door 60 deg open and hold it (door proxy, manipulation only)
+  params:
+    task_spec: nist_arena_standin/door/task.yaml
+    run_dir: runs/standin_door_weak
+    threshold_source: provisional (hbench)

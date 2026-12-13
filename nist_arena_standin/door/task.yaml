@@ -1,5 +1,5 @@
 # hbench NIST-arena STAND-IN (spring-closing door); NOT the official arena. Same contract as a Kinema Unity export.
-# Success: door free edge within 3 cm of its 35 deg-open position, held 10 steps against the closing spring.
+# Success: door free edge within 3 cm of its 60 deg-open position, held 10 steps against the closing spring.
 kinema_task: 1
 name: "standin_door"
 robot: "panda"
@@ -9,7 +9,7 @@ episode_seconds: 5
 action: {kind: position_offset, actuators: ["actuator1", "actuator2", "actuator3", "actuator4", "actuator5", "actuator6", "actuator7"], scale: 0.5, key: "home"}
 reset: {key: "home", joint_noise: 0.1}
 goals:
-  - {name: "open", center: [0.7262, -0.0702, 0.2900], half_extents: [0, 0, 0], marker: 0.02, marker_rgba: [0.2, 0.9, 0.3, 1]}
+  - {name: "open", center: [0.7905, -0.0000, 0.2900], half_extents: [0, 0, 0], marker: 0.02, marker_rgba: [0.2, 0.9, 0.3, 1]}
 viewer: {eye: [1.6, -1.0, 1.0], target: [0.6, 0, 0.35], fovy_deg: 40}
 quantities:
   reach: {distance: ["body:hand@0,0,0.1034", "body:props/door@0,-0.22,0.05"]}

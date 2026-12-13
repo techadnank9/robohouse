@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 14:00 Stand-in arena benchmarked (C1b)
+- PPO per station on CPU (300 iterations, ~55 s each) + a 25-iteration weak baseline. hbench, 50 seeded trials each, `--workers 4`: strong 190/200, weak 52/200; 400/400 reproduced.
+- Per station (strong vs weak, paired exact McNemar): cabinet 50/50 vs 2/50, door 49/50 vs 0/50, drawer 41/50 vs 0/50 (all p < 1e-12), lever latch 50/50 vs 50/50.
+- First pass had door and lever too easy (weak policy 50/50); hardened door 35 to 60 deg and lever 40 to 55 deg. Door now discriminates; the lever remains a ceiling because it sits under the Panda's home pose. Kept as an honest finding; the official arena replaces this.
+- Latency: ~0.1 ms policy + ~1.7 ms physics per control tick (~550 Hz achievable vs 50 Hz required).
+
 ## 13:55 NIST arena stand-in + export checker (Lane C, C1/C2)
 - `nist_arena_standin/{drawer,lever_latch,cabinet,door}`: MuJoCo props.xml + Kinema task.yaml in the exact Lane A export layout, robot panda, success = handle point within 3 cm of its open position held 10 steps. Labelled NOT the official arena. Generator: `scripts/make_nist_standin.py`.
 - `scripts/check_arena_export.py` (run in the Kinema venv): compiles via taskdef, checks robot not touching props at home, success not trivially true, a prop joint value can reach success, handle reach. Caught two real bugs in the stand-in (MJCF hinge ranges are degrees; door intersected the hand). All 4 now pass.

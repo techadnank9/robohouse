@@ -84,7 +84,7 @@ def main() -> None:
                 "Success: handle bar centre within 3 cm of its 15 cm-open position, held 10 steps."))
 
     # 2. lever latch: hinge about y with a return spring; push the lever tip down 40 deg
-    px, pz, L, a = 0.66, 0.40, 0.13, math.radians(40)
+    px, pz, L, a = 0.66, 0.40, 0.13, math.radians(55)
     write("lever_latch", f"""<!-- hbench NIST-arena stand-in: lever latch (NOT the official arena) -->
 <mujoco>
   <worldbody>
@@ -98,7 +98,7 @@ def main() -> None:
 </mujoco>
 """, task_yaml("lever_latch", "lever latch", f"body:props/lever@{-L},0,0",
                 (px - L * math.cos(a), 0.0, pz - L * math.sin(a)), 4,
-                "Success: lever tip within 3 cm of its 40 deg-down position, held 10 steps (spring returns it)."))
+                "Success: lever tip within 3 cm of its 55 deg-down position, held 10 steps (spring returns it)."))
 
     # 3. cabinet door: vertical hinge, push the free edge open (away from robot) 45 deg
     cx, cy, cz, W, b = 0.55, 0.12, 0.275, 0.24, math.radians(45)
@@ -117,7 +117,7 @@ def main() -> None:
                 "Success: door free edge within 3 cm of its 45 deg-open position, held 10 steps."))
 
     # 4. door: taller, heavier, with a closing spring; push open 45 deg and hold it there
-    dx, dy, dz, W2, c = 0.60, 0.11, 0.24, 0.22, math.radians(35)
+    dx, dy, dz, W2, c = 0.60, 0.11, 0.24, 0.22, math.radians(60)
     write("door", f"""<!-- hbench NIST-arena stand-in: spring-closing door (NOT the official arena) -->
 <mujoco>
   <worldbody>
@@ -130,7 +130,7 @@ def main() -> None:
 </mujoco>
 """, task_yaml("door", "spring-closing door", f"body:props/door@0,{-W2},0.05",
                 (dx + W2 * math.sin(c), dy - W2 * math.cos(c), dz + 0.05), 5,
-                "Success: door free edge within 3 cm of its 35 deg-open position, held 10 steps against the closing spring."))
+                "Success: door free edge within 3 cm of its 60 deg-open position, held 10 steps against the closing spring."))
 
     (OUT / "README.md").write_text("""# NIST arena STAND-IN (not the official arena)
 
@@ -141,9 +141,9 @@ before Kaushik's export of the official Ultimate Bots NIST arena lands.
 | Task | Mechanism | Success (point within 3 cm of goal, held 10 steps) |
 |---|---|---|
 | drawer | slide joint, U-handle | handle pulled 15 cm toward the robot (requires hooking the handle) |
-| lever_latch | hinge with return spring | lever tip pushed 40 deg down |
+| lever_latch | hinge with return spring | lever tip pushed 55 deg down |
 | cabinet | vertical hinge | free edge pushed 45 deg open |
-| door | vertical hinge, closing spring, heavier | free edge pushed 35 deg open and held |
+| door | vertical hinge, closing spring, heavier | free edge pushed 60 deg open and held |
 
 Robot: Kinema's bundled Franka Panda (`robot: panda`). Dimensions, springs and thresholds are ours (provisional),
 chosen for a Panda at the origin. MJCF joint ranges are in degrees (MuJoCo default); they are not NIST apparatus dimensions (NIST has not published them).

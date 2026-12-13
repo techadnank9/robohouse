@@ -21,6 +21,7 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 - **Capability edge from difficulty curves:** curbs 100% below 3.8 cm and 0% above 5.5 cm; ramps 100% up to 9.3°, then 44%; lateral shoves survived up to about 190 N.
 - **Paired seeds matter:** both controllers saw identical terrain on every seed. The unpaired Fisher test on curbs gives p = 0.07 and misses the effect.
 - **Unity Kinema** (the Track 3 pipeline), on Kinema's tutorial reach task (`examples/kinema/`): PPO policy 50/50, weak 25-iteration policy 6/50.
+- **NIST arena stand-in** (Kinema + Panda, `examples/kinema_nist_standin/`, NOT the official arena; our thresholds): strong PPO vs 25-iteration policy, 50 seeded trials each: cabinet 50/50 vs 2/50, door 49/50 vs 0/50, drawer 41/50 vs 0/50 (all paired p < 1e-12), lever latch 50/50 vs 50/50 (too easy from the Panda's home pose: does not discriminate). 400/400 reproduced.
 - **Reproducibility:** `hbench verify` reruns every seed and diffs a hash of the final state. All real-physics runs reproduce exactly.
 
 All thresholds and terrain ranges are ours and marked `provisional: true`. NIST publishes the task list but no pass criteria ([docs/nist_source.md](docs/nist_source.md)).

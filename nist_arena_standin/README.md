@@ -7,9 +7,9 @@ before Kaushik's export of the official Ultimate Bots NIST arena lands.
 | Task | Mechanism | Success (point within 3 cm of goal, held 10 steps) |
 |---|---|---|
 | drawer | slide joint, U-handle | handle pulled 15 cm toward the robot (requires hooking the handle) |
-| lever_latch | hinge with return spring | lever tip pushed 40 deg down |
+| lever_latch | hinge with return spring | lever tip pushed 55 deg down |
 | cabinet | vertical hinge | free edge pushed 45 deg open |
-| door | vertical hinge, closing spring, heavier | free edge pushed 35 deg open and held |
+| door | vertical hinge, closing spring, heavier | free edge pushed 60 deg open and held |
 
 Robot: Kinema's bundled Franka Panda (`robot: panda`). Dimensions, springs and thresholds are ours (provisional),
 chosen for a Panda at the origin. MJCF joint ranges are in degrees (MuJoCo default); they are not NIST apparatus dimensions (NIST has not published them).
