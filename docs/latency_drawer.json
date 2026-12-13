@@ -1,0 +1,46 @@
+{
+  "run": "runs/unity_drawer_strong",
+  "onnx": "runs/unity_drawer_strong/onnx/policy.onnx",
+  "task_spec": "../../../nist_arena/drawer/task.yaml",
+  "batch_size": 1,
+  "threads": 1,
+  "observations": 2000,
+  "rounds": 5,
+  "required_hz": 50.0,
+  "physics_step": {
+    "calls": 2000,
+    "mean_ms": 1.0191496841434855,
+    "p50_ms": 0.9196045284625143,
+    "p99_ms": 1.9244133436586708,
+    "max_ms": 3.3253749716095626
+  },
+  "pytorch": {
+    "calls": 10000,
+    "mean_ms": 0.04725659561227076,
+    "p50_ms": 0.04050001734867692,
+    "p99_ms": 0.1514629740267993,
+    "max_ms": 0.5355830071493983,
+    "policy_only_hz": 21161.067297457575,
+    "control_loop_hz": 937.7289115636438
+  },
+  "onnx_runtime": {
+    "calls": 10000,
+    "mean_ms": 0.007275228673825041,
+    "p50_ms": 0.006416987162083387,
+    "p99_ms": 0.028957962640561163,
+    "max_ms": 0.12074998812749982,
+    "policy_only_hz": 137452.724145678,
+    "control_loop_hz": 974.2553863538054
+  },
+  "action_max_abs_diff": 3.337860107421875e-06,
+  "action_max_abs_value": 7.573139190673828,
+  "machine": {
+    "cpu": "arm",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "onnxruntime": "1.32.0"
+  },
+  "speedup_mean": 6.4955478007573095,
+  "speedup_p99": 5.230443035887009
+}

@@ -2,6 +2,13 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 15:15 Lane B: latency before/after on the Unity drawer policy (version 2 export)
+- Trained `runs/unity_drawer_strong` on Jason's Mac from `nist_arena/drawer/task.yaml` (300 iterations, 64 envs, 119.6 s; 64/64 in `rlkit eval`), exported to ONNX, ran `scripts/latency.py`.
+- PyTorch eager 0.0473 ms mean / 0.1515 ms p99 vs ONNX Runtime 0.0073 ms / 0.0290 ms (6.5x mean, 5.2x p99), 10,000 calls each; max action difference 3.3e-06. Control loop 938 to 974 Hz (+3.9%); required 50 Hz. Added as a section in `docs/LATENCY.md`, raw data in `docs/latency_drawer.json`.
+- Measured with other apps open (load average about 6): absolute times run higher than the 14:05 tutorial table; a second pass gave 6.5x again. A first pass taken while a MuJoCo viewer was running was discarded.
+- Also added two live viewers: `scripts/play_policy.py` (any Kinema run) and `scripts/play_g1_walk.py` (g1_walk adapter; first six curb trials match the committed run seed for seed).
+- Open: README and site still quote the tutorial numbers (C5); latency not measured on the G1 drawer policy.
+
 ## 15:05 Lane A: Unitree G1 variants of drawer + lever latch
 - `nist_arena/drawer_g1` and `nist_arena/lever_latch_g1`: `robot: g1`, right arm only, torso held by a static front/back brace (no balance controller; unbraced it tips over and nothing trained in three attempts). Exported from Unity by the same builder. Stand-ins, provisional thresholds.
 - Verified, 50 seeded trials each (`nist_arena/hbench_suite_g1.yaml`): PPO 500/100/25 iterations and zero action = drawer 50/41/0/0, lever 50/10/0/0 of 50; 400/400 reproduced; both pass the two Kinema self-checks and `check_arena_export.py`.

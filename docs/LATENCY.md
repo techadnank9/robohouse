@@ -35,6 +35,29 @@ So ONNX makes inference 5.5x faster, but in simulation the whole loop gains only
 matters where the policy is the bottleneck: many policies on one CPU, or an onboard computer much slower
 than this laptop.
 
+## Arena task: Unity drawer (version 2 export)
+
+Same script on a policy for a NIST-style task: `nist_arena/drawer` (Panda pulls the drawer bar 0.20 m out),
+PPO, 300 iterations, 64 environments, trained on this machine in 119.6 s; 64/64 in `rlkit eval`.
+Raw numbers: [latency_drawer.json](latency_drawer.json). Measured 15:08 with other apps open (load average
+about 6), so absolute times are a little higher than the tutorial table above; the ratio is what carries over.
+
+| Runtime | Calls | Mean | p50 | p99 | Max | Policy-only rate |
+|---|---|---|---|---|---|---|
+| Before: PyTorch eager | 10,000 | 0.0473 ms | 0.0405 ms | 0.1515 ms | 0.536 ms | 21,161 Hz |
+| After: ONNX Runtime | 10,000 | 0.0073 ms | 0.0064 ms | 0.0290 ms | 0.121 ms | 137,453 Hz |
+| Speedup (before / after) | | 6.5x | 6.3x | 5.2x | 4.4x | 6.5x |
+
+**Actions still match:** largest difference 3.3e-06 over 2,000 observations, on actions as large as 7.57.
+
+| Runtime | Policy | Physics | Tick | Control rate achievable | Policy share of tick |
+|---|---|---|---|---|---|
+| Before: PyTorch eager | 0.0473 ms | 1.019 ms | 1.066 ms | 938 Hz | 4.4% |
+| After: ONNX Runtime | 0.0073 ms | 1.019 ms | 1.026 ms | 974 Hz | 0.7% |
+
+Same picture as the tutorial task: inference is 6.5x faster, the whole loop gains 3.9%, and both
+runtimes clear the required 50 Hz by a factor of at least 18. Physics p99 is 1.92 ms.
+
 ## Method
 
 - Same machine, same inputs, same process. Batch size 1, one CPU thread for each runtime.
