@@ -76,6 +76,55 @@ def _mini_md(lines) -> str:
     return ''.join(out).replace('**', '').replace('*', '')
 
 
+def _difficulty_curves(records) -> tuple[str, str]:
+    """Success vs each seeded numeric condition (curb height, ramp angle, push force), 4 equal-width bins."""
+    from .stats import wilson_interval
+    by_task: dict[str, list] = {}
+    for r in records:
+        if r.get('failure_reason') != 'crash' and r.get('conditions'):
+            by_task.setdefault(r['task_id'], []).append(r)
+    html, md = [], []
+    for task, rs in by_task.items():
+        keys = [k for k, v in rs[0]['conditions'].items() if isinstance(v, (int, float)) and not isinstance(v, bool)]
+        for key in keys:
+            vals = [abs(float(r['conditions'][key])) if key.startswith('push_force') else float(r['conditions'][key])
+                    for r in rs if isinstance(r['conditions'].get(key), (int, float))]
+            if len(vals) < 8 or max(vals) - min(vals) < 1e-9:
+                continue
+            lo, hi = min(vals), max(vals)
+            w = (hi - lo) / 4
+            bins = [[0, 0] for _ in range(4)]
+            for r, v in zip(rs, vals):
+                i = min(3, int((v - lo) / w))
+                bins[i][0] += int(bool(r['success']))
+                bins[i][1] += 1
+            label = key.replace('push_force_N', 'push force, N (abs)')
+            rows, mrows = [], []
+            for i, (k, n) in enumerate(bins):
+                a, b = lo + i * w, lo + (i + 1) * w
+                rng = f'{a:.3g}–{b:.3g}'
+                if not n:
+                    rows.append(f'<tr><td>{rng}</td><td colspan="2">no trials (n=0)</td></tr>')
+                    continue
+                cl, ch = wilson_interval(k, n)
+                rate = k / n
+                rows.append(f'<tr><td>{rng}</td><td><div class="dbar"><span style="width:{rate*100:.1f}%"></span>'
+                            f'<i style="left:{cl*100:.1f}%;width:{(ch-cl)*100:.1f}%"></i></div></td>'
+                            f'<td class="number">{rate:.0%} [{cl:.0%}, {ch:.0%}] (n={n})</td></tr>')
+                mrows.append(f'| {rng} | {rate:.0%} [{cl:.0%}, {ch:.0%}] (n={n}) |')
+            html.append(f'<h3>{escape(task)} vs {escape(label)}</h3><table class="dtab"><thead><tr><th>{escape(label)}</th>'
+                        f'<th>Success rate</th><th>[Wilson 95% CI] (n)</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+            md.append(f'### {task} vs {label}\n\n| {label} | success [95% CI] (n) |\n|---|---|\n' + '\n'.join(mrows))
+    if not html:
+        return '', ''
+    intro = ('<h2>Difficulty curves</h2><p>Each trial samples its difficulty from the seed. Success rate per equal-width '
+             'bin of the sampled value shows where the controller stops coping. Bars: observed rate; shaded band: Wilson 95% interval.</p>')
+    return intro + ''.join(html), '## Difficulty curves\n\n' + '\n\n'.join(md)
+
+
+CSS += '.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}'
+
+
 def _document(title, body):
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><style>{CSS}</style></head><body><main>{body}</main></body></html>'
 
@@ -167,6 +216,10 @@ def write_report(run_dir: str | Path) -> tuple[Path, Path]:
     if tiles:
         html += [f'<h2>Failure gallery</h2><p>Top-down root trace of failed trials (showing {len(tiles)} of n={len(failed)} failures). Dot replays the trial.</p><div class="gallery">{"".join(tiles)}</div>']
         md += [f'## Failure gallery\n\n{len(failed)} failed trials have trace SVGs in `videos/`.']
+    dh, dm = _difficulty_curves(records)
+    if dh:
+        html += [dh]
+        md += [dm]
     vids = [r for r in records if str(r.get('video_path') or '').endswith('.mp4') and (root / str(r['video_path'])).is_file()]
     if vids:
         fails = [r for r in vids if not r.get('success')][:6]

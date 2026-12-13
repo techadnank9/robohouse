@@ -88,3 +88,11 @@ def test_controllers_differ(suite_path, tmp_path):
     a = read_trials(run_suite(suite, MockAdapter("baseline"), tmp_path / "a", "mock"))
     b = read_trials(run_suite(suite, MockAdapter("cautious"), tmp_path / "b", "mock"))
     assert [r["state_hash"] for r in a] != [r["state_hash"] for r in b]
+
+
+def test_conditions_recorded(tmp_path):
+    from hbench.metrics import to_record
+    from hbench.types import TrialRaw
+    raw = TrialRaw(True, None, 1.0, [{"t": 0, "type": "task_start", "curb_height_m": 0.05}, {"t": 2, "type": "push", "force_N": -120.0}], [], {"robot": [0.0]})
+    rec = to_record(raw, run_id="r", task=TaskConfig("c", "mobility", "s", 10, "x", "x"), seed=1, trial_index=0, wall_time_s=0.1)
+    assert rec.conditions == {"curb_height_m": 0.05, "push_force_N": -120.0}

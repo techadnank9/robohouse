@@ -127,6 +127,20 @@ NIST publishes **no numeric thresholds, apparatus dimensions, or timing limits o
 
 For Track 3, the contribution is a repeatable evaluation layer around the organizers' humanoid and controller. The deployment path is practical: any lab can publish a results file with its build, suite, seeds, and manifest; buyers can compare procurement evidence under matched conditions; robot teams can use the runner and comparison output for regression gates in CI. Gate thresholds and acceptance decisions must be chosen by that team. Transfer to physical hardware requires an appropriate adapter and real-world validation.
 
+## Results so far (real physics, all reproduced)
+
+Unitree's pretrained G1 walking policy, MuJoCo, 40 seeded trials per task per controller, `examples/g1_walk/`. `hbench verify --sample 0`: **400 of 400 trials reproduced exactly.**
+
+| Task (NIST proxy) | rl_walk_0.5 | rl_walk_0.8 | Paired exact McNemar |
+|---|---|---|---|
+| walk_flat (control) | 40/40 | 40/40 | p=1 |
+| curb_step (Curbs) | 19/40 | 28/40 | **p=0.004** (9 seeds only 0.8 passes, 0 the reverse) |
+| ramp_traverse (Ramps) | 35/40 | 40/40 | p=0.06 |
+| step_field (Step fields) | 33/40 | 29/40 | p=0.39 |
+| walk_push (not NIST) | 31/40 | 36/40 | p=0.06 |
+
+Difficulty curves (rl_walk_0.5) locate the capability edge: curbs **100% below 3.8 cm, 0% above 5.5 cm**; ramps 100% up to 9.3 deg, 44% beyond; lateral shoves survived up to ~190 N, 56% at 190-236 N. The same seeds for both controllers make the comparison paired: the unpaired Fisher test on curbs gives p=0.07 and would have missed the effect. All thresholds and ranges are ours (provisional); this is simulation only.
+
 ## Real-physics backend: Unitree G1 in MuJoCo
 
 A second sim behind the same adapter interface, so the pipeline is proven on genuine physics on any laptop:

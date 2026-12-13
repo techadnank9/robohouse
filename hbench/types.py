@@ -75,6 +75,7 @@ class TrialRecord:
     state_hash: str
     video_path: Optional[str]
     provisional: bool = True
+    conditions: dict[str, Any] = field(default_factory=dict)  # seeded trial difficulty, e.g. curb_height_m
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
