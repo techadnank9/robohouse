@@ -2,6 +2,13 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 14:25 Unity exports benchmarked; parallel Kinema bug fixed (Lane C)
+- Kaushik's `nist_arena/{drawer,lever_latch}` (Unity 6000.7 scenes exported with Kinema) pass `scripts/check_arena_export.py`.
+- Trained strong (300 it.) + weak (25 it.) PPO for both; Kinema's own `rlkit eval`: drawer strong 100%, weak 17%.
+- First hbench run showed strong 3/100: **harness bug**, not the policy. With `--workers 4`, parallel Kinema shims composed the same scene into one shared cache file (one read it half-written), and the process adapter then refused every later trial. Fixes: per-process `SCENE2MJCF_CACHE`; process adapter respawns its bridge after a crash (test updated); `hbench run` and `verify` now warn loudly on crashed trials and a run with crashes is never badged clean (verify had said "3 of 3 reproduced" while skipping 97 crashes).
+- Rerun: drawer 50/50 vs 9/50 (paired p = 9e-13), lever latch 50/50 vs 45/50 (p = 0.06). 200/200 reproduced, 0 crashes. Stand-in rerun identical to before (its earlier numbers were valid).
+- Jason's latency table (docs/LATENCY.md) folded into README.
+
 ## 14:05 Lane A: Unity Editor up, drawer + lever latch exported from Unity (stand-ins)
 - A1/A3: Unity 6000.7.0f1 (macOS, Apple M4), URP 17.7.0 project; Kinema exporter added as a `file:` package; Domain Randomizer 0.3.0-exp.1 tarball installed (SHA-256 verified, compiles).
 - A4/A5: `nist_arena/drawer` and `nist_arena/lever_latch`, built by `unity/Assets/HBenchArena/Editor/StandinArenaBuilder.cs` and exported with Kinema's batch exporter. **hbench-built stand-ins, not the official arena** (`nist_arena/README.md`). Robot `panda`, success in goal-distance form.

@@ -72,7 +72,11 @@ def cmd_run(a) -> int:
         adapter.close()
     recs = read_trials(run_dir)
     ok = sum(r["success"] for r in recs)
+    crashed = sum(r["failure_reason"] == "crash" for r in recs)
     print(f"\nrun_id: {run_dir.name}  ({ok}/{len(recs)} trials passed)\nresults: {run_dir}")
+    if crashed:
+        print(f"WARNING: {crashed} of {len(recs)} trials CRASHED (harness/sim error, not a robot failure). "
+              f"See state_hash 'crash:...' in trials.jsonl and .hbench-process.log before trusting this run.")
     if not a.no_report:
         _try_report(run_dir)
     return 0
@@ -100,7 +104,11 @@ def cmd_verify(a) -> int:
     if suite.sha256 != manifest["suite"]["sha256"]:
         print("WARNING: suite file hash differs from manifest")
     tasks = {t.id: t for t in suite.tasks}
-    records = [r for r in read_trials(run_dir) if r["failure_reason"] != "crash"]
+    all_records = read_trials(run_dir)
+    records = [r for r in all_records if r["failure_reason"] != "crash"]
+    n_crash = len(all_records) - len(records)
+    if n_crash:
+        print(f"WARNING: {n_crash} of {len(all_records)} trials crashed in the original run and cannot be verified.")
     if a.task:
         records = [r for r in records if r["task_id"] in set(a.task.split(","))]
     sample = records
@@ -131,7 +139,10 @@ def cmd_verify(a) -> int:
         adapter.close()
     checked = len(sample)
     badge = "reproduced" if checked and reproduced == checked else ("drifted" if checked else "not_verified")
+    if n_crash:
+        badge = "drifted" if badge == "reproduced" else badge  # a run with crashes is never shown as clean
     out = {"run_id": manifest["run_id"], "checked": checked, "reproduced": reproduced, "drifted": drifted,
+           "crashed_in_run": n_crash,
            "badge": badge, "checked_at": now_iso(), "fields": list(VERIFY_FIELDS),
            "platform": None}
     try:

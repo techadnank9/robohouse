@@ -153,8 +153,8 @@ def test_trial_errors_after_handshake(behavior, exception, tmp_path, monkeypatch
         assert adapter.info()['sim'] == 'test'
         with pytest.raises(exception):
             adapter.reset(TASK, 42)
-        assert adapter._proc.poll() is not None
-        with pytest.raises(RuntimeError, match='closed'):
+        assert adapter._proc is None            # crashed child was terminated and released
+        with pytest.raises(exception):          # next trial respawns the bridge (same fault again here)
             adapter.reset(TASK, 43)
     finally:
         adapter.close()

@@ -21,6 +21,8 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 - **Capability edge from difficulty curves:** curbs 100% below 3.8 cm and 0% above 5.5 cm; ramps 100% up to 9.3°, then 44%; lateral shoves survived up to about 190 N.
 - **Paired seeds matter:** both controllers saw identical terrain on every seed. The unpaired Fisher test on curbs gives p = 0.07 and misses the effect.
 - **Unity Kinema** (the Track 3 pipeline), on Kinema's tutorial reach task (`examples/kinema/`): PPO policy 50/50, weak 25-iteration policy 6/50.
+- **Unity → Kinema → hbench, end to end** (`examples/kinema_nist_unity/`): drawer and lever latch scenes authored in the Unity Editor (6000.7) and exported with Kinema's exporter (`nist_arena/`, hbench-built, not the official arena). Strong vs 25-iteration PPO, 50 seeded trials each: drawer 50/50 vs 9/50 (paired p = 9e-13), lever latch 50/50 vs 45/50 (p = 0.06). 200/200 reproduced.
+- **Policy latency before/after** ([docs/LATENCY.md](docs/LATENCY.md)): ONNX Runtime vs PyTorch eager on a Kinema policy, 10,000 calls: 0.0333 ms to 0.0061 ms mean (5.5x), actions match to 1.9e-06. The whole sim control loop gains only 3.7% because physics is 96% of each tick; both clear 50 Hz by 26x.
 - **NIST arena stand-in** (Kinema + Panda, `examples/kinema_nist_standin/`, NOT the official arena; our thresholds): strong PPO vs 25-iteration policy, 50 seeded trials each: cabinet 50/50 vs 2/50, door 49/50 vs 0/50, drawer 41/50 vs 0/50 (all paired p < 1e-12), lever latch 50/50 vs 50/50 (too easy from the Panda's home pose: does not discriminate). 400/400 reproduced.
 - **Reproducibility:** `hbench verify` reruns every seed and diffs a hash of the final state. All real-physics runs reproduce exactly.
 

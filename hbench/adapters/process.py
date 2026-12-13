@@ -157,8 +157,10 @@ class ProcessAdapter:
             raise RuntimeError('trial has no result yet')
         return self._raw
 
-    def _dispose(self):
-        self._closed = True
+    def _dispose(self, final: bool = False):
+        # final=True only from close(). A crash disposes the connection but not the adapter, so the next
+        # reset() respawns the bridge instead of failing every remaining trial.
+        self._closed = final
         if self._sock is not None:
             try:
                 self._sock.shutdown(socket.SHUT_RDWR)
@@ -176,7 +178,12 @@ class ProcessAdapter:
             self._thread.join(timeout=0.5)
         for stream in (self._reader, self._writer, self._sock, self._log):
             if stream is not None:
-                stream.close()
+                try:
+                    stream.close()
+                except OSError:
+                    pass
+        self._proc = self._sock = self._reader = self._writer = self._log = self._thread = None
+        self._messages = queue.Queue()
 
     def close(self) -> None:
         if self._closed:
@@ -188,4 +195,4 @@ class ProcessAdapter:
                     self._proc.wait(timeout=0.5)
             except (OSError, ValueError, subprocess.TimeoutExpired):
                 pass
-        self._dispose()
+        self._dispose(final=True)

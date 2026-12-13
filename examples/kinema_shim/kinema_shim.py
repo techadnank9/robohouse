@@ -178,7 +178,8 @@ def main():
     parser.add_argument('--run-dir', default='runs/reach')
     args = parser.parse_args()
     # Kinema resolves run config/robot assets relative to its checkout.
-    os.environ.setdefault('SCENE2MJCF_CACHE', str(ROOT / '.codex-logs/tmp/kinema-cache'))
+    # one cache per process: parallel workers composing the same scene into a shared cache race on the file
+    os.environ.setdefault('SCENE2MJCF_CACHE', str(ROOT / '.codex-logs/tmp/kinema-cache' / str(os.getpid())))
     os.chdir(KINEMA)
     protocol_out = sys.stdout
     with redirect_stdout(sys.stderr):
