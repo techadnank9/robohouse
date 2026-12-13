@@ -1,0 +1,71 @@
+suite: kinema_nist_g1_standin
+trials_per_task: 50
+base_seed: 42
+robot: unitree_g1
+controller: rlkit_policy
+fixed_dt: 0.02
+tasks:
+  - id: drawer_g1_strong
+    category: manipulation
+    scene: drawer_g1
+    timeout_s: 6
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/drawer_g1/task.yaml, run_dir: runs/v5_drawer_g1_strong}
+  - id: drawer_g1_it100
+    category: manipulation
+    scene: drawer_g1
+    timeout_s: 6
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/drawer_g1/task.yaml, run_dir: runs/v5_drawer_g1_it100}
+  - id: drawer_g1_it25
+    category: manipulation
+    scene: drawer_g1
+    timeout_s: 6
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/drawer_g1/task.yaml, run_dir: runs/v5_drawer_g1_it25}
+  - id: drawer_g1_zero
+    category: manipulation
+    scene: drawer_g1
+    timeout_s: 6
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/drawer_g1/task.yaml}
+  - id: lever_latch_g1_strong
+    category: manipulation
+    scene: lever_latch_g1
+    timeout_s: 5
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/lever_latch_g1/task.yaml, run_dir: runs/v5_lever_latch_g1_strong}
+  - id: lever_latch_g1_it100
+    category: manipulation
+    scene: lever_latch_g1
+    timeout_s: 5
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/lever_latch_g1/task.yaml, run_dir: runs/v5_lever_latch_g1_it100}
+  - id: lever_latch_g1_it25
+    category: manipulation
+    scene: lever_latch_g1
+    timeout_s: 5
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/lever_latch_g1/task.yaml, run_dir: runs/v5_lever_latch_g1_it25}
+  - id: lever_latch_g1_zero
+    category: manipulation
+    scene: lever_latch_g1
+    timeout_s: 5
+    success: kinema_success
+    source: "workshop scene"
+    provisional: true
+    params: {task_spec: nist_arena/lever_latch_g1/task.yaml}

@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 15:05 Lane A: Unitree G1 variants of drawer + lever latch
+- `nist_arena/drawer_g1` and `nist_arena/lever_latch_g1`: `robot: g1`, right arm only, torso held by a static front/back brace (no balance controller; unbraced it tips over and nothing trained in three attempts). Exported from Unity by the same builder. Stand-ins, provisional thresholds.
+- Verified, 50 seeded trials each (`nist_arena/hbench_suite_g1.yaml`): PPO 500/100/25 iterations and zero action = drawer 50/41/0/0, lever 50/10/0/0 of 50; 400/400 reproduced; both pass the two Kinema self-checks and `check_arena_export.py`.
+- Gotcha: fetch the G1 model into the shim's cache first (command in `nist_arena/README.md`), otherwise every trial is a `crash`.
+- Open: this is braced arm manipulation, not loco-manipulation; wrist speed is unrealistic (> 5 m/s); official arena still not received; cabinet and door not exported.
+
 ## 14:50 Lane A: drawer + lever latch exports, version 2 (retrain needed)
 - Review of version 1 found the drawer was opened without the pull bar (fingers wedged behind the front panel). Version 2 shrouds the panel, slows the arm (action scale 0.25) and adds contact and velocity reward terms; success conditions unchanged. Details in `nist_arena/README.md`.
 - Verified, 50 seeded trials each through `hbench --adapter kinema`: drawer 300/100/25 iterations and zero action = 50/6/0/0 of 50; lever 50/50/46/0 of 50; 400/400 reproduced. Drawer rollout contacts: hand to pull bar only. Both pass `scripts/check_arena_export.py`.

@@ -34,6 +34,7 @@ public static class StandinArenaBuilder
         public Vector3 leverPress;     // Unity position of the lever's press point at rest
         public string fallBody;        // body whose height marks a fall when it drops below fallHeight (empty = none)
         public float fallHeight;
+        public bool torsoBrace;        // static plates in front of and behind the torso (a stand-in for a safety gantry)
     }
 
     public static readonly Rig Panda = new()
@@ -63,7 +64,7 @@ public static class StandinArenaBuilder
         actionScale = 0.8f, jointNoise = 0.05f,
         drawerBar = new Vector3(0.26f, 0.85f, -0.15f), drawerOpen = 0.12f,
         leverPress = new Vector3(0.28f, 0.90f, -0.15f),
-        fallBody = "body:pelvis", fallHeight = 0.6f,
+        fallBody = "body:pelvis", fallHeight = 0.6f, torsoBrace = true,
     };
 
     [MenuItem("HBench/Build Stand-in Arena (Panda)")]
@@ -113,6 +114,17 @@ public static class StandinArenaBuilder
         task.keyframe = rig.keyframe;
         task.jointNoise = rig.jointNoise;        // seeded starts differ through the reset joint noise
         return task;
+    }
+
+    // The G1 has no balance controller here: it only holds its standing pose, and swinging one arm tips it over.
+    // Two static plates, 5 mm in front of and behind the torso, keep it upright the way a safety gantry would.
+    static void AddTorsoBrace(GameObject root, Rig rig)
+    {
+        if (!rig.torsoBrace)
+            return;
+        var steel = new Color(0.55f, 0.55f, 0.6f);
+        Box("brace_front", root.transform, new Vector3(0.094f, 0.93f, 0f), new Vector3(0.016f, 0.16f, 0.20f), steel);
+        Box("brace_back", root.transform, new Vector3(-0.086f, 0.93f, 0f), new Vector3(0.016f, 0.16f, 0.20f), steel);
     }
 
     // A fall is penalised on every step instead of ending the episode. Per-step reward is negative at rest, so
@@ -214,6 +226,7 @@ public static class StandinArenaBuilder
             enabled = true, when = $"open < {Tolerance:0.###}", holdSteps = 10, terminate = true,
         };
         AddFallPenalty(task, rig);
+        AddTorsoBrace(root, rig);
         return root;
     }
 
@@ -285,6 +298,7 @@ public static class StandinArenaBuilder
             enabled = true, when = $"press < {Tolerance:0.###}", holdSteps = 10, terminate = true,
         };
         AddFallPenalty(task, rig);
+        AddTorsoBrace(root, rig);
         return root;
     }
 }

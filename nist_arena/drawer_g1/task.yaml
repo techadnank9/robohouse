@@ -1,0 +1,34 @@
+# Kinema task exported from Unity object 'DrawerTask' (KinemaTaskExporter)
+kinema_task: 1
+name: "standin_drawer_g1"
+robot: "g1"
+props: .
+control_dt: 0.02
+episode_seconds: 6
+action: {kind: position_offset, actuators: ["right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"], scale: 0.8, key: "stand"}
+reset: {key: "stand", joint_noise: 0.05}
+goals:
+  - {name: "drawer_open", center: [0.14, -0.15, 0.85], half_extents: [0, 0, 0], marker: 0.02, marker_rgba: [1, 0.75, 0.1, 1]}
+quantities:
+  reach: {distance: ["body:right_wrist_yaw_link@0.05,0,0", "body:props/drawer"]}
+  open: {distance: ["body:props/drawer", "goal:drawer_open"]}
+  touch: {contact: ["subtree:right_wrist_yaw_link", "geom:props/pull_bar_geom"]}
+  bump: {contact: ["subtree:pelvis", "geom:props/carcass_body_geom"]}
+  bump_hood: {contact: ["subtree:pelvis", "geom:props/carcass_hood_geom"]}
+  base_height: {height: "body:pelvis"}
+observations:
+  - joint_pos
+  - joint_vel
+  - last_action
+  - {rel: ["body:props/drawer", "body:right_wrist_yaw_link@0.05,0,0"]}
+  - {rel: ["goal:drawer_open", "body:props/drawer"]}
+rewards:
+  - {expr: "1 - tanh(10 * reach)", weight: 1}
+  - {expr: "touch", weight: 0.5}
+  - {potential: "1 - tanh(5 * open)", weight: 20, gamma: 0.98}
+  - {expr: "bump + bump_hood", weight: -1}
+  - {success: 10}
+  - {action_rate: 0.05}
+  - {joint_vel: 0.0005}
+  - {expr: "base_height < 0.6", weight: -50}
+success: {when: "open < 0.03", hold_steps: 10, terminate: true}

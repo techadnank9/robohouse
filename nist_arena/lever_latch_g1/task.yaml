@@ -1,0 +1,31 @@
+# Kinema task exported from Unity object 'LeverTask' (KinemaTaskExporter)
+kinema_task: 1
+name: "standin_lever_g1"
+robot: "g1"
+props: .
+control_dt: 0.02
+episode_seconds: 5
+action: {kind: position_offset, actuators: ["right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"], scale: 0.8, key: "stand"}
+reset: {key: "stand", joint_noise: 0.05}
+goals:
+  - {name: "lever_pressed", center: [0.28, -0.1780747, 0.8228655], half_extents: [0, 0, 0], marker: 0.015, marker_rgba: [1, 0.75, 0.1, 1]}
+quantities:
+  reach: {distance: ["body:right_wrist_yaw_link@0.05,0,0", "body:props/lever"]}
+  press: {distance: ["body:props/lever", "goal:lever_pressed"]}
+  bump: {contact: ["subtree:pelvis", "geom:props/backplate_geom"]}
+  base_height: {height: "body:pelvis"}
+observations:
+  - joint_pos
+  - joint_vel
+  - last_action
+  - {rel: ["body:props/lever", "body:right_wrist_yaw_link@0.05,0,0"]}
+  - {rel: ["goal:lever_pressed", "body:props/lever"]}
+rewards:
+  - {expr: "1 - tanh(10 * reach)", weight: 1}
+  - {potential: "1 - tanh(10 * press)", weight: 20, gamma: 0.98}
+  - {expr: "bump", weight: -1}
+  - {success: 10}
+  - {action_rate: 0.05}
+  - {joint_vel: 0.0005}
+  - {expr: "base_height < 0.6", weight: -50}
+success: {when: "press < 0.03", hold_steps: 10, terminate: true}
