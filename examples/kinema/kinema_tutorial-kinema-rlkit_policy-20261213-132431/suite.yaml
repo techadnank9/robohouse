@@ -1,0 +1,19 @@
+suite: kinema_tutorial
+trials_per_task: 50
+base_seed: 42
+robot: panda
+controller: rlkit_policy
+fixed_dt: 0.02
+tasks:
+  - id: tutorial_reach
+    category: manipulation
+    scene: tutorial_reach
+    timeout_s: 3.0
+    success: kinema_success
+    source: "Kinema tutorial (Unity export)"
+    provisional: false
+    description: Reach the exported target using the task.yaml success predicate.
+    params:
+      task_spec: third_party/kinema/kinema-modules/01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml
+      run_dir: runs/reach
+      threshold_source: "Kinema task.yaml success predicate (3 cm, held 10 steps), exported from Unity"

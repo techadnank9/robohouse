@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/adnan/Documents/robohouse-hbench/examples/kinema_shim/kinema_shim.py", line 194, in main
+    reply = shim.run_trial(request)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adnan/Documents/robohouse-hbench/examples/kinema_shim/kinema_shim.py", line 94, in run_trial
+    task = make_task('spec', spec=str(spec))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adnan/Documents/robohouse-hbench/third_party/kinema/kinema-modules/02_task_definition/python/src/taskdef/tasks/registry.py", line 66, in make_task
+    task: Task = tasks[name](variant, overrides)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adnan/Documents/robohouse-hbench/third_party/kinema/kinema-modules/02_task_definition/python/src/taskdef/tasks/registry.py", line 41, in _spec
+    return DeclarativeTask(_cfg(DeclarativeCfg, variant, overrides))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adnan/Documents/robohouse-hbench/third_party/kinema/kinema-modules/02_task_definition/python/src/taskdef/tasks/declarative/task.py", line 208, in __init__
+    scene = with_props(scene, Path(sp["_dir"]) / sp["props"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adnan/Documents/robohouse-hbench/third_party/kinema/kinema-modules/01_unity_scene_to_mjcf/python/src/scene2mjcf/props.py", line 49, in with_props
+    out.parent.mkdir(parents=True, exist_ok=True)
+  File "/Users/adnan/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [Errno 1] Operation not permitted: '/Users/adnan/.cache/kinema-modules/scenes/fbf92bb34f79518e'

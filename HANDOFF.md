@@ -30,8 +30,14 @@ Status as of Dec 13 2026, ~1:05 PM PST. Submission deadline 6:00 PM, live demo r
 - 0.8 vs 0.5 m/s command on curbs: 28/40 vs 19/40. Paired McNemar p=0.004 (9 seeds only the fast command passed, 0 the reverse); unpaired Fisher gives p=0.07 and misses it.
 - All thresholds and ranges are ours (`provisional: true`). NIST publishes the task list but no pass criteria (`docs/nist_source.md`).
 
-## Blocked on organizers
-1. How the Unity humanoid is controlled from outside Unity (ML-Agents? ROS? Ultimate Bots API?). If it isn't ML-Agents, use the `process` adapter (`docs/PROCESS_PROTOCOL.md`).
+## Kinema (Unity's Track 3 pipeline): integrated
+- Organizer Track 3 doc: Unity's Kinema = Unity authors/renders, Python runs MuJoCo. NIST arena (door, lever latch, cabinets, drawers) is built in Unity by the organizers. Sponsors OK'd keeping our repo public.
+- Kinema zip unpacked to `third_party/kinema/kinema-modules` (gitignored) with its own venv `.venv-kinema` (py3.12, mujoco 3.16).
+- `--adapter kinema` + `suites/kinema_tutorial*.yaml`: trained PPO 50/50 vs weak policy 6/50, 100/100 reproduced. Next: get the NIST arena export (props.xml + task.yaml) from the Ultimate Bots team, add one suite entry per task (docs/KINEMA.md), train or get policies.
+- Track 3 judging (per doc) rewards a benchmark score vs a baseline AND measured latency/frequency with before/after numbers: scorecards now have a latency section; `--workers N` gives throughput before/after with identical hashes.
+
+## Blocked on organizers (updated)
+1. ANSWERED: control path is Kinema (Python MuJoCo), not ML-Agents. Still need the NIST arena export files from Ultimate Bots.
 2. A Linux machine to run on. The Nebius key we have is inference-only; it cannot create VMs.
 3. Someone with a Unity Editor and license to make the Linux build. Then run `bash scripts/nebius_setup.sh` and `bash scripts/nebius_run.sh <build.x86_64>`.
 

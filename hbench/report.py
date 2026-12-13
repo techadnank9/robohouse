@@ -125,6 +125,51 @@ def _difficulty_curves(records) -> tuple[str, str]:
 CSS += '.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}'
 
 
+def _latency(records, manifest) -> tuple[str, str]:
+    """Wall-clock timing per task (not deterministic, never part of verify) + run throughput."""
+    by: dict[str, list] = {}
+    for r in records:
+        if r.get('timing'):
+            by.setdefault(r['task_id'], []).append(r['timing'])
+    tp = manifest.get('throughput') or {}
+    if not by and not tp:
+        return '', ''
+    rows, mrows = [], []
+    def mean(xs):
+        return sum(xs) / len(xs) if xs else float('nan')
+    for task, ts in by.items():
+        for t in ts:
+            if 'policy_latency_ms_mean' in t:
+                t.setdefault('policy_ms_mean', t['policy_latency_ms_mean'])
+                t.setdefault('policy_ms_p99', t.get('policy_latency_ms_p95', 0))
+                t.setdefault('physics_ms_mean', t.get('physics_step_ms_mean', float('nan')))
+                tick = t['policy_ms_mean'] + t['physics_ms_mean']
+                t.setdefault('control_hz_achievable', 1000 / tick if tick else float('nan'))
+                t.setdefault('real_time_factor', 20 / tick if tick else float('nan'))
+                t.setdefault('control_hz_required', 50.0)
+        pol = mean([t['policy_ms_mean'] for t in ts if 'policy_ms_mean' in t])
+        p99 = max([t.get('policy_ms_p99', 0) for t in ts] or [0])
+        phy = mean([t['physics_ms_mean'] for t in ts if 'physics_ms_mean' in t])
+        hz = mean([t['control_hz_achievable'] for t in ts if 'control_hz_achievable' in t])
+        req = ts[0].get('control_hz_required', '—')
+        rtf = mean([t['real_time_factor'] for t in ts if 'real_time_factor' in t])
+        cells = [task, f'{pol:.3f} (p99 max {p99:.3f})', f'{phy:.3f}', f'{hz:,.0f} vs {req} required', f'{rtf:.1f}×', f'n={len(ts)}']
+        rows.append('<tr>' + ''.join(f'<td>{escape(str(c))}</td>' for c in cells) + '</tr>')
+        mrows.append('| ' + ' | '.join(cells) + ' |')
+    head = ['Task', 'Policy ms/tick (mean)', 'Physics ms/tick', 'Control Hz achievable', 'Real-time factor', 'Trials']
+    html = ('<h2>Latency and throughput</h2><p>Wall-clock timing on the machine in the manifest, measured per control tick. '
+            'Timing varies run to run and is never compared by verify.</p>')
+    md = '## Latency and throughput\n\n'
+    if rows:
+        html += '<table><thead><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table>'
+        md += '| ' + ' | '.join(head) + ' |\n|' + '---|' * len(head) + '\n' + '\n'.join(mrows) + '\n\n'
+    if tp:
+        line = f"Run throughput: {tp.get('trials_per_s')} trials/s with {tp.get('workers')} worker(s), {tp.get('trials')} trials in {tp.get('wall_s')} s."
+        html += f'<p class="number">{escape(line)}</p>'
+        md += line + '\n'
+    return html, md
+
+
 def _document(title, body):
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><style>{CSS}</style></head><body><main>{body}</main></body></html>'
 
@@ -216,6 +261,10 @@ def write_report(run_dir: str | Path) -> tuple[Path, Path]:
     if tiles:
         html += [f'<h2>Failure gallery</h2><p>Top-down root trace of failed trials (showing {len(tiles)} of n={len(failed)} failures). Dot replays the trial.</p><div class="gallery">{"".join(tiles)}</div>']
         md += [f'## Failure gallery\n\n{len(failed)} failed trials have trace SVGs in `videos/`.']
+    lh, lm = _latency(records, manifest)
+    if lh:
+        html += [lh]
+        md += [lm]
     dh, dm = _difficulty_curves(records)
     if dh:
         html += [dh]

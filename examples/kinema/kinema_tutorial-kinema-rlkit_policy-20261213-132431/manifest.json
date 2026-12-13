@@ -1,0 +1,136 @@
+{
+  "run_id": "kinema_tutorial-kinema-rlkit_policy-20261213-132431",
+  "suite": {
+    "name": "kinema_tutorial",
+    "path": "suites/kinema_tutorial.yaml",
+    "sha256": "750776f38b6b151ecd21fa10a50656511ee7e45d648e37af18cdee4c397e32d5",
+    "n_tasks": 1,
+    "trials_per_task": 50
+  },
+  "adapter": {
+    "name": "kinema",
+    "sim": "kinema",
+    "sim_version": "3.16.0",
+    "mujoco_version": "3.16.0",
+    "backend": "mujoco_cpu",
+    "task_spec_path": "~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml",
+    "task_spec_sha256": "a8fa24c9bd86b6f614124ad7dc30ae1f6a0d7fcc6fea527e8e0788a99a02eeb8",
+    "policy_checkpoint_path": "~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/runs/reach/ckpt/final.pt",
+    "policy_checkpoint_sha256": "4a55f1230e3a3d50f36cb47ab0a55d5b6a66fedba66e93d509986a750b937a09",
+    "controller": "rlkit_policy",
+    "controller_checksum": "4a55f1230e3a3d50f36cb47ab0a55d5b6a66fedba66e93d509986a750b937a09",
+    "robot": "panda",
+    "fixed_dt": 0.02,
+    "adapter_kwargs": {
+      "cmd": "~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/.venv-kinema/bin/python ~/Documents/robohouse-hbench/examples/kinema_shim/kinema_shim.py --task-spec ~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml --run-dir runs/reach",
+      "host": null,
+      "port": null,
+      "mode": "trial",
+      "timeout_s": 120.0
+    }
+  },
+  "robot": "panda",
+  "controller": "rlkit_policy",
+  "controller_checksum": "4a55f1230e3a3d50f36cb47ab0a55d5b6a66fedba66e93d509986a750b937a09",
+  "physics": {
+    "fixed_dt": 0.02,
+    "solver_iterations": null,
+    "enhanced_determinism": null
+  },
+  "seeds": {
+    "base_seed": 42,
+    "trials_per_task": 50,
+    "derivation": "hbench.types.trial_seed(base_seed, task_index, trial_index)",
+    "per_task": {
+      "tutorial_reach": [
+        42000126,
+        42000127,
+        42000128,
+        42000129,
+        42000130,
+        42000131,
+        42000132,
+        42000133,
+        42000134,
+        42000135,
+        42000136,
+        42000137,
+        42000138,
+        42000139,
+        42000140,
+        42000141,
+        42000142,
+        42000143,
+        42000144,
+        42000145,
+        42000146,
+        42000147,
+        42000148,
+        42000149,
+        42000150,
+        42000151,
+        42000152,
+        42000153,
+        42000154,
+        42000155,
+        42000156,
+        42000157,
+        42000158,
+        42000159,
+        42000160,
+        42000161,
+        42000162,
+        42000163,
+        42000164,
+        42000165,
+        42000166,
+        42000167,
+        42000168,
+        42000169,
+        42000170,
+        42000171,
+        42000172,
+        42000173,
+        42000174,
+        42000175
+      ]
+    }
+  },
+  "git": {
+    "commit": "8db08b130c99bd7fe9041aae2a3f18ba6ea63f7a",
+    "dirty": true
+  },
+  "platform": {
+    "os": "Darwin 27.0.0",
+    "machine": "arm64",
+    "cpu": "Apple M2",
+    "gpu": "Apple arm64 integrated",
+    "python": "3.12.13"
+  },
+  "packages": {
+    "hbench": "0.1.0",
+    "pyyaml": "6.0.4",
+    "numpy": "2.5.5",
+    "torch": "2.15.0"
+  },
+  "started_at": "2026-12-13T21:24:31+00:00",
+  "ended_at": "2026-12-13T21:24:36+00:00",
+  "command": [
+    "hbench",
+    "run",
+    "--suite",
+    "suites/kinema_tutorial.yaml",
+    "--adapter",
+    "kinema",
+    "--out",
+    "examples/kinema",
+    "-q"
+  ],
+  "determinism_note": "Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.",
+  "throughput": {
+    "workers": 1,
+    "trials": 50,
+    "wall_s": 4.799,
+    "trials_per_s": 10.42
+  }
+}

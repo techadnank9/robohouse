@@ -20,13 +20,19 @@ def to_record(raw: TrialRaw, *, run_id: str, task: TaskConfig, seed: int, trial_
                 if k in ("t", "type"):
                     continue
                 conditions[k if e["type"] == "task_start" else f"push_{k}"] = v
+    timing = dict(getattr(raw, "timing", {}) or {})
+    for k in list(conditions):
+        if "latency" in k or "_ms_" in k or k.endswith("_ms"):
+            timing[k] = conditions.pop(k)   # wall-clock numbers are timing, not seeded difficulty
+        elif k.endswith("_path"):
+            conditions.pop(k)               # absolute local paths: keep hashes, not the user's filesystem
     return TrialRecord(
         run_id=run_id, task_id=task.id, category=task.category, seed=seed, trial_index=trial_index,
         success=bool(raw.success), failure_reason=reason, sim_time_s=round(float(raw.sim_time_s), 6),
         wall_time_s=round(wall_time_s, 4), falls=int(falls), distance_m=float(raw.distance_m),
         path_deviation_m=float(raw.path_deviation_m), energy_proxy=float(raw.energy_proxy),
         state_hash=state_hash(raw.final_state), video_path=raw.video_path, provisional=task.provisional,
-        conditions=conditions,
+        conditions=conditions, timing=timing,
     )
 
 

@@ -72,6 +72,23 @@ def plan(suite: SuiteConfig, only: Optional[Iterable[str]] = None) -> list[tuple
     return out
 
 
+_W: dict = {}
+
+
+def _worker_init(adapter_name: str, kwargs: dict, video_dir: Optional[str]) -> None:
+    from .adapters import get_adapter
+    a = get_adapter(adapter_name, **kwargs)
+    if video_dir and getattr(a, "capture_video", False) and not getattr(a, "video_dir", None):
+        a.video_dir = video_dir
+    _W["adapter"] = a
+
+
+def _worker_trial(args) -> dict:
+    task, seed, k, run_id, dt, video_dir = args
+    return run_trial(_W["adapter"], task, seed, k, run_id, dt=dt,
+                     video_dir=Path(video_dir) if video_dir else None).to_dict()
+
+
 def read_trials(run_dir: Path) -> list[dict]:
     p = Path(run_dir) / "trials.jsonl"
     if not p.exists():
@@ -90,7 +107,8 @@ def read_trials(run_dir: Path) -> list[dict]:
 def run_suite(suite: SuiteConfig, adapter, out_dir: str | Path, adapter_name: str,
               resume_run_id: Optional[str] = None, only: Optional[Iterable[str]] = None,
               command: Optional[list[str]] = None,
-              progress: Optional[Callable[[TrialRecord, int, int], None]] = None) -> Path:
+              progress: Optional[Callable[[TrialRecord, int, int], None]] = None,
+              workers: int = 1) -> Path:
     out_dir = Path(out_dir)
     run_id = resume_run_id or make_run_id(suite, adapter_name, (adapter.info() or {}).get('controller'), out_dir)
     run_dir = out_dir / run_id
@@ -115,13 +133,39 @@ def run_suite(suite: SuiteConfig, adapter, out_dir: str | Path, adapter_name: st
     todo = [p for p in plan(suite, only) if (p[1].id, p[2]) not in done]
     total = len(todo)
     dt = float(manifest.get("physics", {}).get("fixed_dt") or suite.fixed_dt)
+    t_start = time.perf_counter()
     with open(run_dir / "trials.jsonl", "a") as f:
-        for i, (_ti, task, k, seed) in enumerate(todo, 1):
-            rec = run_trial(adapter, task, seed, k, run_id, dt=dt, video_dir=run_dir / "videos")
-            f.write(json.dumps(rec.to_dict()) + "\n")
-            f.flush()
-            if progress:
-                progress(rec, i, total)
+        if workers > 1 and todo:
+            # Each worker builds its own adapter from the manifest kwargs; trials are independent and seeded,
+            # so results are identical to a serial run (verify compares state hashes, not order).
+            import multiprocessing as mp
+            import os
+            for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+                      "NUMEXPR_NUM_THREADS"):
+                os.environ.setdefault(v, "1")  # one thread per worker: no oversubscription
+            from concurrent.futures import ProcessPoolExecutor, as_completed
+            kwargs = dict((adapter.info() or {}).get("adapter_kwargs") or {})
+            vdir = str(run_dir / "videos")
+            jobs = [(task, seed, k, run_id, dt, vdir) for (_ti, task, k, seed) in todo]
+            with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn"),
+                                     initializer=_worker_init, initargs=(adapter_name, kwargs, vdir)) as ex:
+                futs = [ex.submit(_worker_trial, j) for j in jobs]
+                for i, fut in enumerate(as_completed(futs), 1):
+                    d = fut.result()
+                    f.write(json.dumps(d) + "\n")
+                    f.flush()
+                    if progress:
+                        progress(TrialRecord(**d), i, total)
+        else:
+            for i, (_ti, task, k, seed) in enumerate(todo, 1):
+                rec = run_trial(adapter, task, seed, k, run_id, dt=dt, video_dir=run_dir / "videos")
+                f.write(json.dumps(rec.to_dict()) + "\n")
+                f.flush()
+                if progress:
+                    progress(rec, i, total)
+    manifest["throughput"] = {"workers": workers, "trials": total,
+                              "wall_s": round(time.perf_counter() - t_start, 3),
+                              "trials_per_s": round(total / max(time.perf_counter() - t_start, 1e-9), 3)}
     manifest["ended_at"] = now_iso()
     manifest_path.write_text(json.dumps(manifest, indent=2))
     return run_dir

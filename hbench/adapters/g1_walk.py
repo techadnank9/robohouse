@@ -153,6 +153,7 @@ class G1WalkAdapter(MujocoG1Adapter):
         self.trace = []
         self._done, self.success, self.reason, self.falls = False, False, None, 0
         self.frames, self._next_frame = [], 0.0
+        self._pol_ms, self._phys_ms = [], []
 
     def _policy_tick(self) -> None:
         np, d = self.np, self.d
@@ -171,7 +172,9 @@ class G1WalkAdapter(MujocoG1Adapter):
         self.target = self.act * 0.25 + self.default
 
     def step(self) -> StepInfo:
+        import time as _t
         mj, m, d = self.mj, self.m, self.d
+        t0 = _t.perf_counter()
         for _ in range(DECIM):
             d.ctrl[:] = (self.target - d.qpos[7:19]) * self.kps - d.qvel[6:18] * self.kds
             d.xfrc_applied[self.pelvis, :] = 0
@@ -181,7 +184,11 @@ class G1WalkAdapter(MujocoG1Adapter):
             self.counter += 1
             self.t += SIM_DT
             self.energy += float(abs(d.actuator_force @ d.qvel[6:18])) * SIM_DT
+        t1 = _t.perf_counter()
         self._policy_tick()
+        t2 = _t.perf_counter()
+        self._phys_ms.append((t1 - t0) * 1e3)
+        self._pol_ms.append((t2 - t1) * 1e3)
         x, y, z = (float(v) for v in d.qpos[:3])
         self.max_dev = max(self.max_dev, abs(y))
         if self.counter % (DECIM * 5) == 0:
@@ -205,6 +212,17 @@ class G1WalkAdapter(MujocoG1Adapter):
     def result(self) -> TrialRaw:
         raw = super().result()
         raw.distance_m = round(float(self.d.qpos[0]), 4)
+        if len(self._pol_ms) > 10:
+            w = 5  # drop TorchScript warm-up ticks
+            pol, phys = sorted(self._pol_ms[w:]), sorted(self._phys_ms[w:])
+            tick = [a + b for a, b in zip(self._pol_ms[w:], self._phys_ms[w:])]
+            mean_tick = sum(tick) / len(tick)
+            raw.timing = {
+                "policy_ms_mean": round(sum(pol) / len(pol), 4), "policy_ms_p99": round(pol[int(0.99 * (len(pol) - 1))], 4),
+                "physics_ms_mean": round(sum(phys) / len(phys), 4), "tick_ms_mean": round(mean_tick, 4),
+                "control_hz_required": round(1 / (SIM_DT * DECIM), 1), "control_hz_achievable": round(1000 / mean_tick, 1),
+                "real_time_factor": round((SIM_DT * DECIM * 1000) / mean_tick, 2), "ticks": len(tick),
+            }
         return raw
 
     @property

@@ -66,7 +66,8 @@ def cmd_run(a) -> int:
           f"adapter={a.adapter} {kwargs or ''}")
     try:
         run_dir = run_suite(suite, adapter, a.out, adapter_name=a.adapter, resume_run_id=a.resume,
-                            only=only, command=cmd, progress=None if a.quiet else _progress)
+                            only=only, command=cmd, progress=None if a.quiet else _progress,
+                            workers=a.workers)
     finally:
         adapter.close()
     recs = read_trials(run_dir)
@@ -84,7 +85,9 @@ def cmd_report(a) -> int:
 
 def _adapter_from_manifest(manifest: dict, overrides: dict):
     ad = manifest["adapter"]
-    kwargs = dict(ad.get("adapter_kwargs") or {})
+    import os
+    kwargs = {k: (os.path.expanduser(v).replace(" ~/", " " + os.path.expanduser("~/")) if isinstance(v, str) else v)
+              for k, v in dict(ad.get("adapter_kwargs") or {}).items()}  # manifests store home as ~
     kwargs.update(overrides)
     return ad["name"], get_adapter(ad["name"], **kwargs)
 
@@ -174,13 +177,14 @@ def main(argv: list[str] | None = None) -> int:
 
     r = sub.add_parser("run", help="run a suite")
     r.add_argument("--suite", required=True)
-    r.add_argument("--adapter", default="mock", choices=["mock", "unity", "process", "mujoco_g1", "g1_walk"])
+    r.add_argument("--adapter", default="mock", choices=["mock", "unity", "process", "mujoco_g1", "g1_walk", "kinema"])
     r.add_argument("--out", default="results")
     r.add_argument("--controller", help="controller name (mock: baseline|cautious|aggressive; mujoco_g1: hold_stiff|hold_soft; g1_walk: rl_walk_0.5|rl_walk_0.8)")
     r.add_argument("--adapter-arg", action="append", metavar="KEY=VALUE", help="extra adapter kwargs")
     r.add_argument("--trials", type=int, help="override trials_per_task")
     r.add_argument("--only", help="comma separated task ids")
     r.add_argument("--resume", metavar="RUN_ID", help="resume an interrupted run")
+    r.add_argument("--workers", type=int, default=1, help="parallel trial processes (results identical to serial)")
     r.add_argument("--no-report", action="store_true")
     r.add_argument("-q", "--quiet", action="store_true")
     r.set_defaults(fn=cmd_run)

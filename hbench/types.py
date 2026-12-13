@@ -55,6 +55,7 @@ class TrialRaw:
     path_deviation_m: float = 0.0
     energy_proxy: float = 0.0
     video_path: Optional[str] = None
+    timing: dict[str, Any] = field(default_factory=dict)  # wall-clock latency stats; never compared by verify
 
 
 @dataclass
@@ -76,6 +77,7 @@ class TrialRecord:
     video_path: Optional[str]
     provisional: bool = True
     conditions: dict[str, Any] = field(default_factory=dict)  # seeded trial difficulty, e.g. curb_height_m
+    timing: dict[str, Any] = field(default_factory=dict)      # policy_ms, physics_ms, control_hz, rtf (not deterministic)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

@@ -127,6 +127,16 @@ NIST publishes **no numeric thresholds, apparatus dimensions, or timing limits o
 
 For Track 3, the contribution is a repeatable evaluation layer around the organizers' humanoid and controller. The deployment path is practical: any lab can publish a results file with its build, suite, seeds, and manifest; buyers can compare procurement evidence under matched conditions; robot teams can use the runner and comparison output for regression gates in CI. Gate thresholds and acceptance decisions must be chosen by that team. Transfer to physical hardware requires an appropriate adapter and real-world validation.
 
+## Unity Kinema (the Track 3 pipeline)
+
+Unity's Kinema splits robot learning: Unity authors scenes and renders, Python runs MuJoCo physics. hbench drives Kinema's Python side through the process adapter (Kinema pins MuJoCo 3.16 and lives in its own venv): any `task.yaml` exported from Unity becomes an hbench task, its own success predicate is the pass criterion, and a trained `rlkit` policy is the controller. See [docs/KINEMA.md](docs/KINEMA.md); the NIST arena export (door, lever latch, cabinets, drawers) drops in as one suite entry per task.
+
+Proof on Kinema's tutorial reach task (`examples/kinema/`): PPO trained 150 iterations on CPU (23 s) passes **50/50**, a 25-iteration policy passes **6/50**; **100/100 trials reproduced exactly**.
+
+## Latency, control frequency, throughput
+
+Each trial records policy and physics wall time per control tick; the scorecard reports achievable control rate against the policy's required 50 Hz and the real-time factor (G1 walking: ~0.06 ms policy + ~0.2 ms physics per tick, ~3,500 Hz achievable). Timing is reported, never compared by `verify`. `hbench run --workers N` runs trials in parallel with results identical to serial (same state hashes): 200 G1 walking trials went from 9.1 to 15.1 trials/s with 4 workers.
+
 ## Results so far (real physics, all reproduced)
 
 Unitree's pretrained G1 walking policy, MuJoCo, 40 seeded trials per task per controller, `examples/g1_walk/`. `hbench verify --sample 0`: **400 of 400 trials reproduced exactly.**

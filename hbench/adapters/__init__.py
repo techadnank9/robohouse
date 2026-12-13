@@ -17,4 +17,5 @@ def get_adapter(name: str, **kwargs):
     if name == "g1_walk":
         from .g1_walk import G1WalkAdapter
         return G1WalkAdapter(**kwargs)
+    if name == "kinema": from .kinema import KinemaAdapter; return KinemaAdapter(**kwargs)
     raise ValueError(f"unknown adapter: {name}")

@@ -6,6 +6,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from importlib import metadata
+from pathlib import Path
 from typing import Any
 
 from .types import SuiteConfig, trial_seed
@@ -68,11 +69,23 @@ def packages() -> dict[str, str]:
     return out
 
 
+def _redact_home(obj: Any) -> Any:
+    """Published results should not leak the local username: write the home folder as ~."""
+    home = str(Path.home())
+    if isinstance(obj, str):
+        return obj.replace(home, "~")
+    if isinstance(obj, dict):
+        return {k: _redact_home(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_redact_home(v) for v in obj]
+    return obj
+
+
 def build_manifest(*, run_id: str, suite: SuiteConfig, adapter_name: str, adapter_info: dict[str, Any],
                    command: list[str], started_at: str) -> dict[str, Any]:
     per_task = {t.id: [trial_seed(suite.base_seed, i, k) for k in range(suite.trials_per_task)]
                 for i, t in enumerate(suite.tasks)}
-    return {
+    return _redact_home({
         "run_id": run_id,
         "suite": {"name": suite.suite, "path": suite.path, "sha256": suite.sha256,
                   "n_tasks": len(suite.tasks), "trials_per_task": suite.trials_per_task},
@@ -94,4 +107,4 @@ def build_manifest(*, run_id: str, suite: SuiteConfig, adapter_name: str, adapte
         "ended_at": None,
         "command": command,
         "determinism_note": DETERMINISM_NOTE,
-    }
+    })
