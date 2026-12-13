@@ -14,4 +14,7 @@ def get_adapter(name: str, **kwargs):
     if name == "mujoco_g1":
         from .mujoco_g1 import MujocoG1Adapter
         return MujocoG1Adapter(**kwargs)
+    if name == "g1_walk":
+        from .g1_walk import G1WalkAdapter
+        return G1WalkAdapter(**kwargs)
     raise ValueError(f"unknown adapter: {name}")

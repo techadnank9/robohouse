@@ -174,9 +174,9 @@ def main(argv: list[str] | None = None) -> int:
 
     r = sub.add_parser("run", help="run a suite")
     r.add_argument("--suite", required=True)
-    r.add_argument("--adapter", default="mock", choices=["mock", "unity", "process", "mujoco_g1"])
+    r.add_argument("--adapter", default="mock", choices=["mock", "unity", "process", "mujoco_g1", "g1_walk"])
     r.add_argument("--out", default="results")
-    r.add_argument("--controller", help="controller name (mock: baseline|cautious|aggressive; mujoco_g1: hold_stiff|hold_soft)")
+    r.add_argument("--controller", help="controller name (mock: baseline|cautious|aggressive; mujoco_g1: hold_stiff|hold_soft; g1_walk: rl_walk_0.5|rl_walk_0.8)")
     r.add_argument("--adapter-arg", action="append", metavar="KEY=VALUE", help="extra adapter kwargs")
     r.add_argument("--trials", type=int, help="override trials_per_task")
     r.add_argument("--only", help="comma separated task ids")
@@ -207,6 +207,59 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("run_dir")
     e.add_argument("--model", default="Qwen/Qwen3-30B-A3B-Instruct-2507")
     e.set_defaults(fn=cmd_explain)
+
+    def cmd_leaderboard(a) -> int:
+        from .leaderboard import build_leaderboard
+        md, html = build_leaderboard([Path(root) for root in a.roots], Path(a.out))
+        print(f"leaderboard: {html}\n             {md}")
+        return 0
+
+    def cmd_power(a) -> int:
+        from .power import compare_run_power, trials_needed, trials_to_distinguish
+        from .report import _table
+        precision = a.p is not None or a.half_width is not None
+        difference = a.p1 is not None or a.p2 is not None
+        if sum((precision, difference, a.runs is not None)) != 1:
+            p.error('power: choose --p/--half-width, --p1/--p2, or --runs A B')
+        try:
+            if precision:
+                if a.p is None or a.half_width is None:
+                    p.error('power: --p and --half-width are required together')
+                headers = ['p', 'Wilson 95% half-width', 'n trials']
+                rows = [[a.p, a.half_width, trials_needed(a.p, a.half_width)]]
+            elif difference:
+                if a.p1 is None or a.p2 is None:
+                    p.error('power: --p1 and --p2 are required together')
+                headers = ['p1', 'p2', 'alpha', 'power', 'n per arm']
+                rows = [[a.p1, a.p2, .05, .8, trials_to_distinguish(a.p1, a.p2)]]
+            else:
+                headers = ['Task', 'A successes/n', 'B successes/n', 'Fisher exact p', 'n per arm']
+                rows = compare_run_power(*a.runs)
+            print(_table(headers, rows)[0])
+            if not precision:
+                print('Planning: two-sided alpha=0.05, power=0.8; independent equal-sized arms; '
+                      'pooled null / unpooled alternative variance, no continuity correction. '
+                      'inf means no difference to detect.')
+            if a.runs:
+                print('Observed differences are exploratory planning inputs, not achieved power. '
+                      'Fisher p-values are unadjusted for multiple tasks. Shared-seed paired '
+                      'outcomes require a paired analysis.')
+        except (ValueError, OSError) as exc:
+            p.error(str(exc))
+        return 0
+
+    lb = sub.add_parser('leaderboard', help='rank run scorecards by suite')
+    lb.add_argument('roots', nargs='+')
+    lb.add_argument('--out', required=True)
+    lb.set_defaults(fn=cmd_leaderboard)
+
+    pw = sub.add_parser('power', help='precision and two-proportion sample-size planning')
+    pw.add_argument('--p', type=float)
+    pw.add_argument('--half-width', type=float)
+    pw.add_argument('--p1', type=float)
+    pw.add_argument('--p2', type=float)
+    pw.add_argument('--runs', nargs=2, metavar=('A', 'B'))
+    pw.set_defaults(fn=cmd_power)
 
     a = p.parse_args(argv)
     return a.fn(a)

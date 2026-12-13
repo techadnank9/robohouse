@@ -1,0 +1,56 @@
+# Unitree G1 walking with Unitree's pretrained RL policy (unitree_rl_gym, BSD-3) in MuJoCo on seeded terrain.
+# Run: hbench run --suite suites/g1_walk.yaml --adapter g1_walk [--controller rl_walk_0.8]
+# NIST lists Curbs, Ramps, Step fields as mobility tasks but publishes no dimensions or thresholds:
+# every range and the 3 m goal below are ours (provisional).
+suite: g1_walk
+trials_per_task: 20
+base_seed: 0
+robot: unitree_g1 12-dof (unitree_rl_gym)
+controller: rl_walk_0.5
+fixed_dt: 0.02
+tasks:
+  - id: walk_flat
+    category: mobility
+    scene: flat
+    timeout_s: 15
+    success: reach_goal_x_without_fall_or_lane_exit
+    source: "hbench control task (not in NIST list)"
+    provisional: true
+    description: Walk 3 m on flat ground from a seeded joint perturbation, stay within a 1.2 m half-width lane.
+    params: {terrain: flat, goal_x_m: 3.0, lane_half_width_m: 1.2, start_jitter_rad: 0.02, threshold_source: "provisional (hbench)"}
+  - id: curb_step
+    category: mobility
+    scene: curb
+    timeout_s: 15
+    success: reach_goal_x_without_fall_or_lane_exit
+    source: https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark
+    provisional: true
+    description: Step up a seeded curb (2-10 cm high, 1.2-1.8 m ahead) and reach 3 m. Proxy for NIST "Curbs".
+    params: {terrain: curb, curb_height_m_range: [0.02, 0.10], curb_x_m_range: [1.2, 1.8], goal_x_m: 3.0, lane_half_width_m: 1.2, threshold_source: "provisional (hbench)"}
+  - id: ramp_traverse
+    category: mobility
+    scene: ramp
+    timeout_s: 15
+    success: reach_goal_x_without_fall_or_lane_exit
+    source: https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark
+    provisional: true
+    description: Walk up a seeded 3-12 deg ramp starting 1 m ahead and reach 3 m. Proxy for NIST "Ramps".
+    params: {terrain: ramp, ramp_deg_range: [3, 12], goal_x_m: 3.0, lane_half_width_m: 1.2, threshold_source: "provisional (hbench)"}
+  - id: step_field
+    category: mobility
+    scene: step_field
+    timeout_s: 15
+    success: reach_goal_x_without_fall_or_lane_exit
+    source: https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark
+    provisional: true
+    description: Cross a seeded field of 0.4 m blocks, 0-6 cm tall, from 1 m to 4 m. Proxy for NIST "Step fields".
+    params: {terrain: step_field, step_max_height_m: 0.06, cell_m: 0.4, goal_x_m: 3.0, lane_half_width_m: 1.2, threshold_source: "provisional (hbench)"}
+  - id: walk_push
+    category: mobility
+    scene: flat
+    timeout_s: 15
+    success: reach_goal_x_without_fall_or_lane_exit
+    source: "hbench (disturbance rejection while walking; not in NIST list)"
+    provisional: true
+    description: Walk 3 m while taking a seeded 100-300 N lateral shove (0.1 s) at t in [2, 4] s.
+    params: {terrain: flat, push_N_range: [100, 300], push_onset_s_range: [2.0, 4.0], push_duration_s: 0.1, goal_x_m: 3.0, lane_half_width_m: 1.2, threshold_source: "provisional (hbench)"}
