@@ -1,6 +1,6 @@
 # HANDOFF: hbench (RoboHouse Hack, Track 3 Humanoids)
 
-Status as of Dec 13 2026, ~1:30 PM PST. Agents: also read AGENTS.md (rules) and docs/WORKLOG.md (recent changes). Submission deadline 6:00 PM, live demo right after.
+Status as of Dec 13 2026, ~1:30 PM PST. Agents: also read AGENTS.md (rules), TASKS.md (pending work) and docs/WORKLOG.md (recent changes). Submission deadline 6:00 PM, live demo right after.
 
 ## What it is
 `hbench`: one command runs a humanoid through seeded NIST-style tasks and writes a scorecard anyone can rerun to the same numbers. Pitch: "Humanoid claims are marketing videos. This is a results file you can rerun." We benchmark existing controllers; we do not train anything.

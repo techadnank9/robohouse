@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Read `AGENTS.md` first: it holds the working rules for this repo, which apply to Claude Code too. Then read `HANDOFF.md` for current status and `docs/WORKLOG.md` for recent changes.
+Read `AGENTS.md` first: it holds the working rules for this repo, which apply to Claude Code too. Then read `HANDOFF.md` (status), `TASKS.md` (pending work, claim before starting) and `docs/WORKLOG.md` (recent changes).
 
 Quick facts:
 - Python venv: `.venv` (Python 3.12). Tests: `.venv/bin/python -m pytest -q`.

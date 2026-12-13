@@ -2,6 +2,9 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 13:35 Pending tasks
+- Added `TASKS.md`: P0 NIST arena from Ultimate Bots + Kinema benchmark + Unity Editor, P1 throughput re-measure / demo rehearsal / submission text / share site, P2 CI, camera policy, physical G1, ML-Agents harness fate. Linked from AGENTS.md, CLAUDE.md, README, HANDOFF.
+
 ## 13:30 Docs for agents and teammates
 - README rewritten top to bottom; added `AGENTS.md` (rules for any agent), `CLAUDE.md` (pointer for Claude Code), this work log.
 - Re-ran both G1 walking runs with `--workers 4` and timing: identical outcomes to the earlier serial runs (158/200, 173/200; curbs 19/40 vs 28/40, paired p=0.004). Both 200/200 reproduced.

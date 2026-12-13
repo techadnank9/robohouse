@@ -4,7 +4,7 @@
 
 hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard anyone can regenerate to the same numbers. Built in one day at RoboHouse Hack, Track 3 (Humanoids, powered by Ultimate Bots). We benchmark existing controllers; we do not train or modify them.
 
-> Agents and teammates: start with [HANDOFF.md](HANDOFF.md) (current status, blockers, next steps) and [docs/WORKLOG.md](docs/WORKLOG.md) (what changed, newest first).
+> Agents and teammates: start with [HANDOFF.md](HANDOFF.md) (current status, blockers, next steps) , [TASKS.md](TASKS.md) (pending work and owners) and [docs/WORKLOG.md](docs/WORKLOG.md) (what changed, newest first).
 
 ## Headline results (simulation, every trial reproduced)
 

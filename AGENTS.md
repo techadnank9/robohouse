@@ -4,9 +4,10 @@ You are joining a live hackathon build (RoboHouse Hack, Track 3 Humanoids, submi
 
 ## Read first, in this order
 1. `HANDOFF.md`: current status, what is verified, blockers, next steps.
-2. `docs/WORKLOG.md`: what changed and when, newest first.
-3. `CONTRACT.md`: interfaces between modules (types, results layout, adapter API).
-4. `README.md`: commands and adapters.
+2. `TASKS.md`: pending tasks, owners, what is blocked. Claim one before starting.
+3. `docs/WORKLOG.md`: what changed and when, newest first.
+4. `CONTRACT.md`: interfaces between modules (types, results layout, adapter API).
+5. `README.md`: commands and adapters.
 
 ## Before you change anything
 - Run `git pull --rebase` first; others push often.
