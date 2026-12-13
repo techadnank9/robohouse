@@ -139,7 +139,7 @@ uv pip install grpcio "protobuf<3.21" numpy cloudpickle pyyaml gym pettingzoo Pi
 
 ## CI regression gate
 
-`.github/workflows/hbench.yml` runs the tests, the smoke suite and `hbench verify --sample 0` on every push. Point it at a self-hosted runner with the headless Linux Unity build to gate controller changes on benchmark numbers.
+`ci/hbench.yml` (copy it to `.github/workflows/` to enable) runs the tests, the smoke suite and `hbench verify --sample 0` on every push. Point it at a self-hosted runner with the headless Linux Unity build to gate controller changes on benchmark numbers.
 
 ## Known limits
 
