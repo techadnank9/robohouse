@@ -55,6 +55,27 @@ def _table(headers, rows) -> tuple[str, str]:
 CSS += '.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}'
 
 
+def _mini_md(lines) -> str:
+    out, in_list = [], False
+    for ln in lines:
+        t = ln.strip()
+        if t.startswith(('- ', '* ')):
+            if not in_list:
+                out.append('<ul>'); in_list = True
+            out.append(f'<li>{escape(t[2:])}</li>'); continue
+        if in_list:
+            out.append('</ul>'); in_list = False
+        if t.startswith('>'):
+            out.append(f'<p class="eyebrow">{escape(t.lstrip("> ").strip())}</p>')
+        elif t.startswith('#'):
+            out.append(f'<h3>{escape(t.lstrip("#").strip())}</h3>')
+        elif t:
+            out.append(f'<p>{escape(t)}</p>')
+    if in_list:
+        out.append('</ul>')
+    return ''.join(out).replace('**', '')
+
+
 def _document(title, body):
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><style>{CSS}</style></head><body><main>{body}</main></body></html>'
 
@@ -146,6 +167,13 @@ def write_report(run_dir: str | Path) -> tuple[Path, Path]:
     if tiles:
         html += [f'<h2>Failure gallery</h2><p>Top-down root trace of failed trials (showing {len(tiles)} of n={len(failed)} failures). Dot replays the trial.</p><div class="gallery">{"".join(tiles)}</div>']
         md += [f'## Failure gallery\n\n{len(failed)} failed trials have trace SVGs in `videos/`.']
+    analysis = root / 'analysis.md'
+    if analysis.is_file():
+        text = analysis.read_text(encoding='utf-8')
+        model = text.split('model: ', 1)[1].split(' ', 1)[0] if 'model: ' in text else 'LLM'
+        body_lines = [ln for ln in text.splitlines() if not ln.startswith('<!--')]
+        html += [f'<h2>Analysis</h2><p class="eyebrow">LLM-written by {escape(model)} via Nebius AI Studio from the summary statistics above. Not a measurement; the tables are the result.</p><div class="analysis">{_mini_md(body_lines)}</div>']
+        md += ['## Analysis (LLM-written, not a measurement)', '\n'.join(body_lines)]
     trial_rows = [[r['task_id'], r.get('seed', '—'), str(bool(r['success'])).lower(), r.get('failure_reason') or '—', f"{r['sim_time_s']:.2f} (n=1)", str(r.get('state_hash', ''))[:12], r.get('video_path') or '—'] for r in records]
     m, h = _table(['Task', 'Seed (n=1/trial)', 'Success (n=1)', 'Reason', 'Time, seconds', 'State hash', 'Video'], trial_rows)
     # Replace only escaped video cells with safe, relative anchors.

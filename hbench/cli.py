@@ -150,6 +150,14 @@ def cmd_verify(a) -> int:
     return 0 if badge == "reproduced" else 1
 
 
+def cmd_explain(a) -> int:
+    from .explain import explain_run
+    path = explain_run(a.run_dir, model=a.model)
+    print(path.read_text())
+    _try_report(Path(a.run_dir))
+    return 0
+
+
 def cmd_compare(a) -> int:
     try:
         from .compare import compare_runs
@@ -194,6 +202,11 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("run_b")
     c.add_argument("--out")
     c.set_defaults(fn=cmd_compare)
+
+    e = sub.add_parser("explain", help="LLM-written failure analysis via Nebius AI Studio (needs NEBIUS_API_KEY)")
+    e.add_argument("run_dir")
+    e.add_argument("--model", default="Qwen/Qwen3-30B-A3B-Instruct-2507")
+    e.set_defaults(fn=cmd_explain)
 
     a = p.parse_args(argv)
     return a.fn(a)

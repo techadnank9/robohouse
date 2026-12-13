@@ -127,6 +127,15 @@ NIST publishes **no numeric thresholds, apparatus dimensions, or timing limits o
 
 For Track 3, the contribution is a repeatable evaluation layer around the organizers' humanoid and controller. The deployment path is practical: any lab can publish a results file with its build, suite, seeds, and manifest; buyers can compare procurement evidence under matched conditions; robot teams can use the runner and comparison output for regression gates in CI. Gate thresholds and acceptance decisions must be chosen by that team. Transfer to physical hardware requires an appropriate adapter and real-world validation.
 
+## LLM failure analysis (optional, Nebius AI Studio)
+
+```sh
+export NEBIUS_API_KEY=...        # Nebius AI Studio key; read at runtime, never written to disk
+hbench explain "$RUN"            # writes analysis.md and adds an Analysis section to the scorecard
+```
+
+The model (default `Qwen/Qwen3-30B-A3B-Instruct-2507`, temperature 0) sees only the summary statistics and is told never to invent numbers or NIST thresholds. The section is labelled LLM-written; the tables remain the result. Mock runs get a fixed "synthetic data" disclaimer prepended in code.
+
 ## Unity install notes
 
 `mlagents-envs` 1.1 pins an old grpcio that does not build on recent Python. On Python 3.10:
