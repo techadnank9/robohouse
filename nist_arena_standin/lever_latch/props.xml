@@ -1,0 +1,11 @@
+<!-- hbench NIST-arena stand-in: lever latch (NOT the official arena) -->
+<mujoco>
+  <worldbody>
+    <geom name="latch_plate" type="box" size="0.01 0.06 0.08" pos="0.680 0 0.4" rgba="0.55 0.42 0.28 1"/>
+    <body name="lever" pos="0.66 0 0.4">
+      <joint name="lever_hinge" type="hinge" axis="0 -1 0" range="0 60" stiffness="0.4" springref="0" damping="0.05"/>
+      <geom name="lever_arm" type="capsule" fromto="0 0 0 -0.13 0 0" size="0.012" mass="0.1" rgba="0.25 0.25 0.28 1"/>
+      <geom name="lever_knob" type="sphere" pos="-0.13 0 0" size="0.02" mass="0.02" rgba="0.25 0.25 0.28 1"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,28 @@
+# hbench NIST-arena STAND-IN (lever latch); NOT the official arena. Same contract as a Kinema Unity export.
+# Success: lever tip within 3 cm of its 40 deg-down position, held 10 steps (spring returns it).
+kinema_task: 1
+name: "standin_lever_latch"
+robot: "panda"
+props: .
+control_dt: 0.02
+episode_seconds: 4
+action: {kind: position_offset, actuators: ["actuator1", "actuator2", "actuator3", "actuator4", "actuator5", "actuator6", "actuator7"], scale: 0.5, key: "home"}
+reset: {key: "home", joint_noise: 0.1}
+goals:
+  - {name: "open", center: [0.5604, 0.0000, 0.3164], half_extents: [0, 0, 0], marker: 0.02, marker_rgba: [0.2, 0.9, 0.3, 1]}
+viewer: {eye: [1.6, -1.0, 1.0], target: [0.6, 0, 0.35], fovy_deg: 40}
+quantities:
+  reach: {distance: ["body:hand@0,0,0.1034", "body:props/lever@-0.13,0,0"]}
+  open: {distance: ["body:props/lever@-0.13,0,0", "goal:open"]}
+observations:
+  - joint_pos
+  - joint_vel
+  - last_action
+  - {rel: ["body:props/lever@-0.13,0,0", "body:hand@0,0,0.1034"]}
+  - {rel: ["goal:open", "body:props/lever@-0.13,0,0"]}
+rewards:
+  - {expr: "1 - tanh(10 * reach)", weight: 1}
+  - {potential: "1 - tanh(5 * open)", weight: 10, gamma: 0.98}
+  - {success: 10}
+  - {action_rate: 0.01}
+success: {when: "open < 0.03", hold_steps: 10, terminate: true}

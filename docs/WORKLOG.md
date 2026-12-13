@@ -2,6 +2,11 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 13:55 NIST arena stand-in + export checker (Lane C, C1/C2)
+- `nist_arena_standin/{drawer,lever_latch,cabinet,door}`: MuJoCo props.xml + Kinema task.yaml in the exact Lane A export layout, robot panda, success = handle point within 3 cm of its open position held 10 steps. Labelled NOT the official arena. Generator: `scripts/make_nist_standin.py`.
+- `scripts/check_arena_export.py` (run in the Kinema venv): compiles via taskdef, checks robot not touching props at home, success not trivially true, a prop joint value can reach success, handle reach. Caught two real bugs in the stand-in (MJCF hinge ranges are degrees; door intersected the hand). All 4 now pass.
+- Next: train strong + weak PPO per station, run the hbench suite.
+
 ## 13:45 Tasks split into three lanes
 - `TASKS.md` rewritten: Lane A Kaushik (Unity Editor, NIST arena, Kinema exports to `nist_arena/<task>/`), Lane B Jason (strong + weak policies per arena task, latency before/after in `docs/LATENCY.md`), Lane C Adnan + agents (MuJoCo arena stand-in, export validation, suites, verified runs, site, demo, submission). Handoff contract + timeline with 5:15 code freeze.
 

@@ -1,0 +1,10 @@
+<!-- hbench NIST-arena stand-in: spring-closing door (NOT the official arena) -->
+<mujoco>
+  <worldbody>
+    <geom name="door_jamb" type="box" size="0.02 0.01 0.23" pos="0.6 0.122 0.24" rgba="0.55 0.42 0.28 1"/>
+    <body name="door" pos="0.6 0.11 0.24">
+      <joint name="door_hinge" type="hinge" axis="0 0 1" range="0 92" stiffness="1.5" springref="0" damping="0.3"/>
+      <geom name="door_panel" type="box" size="0.012 0.11 0.22" pos="0 -0.11 0" mass="1.5" rgba="0.75 0.75 0.78 1"/>
+    </body>
+  </worldbody>
+</mujoco>
