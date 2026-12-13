@@ -2,6 +2,11 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 15:55 Lane B: experimental G1 can pick-up and handover tasks (no passing policy yet)
+- `nist_arena_standin/can_pickup_g1` and `can_handover_g1`: hand-written MJCF + task.yaml (not Unity exports). Braced G1, both arms, clamp a can between the wrists and lift it 8 cm / hold it at a handover point. Thresholds ours, provisional. Details and train command in `can_pickup_g1/README.md`.
+- Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.
+- 8 seeds of the pick-up task training on Jason's Mac (CPU), 0% success at iteration 170 of 600. MuJoCo Warp needs CUDA, which this Mac lacks; anyone with a Nebius GPU box can train with `--backend mjwarp --device cuda --envs 4096`.
+
 ## 16:00 Physical G1 path (Lane C): `g1_real` adapter + runbook
 - Submission requirement: run on the physical Unitree G1. Only Unitree's pretrained walking policy is meant for the real robot (our G1 manipulation tasks rely on a torso brace and unrealistic wrist speeds).
 - `hbench/adapters/g1_real.py`: Unitree's deploy_real control logic (same obs, gains, arm hold, 29-motor `hg` layout, init matches their `init_cmd_hg`) wrapped in hbench trials. Gates: START to stand (hoisted), A per trial, B/stick abort, SELECT damping, auto-damping above 40 deg tilt with session halt, vx <= 0.5 m/s, <= 10 s per trial, `allow_motion=true` + typed GO required for hardware.
