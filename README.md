@@ -60,6 +60,12 @@ results/<run_id>/
   videos/           per-trial MP4 (sim) or top-down trace SVG
 ```
 
+## Getting Kinema and Domain Randomizer
+
+Kinema and Domain Randomizer are pre-release Unity software and are **not in this repo**. Download them from the organizers' Track 3 doc, "Unity pipeline quick start: Kinema and Domain Randomizer" (first tab, "Files" table): `kinema-modules.zip`, and the `Domain Randomizer` folder with the package tarball, its `.sha256` and `HANDOVER.md`. The doc link is in the team chat; it is left out here because this repo is public and the doc asks that its files and links stay inside the team.
+
+Unzip Kinema to `third_party/kinema/kinema-modules` (gitignored), then follow [docs/KINEMA.md](docs/KINEMA.md).
+
 ## Adapters (one interface, many sims)
 
 | Adapter | What it runs | Status |
