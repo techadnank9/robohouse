@@ -1,0 +1,49 @@
+# nist_arena: Kinema exports
+
+**hbench-built stand-in, not the official arena.** These two tasks were built by us from Unity primitives
+because the official NIST arena scene from Ultimate Bots had not arrived. They contain no Kinema or Unity
+package code, only our own scene exported to MJCF and `task.yaml`.
+
+| Folder | Task name | Apparatus | Success (pass criterion) | Where the threshold comes from |
+|---|---|---|---|---|
+| `drawer/` | `standin_drawer` | Drawer on a slide joint (0 to 0.22 m travel, damping 4), pull bar in front | `open < 0.03`: pull bar within 3 cm of the point 0.20 m out (drawer at least 0.17 m open), held 10 control steps | Ours. 0.20 m is the example in the team handoff contract (TASKS.md). Provisional. |
+| `lever_latch/` | `standin_lever` | Spring-return lever on a hinge (0 to 50 deg, spring 3, damper 0.05) | `press < 0.03`: press point within 3 cm of where it sits at 40 deg (lever past about 26 deg), held 10 steps | Ours. Provisional. |
+
+Not exported yet: `cabinet/`, `door/`.
+
+## How they were made
+
+- Unity Editor 6000.7.0f1 on macOS (Apple M4), URP 17.7.0, project created from the Editor's `urp-blank` template.
+- Scene built by `unity/Assets/HBenchArena/Editor/StandinArenaBuilder.cs` (menu **HBench > Build Stand-in Arena**,
+  or batch `-executeMethod StandinArenaBuilder.BuildAndSave`). Scenes: `StandinDrawer.unity` (root `DrawerTask`),
+  `StandinLever.unity` (root `LeverTask`).
+- Exported with Kinema's exporter in batch mode:
+  `-executeMethod Sky.Kinema.Editor.KinemaTaskExporter.ExportFromCommandLine -kinemaScene <scene> -kinemaRoot <root> -kinemaOut nist_arena/<task>`
+- Robot: `panda` (Kinema's bundled sample robot), base at the origin facing +x. Action: `position_offset` on the
+  seven arm actuators, scale 0.5, from the `home` keyframe. The gripper is not actuated.
+- Seeding: `reset: {key: home, joint_noise: 0.1}`, so seeded starts differ in the arm's joint angles. The
+  apparatus itself does not vary between trials (no spawn regions).
+- There is no `meshes/` folder: every collider is a box, so the exporter wrote no mesh files.
+
+## What `open`, `press` and `reach` mean
+
+- `open` is the distance from the drawer body (origin at the pull bar) to the fixed goal `drawer_open`.
+- `press` is the distance from the lever body (origin near its free end) to the fixed goal `lever_pressed`.
+- `reach` is the distance from the point between the Panda's fingertips to that same body origin.
+
+## Self-checks run before pushing (Kinema venv, MuJoCo 3.16)
+
+- `python -m scene2mjcf check nist_arena/drawer` and `.../lever_latch`: round trip passes, joint range and
+  motion errors below 1e-7.
+- `python -m taskdef inspect --task-spec nist_arena/<task>/task.yaml`: both parse and compile.
+- `scripts/check_arena_export.py nist_arena`: both OK (not touching at home, not solved at rest, a joint value
+  reaches success, handle within 0.45 m of the fingertip).
+
+## First numbers (Apple M4, MuJoCo CPU, 64 envs)
+
+- PPO, 150 iterations, about 20 s per task: 64/64 eval episodes succeed on both tasks.
+- Through `hbench --adapter kinema`, 20 seeded trials each: trained policy 20/20 on both; zero-action policy 0/20
+  on both; 20 distinct final states out of 20 with the trained policy.
+- **Both tasks are easy.** Training success is already about 45% after 10 iterations, and the trained arm
+  finishes in under half a second of simulated time (the Panda's position actuators have no speed limit here).
+  A 25-iteration "weak" baseline will probably pass most trials; use about 10 iterations or fewer for contrast.

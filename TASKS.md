@@ -36,11 +36,11 @@ Jason writes trained policies to `third_party/kinema/kinema-modules/runs/<task>_
 
 ## Lane A: Kaushik (Unity + NIST arena)
 
-- [ ] **A1. Unity 6000.3+ Editor with URP** installed and licensed (Unity Hub). _by 2:15_
+- [x] **A1. Unity 6000.3+ Editor with URP** installed and licensed (Unity Hub). _by 2:15_ Done 1:50: Editor 6000.7.0f1, URP 17.7.0, macOS M4.
 - [ ] **A2. Get the NIST arena scene** from the Ultimate Bots team (door, lever latch, cabinets, drawers). Ask too whether they have trained policies or reference success criteria. _by 2:15_
-- [ ] **A3. Add the Kinema Unity packages** to the project as `file:` dependencies: `01_unity_scene_to_mjcf/unity` (exporter), plus `06_unity_render_server/unity` if doing A6. Sources are in the Kinema zip (organizer Track 3 doc, "Files" section).
-- [ ] **A4. Author one task per arena station** with `KinemaTaskAuthoring`: action kind, observations, a `success` term and resets. Start with the **drawer** (simplest: one slide joint), then lever latch, cabinet, door.
-- [ ] **A5. Export and commit** each task to `nist_arena/<task>/` per the contract. Run the two self-checks first. **First export (drawer) pushed by 3:00 PM**, so Lanes B and C can start for real.
+- [x] **A3. Add the Kinema Unity packages** to the project as `file:` dependencies: `01_unity_scene_to_mjcf/unity` (exporter), plus `06_unity_render_server/unity` if doing A6. Sources are in the Kinema zip (organizer Track 3 doc, "Files" section).
+- [ ] **A4. Author one task per arena station** (drawer + lever latch done as hbench-built stand-ins, 2:00; cabinet and door open; official arena scene not received) with `KinemaTaskAuthoring`: action kind, observations, a `success` term and resets. Start with the **drawer** (simplest: one slide joint), then lever latch, cabinet, door.
+- [ ] **A5. Export and commit** (drawer + lever_latch pushed 2:05, see `nist_arena/README.md`) each task to `nist_arena/<task>/` per the contract. Run the two self-checks first. **First export (drawer) pushed by 3:00 PM**, so Lanes B and C can start for real.
 - [ ] **A6. (stretch) Unity-rendered video:** build the Kinema render server player (`renderlink`, module 6) and render a few hbench trials (poses from `trials.jsonl` replays). Get the Ultimate Bots team's OK before publishing screenshots or video of their packages.
 - [ ] **A7. Note what broke** in Kinema or Domain Randomizer (machine, Unity version, error text) for Unity's feedback request.
 

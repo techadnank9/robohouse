@@ -2,6 +2,13 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 14:05 Lane A: Unity Editor up, drawer + lever latch exported from Unity (stand-ins)
+- A1/A3: Unity 6000.7.0f1 (macOS, Apple M4), URP 17.7.0 project; Kinema exporter added as a `file:` package; Domain Randomizer 0.3.0-exp.1 tarball installed (SHA-256 verified, compiles).
+- A4/A5: `nist_arena/drawer` and `nist_arena/lever_latch`, built by `unity/Assets/HBenchArena/Editor/StandinArenaBuilder.cs` and exported with Kinema's batch exporter. **hbench-built stand-ins, not the official arena** (`nist_arena/README.md`). Robot `panda`, success in goal-distance form.
+- Verified: `scene2mjcf check` and `taskdef inspect` pass on both; `scripts/check_arena_export.py nist_arena` OK on both; PPO 150 iterations (~20 s) gives 20/20 per task through `hbench --adapter kinema`, zero-action policy 0/20.
+- Caveat for Lane B: both tasks are easy. Training success is ~45% after 10 iterations and the trained arm finishes in under 0.5 s of sim time; a 25-iteration weak baseline will likely pass most trials, so use ~10 iterations or fewer, or ask for stiffer props.
+- Open: official arena scene not received from Ultimate Bots; cabinet and door not exported; scenes not inspected in the Editor window; A6 (Unity-rendered video) not started.
+
 ## 14:05 Lane B: Kinema on Jason's Mac, tutorial policies, latency before/after
 - Kinema venv rebuilt on a second machine (Apple M5, py3.12, mujoco 3.16.0) from the README's install order; `scene2mjcf check` and `taskdef inspect` pass on the tutorial task; hbench tests 72 passed, 2 skipped.
 - B1: tutorial reach trained again. Strong (150 iterations, 15.9 s): 64/64 in `rlkit eval`. Weak (25 iterations, 2.7 s): 6/64. Run dirs `runs/reach` and `runs/reach_weak` (local, gitignored).
