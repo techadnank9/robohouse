@@ -174,9 +174,9 @@ def main(argv: list[str] | None = None) -> int:
 
     r = sub.add_parser("run", help="run a suite")
     r.add_argument("--suite", required=True)
-    r.add_argument("--adapter", default="mock", choices=["mock", "unity"])
+    r.add_argument("--adapter", default="mock", choices=["mock", "unity", "process", "mujoco_g1"])
     r.add_argument("--out", default="results")
-    r.add_argument("--controller", help="controller name (mock: baseline|cautious|aggressive)")
+    r.add_argument("--controller", help="controller name (mock: baseline|cautious|aggressive; mujoco_g1: hold_stiff|hold_soft)")
     r.add_argument("--adapter-arg", action="append", metavar="KEY=VALUE", help="extra adapter kwargs")
     r.add_argument("--trials", type=int, help="override trials_per_task")
     r.add_argument("--only", help="comma separated task ids")

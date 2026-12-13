@@ -109,6 +109,8 @@ def run_suite(suite: SuiteConfig, adapter, out_dir: str | Path, adapter_name: st
             shutil.copyfile(suite.path, run_dir / "suite.yaml")
     manifest_path.write_text(json.dumps(manifest, indent=2))
 
+    if getattr(adapter, "capture_video", False) and not getattr(adapter, "video_dir", None):
+        adapter.video_dir = str(run_dir / "videos")
     done = {(r["task_id"], r["trial_index"]) for r in read_trials(run_dir)}
     todo = [p for p in plan(suite, only) if (p[1].id, p[2]) not in done]
     total = len(todo)

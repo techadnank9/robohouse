@@ -8,4 +8,10 @@ def get_adapter(name: str, **kwargs):
     if name == "unity":
         from .unity import UnityAdapter
         return UnityAdapter(**kwargs)
+    if name == "process":
+        from .process import ProcessAdapter
+        return ProcessAdapter(**kwargs)
+    if name == "mujoco_g1":
+        from .mujoco_g1 import MujocoG1Adapter
+        return MujocoG1Adapter(**kwargs)
     raise ValueError(f"unknown adapter: {name}")

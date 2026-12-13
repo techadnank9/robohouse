@@ -127,6 +127,27 @@ NIST publishes **no numeric thresholds, apparatus dimensions, or timing limits o
 
 For Track 3, the contribution is a repeatable evaluation layer around the organizers' humanoid and controller. The deployment path is practical: any lab can publish a results file with its build, suite, seeds, and manifest; buyers can compare procurement evidence under matched conditions; robot teams can use the runner and comparison output for regression gates in CI. Gate thresholds and acceptance decisions must be chosen by that team. Transfer to physical hardware requires an appropriate adapter and real-world validation.
 
+## Real-physics backend: Unitree G1 in MuJoCo
+
+A second sim behind the same adapter interface, so the pipeline is proven on genuine physics on any laptop:
+
+```sh
+uv pip install mujoco && bash scripts/fetch_g1.sh      # G1 model from google-deepmind/mujoco_menagerie
+hbench run --suite suites/mujoco_g1.yaml --adapter mujoco_g1 --adapter-arg capture_video=true
+hbench run --suite suites/mujoco_g1.yaml --adapter mujoco_g1 --controller hold_soft
+hbench verify results/<run> --sample 0 --adapter-arg capture_video=false
+```
+
+Tasks: `stand_still`, `push_recovery_lateral` (seeded 100-200 N torso shove), `push_recovery_sagittal` (20-80 N), `slope_stand` (seeded 0-6 deg pitch/roll, proxy for NIST "Pitch & Roll Ramps"). Controller is a posture hold on the G1's own position actuators, no training: `hold_stiff` (stock gains) vs `hold_soft` (40%). Committed example (`examples/mujoco_g1/`): hold_stiff 57/80, hold_soft 46/80, **80/80 reproduced exactly on both**, MP4 per trial embedded in the scorecard. All thresholds provisional.
+
+## Any other sim: the process adapter
+
+If the robot is driven through ROS, a vendor API, or a custom Unity bridge instead of ML-Agents, write a small shim that speaks newline-delimited JSON over stdio or TCP: see [docs/PROCESS_PROTOCOL.md](docs/PROCESS_PROTOCOL.md) and `examples/process_shim/`.
+
+```sh
+hbench run --suite suites/smoke.yaml --adapter process --adapter-arg cmd="python examples/process_shim/mock_shim.py"
+```
+
 ## LLM failure analysis (optional, Nebius AI Studio)
 
 ```sh

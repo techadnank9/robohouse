@@ -1,0 +1,46 @@
+# Real-physics fallback suite: Unitree G1 in MuJoCo (mujoco_menagerie model), posture-hold controller.
+# Run: hbench run --suite suites/mujoco_g1.yaml --adapter mujoco_g1 [--controller hold_soft]
+# Every threshold here is ours (provisional). Only slope_stand traces to a NIST task ("Pitch & Roll Ramps").
+suite: mujoco_g1
+trials_per_task: 20
+base_seed: 0
+robot: unitree_g1 (mujoco_menagerie)
+controller: hold_stiff
+fixed_dt: 0.02
+tasks:
+  - id: stand_still
+    category: mobility
+    scene: g1_flat
+    timeout_s: 6
+    success: no_fall_for_hold_s
+    source: "hbench control task (not in NIST list)"
+    provisional: true
+    description: Hold the standing keyframe for 6 s from a seeded joint perturbation. Sanity baseline.
+    params: {kind: stand_still, hold_s: 6, start_jitter_deg: 2.0, fall_pelvis_z_m: 0.45, threshold_source: "provisional (hbench)"}
+  - id: push_recovery_lateral
+    category: mobility
+    scene: g1_flat
+    timeout_s: 6
+    success: no_fall_for_hold_s
+    source: "hbench (disturbance rejection; not in NIST list)"
+    provisional: true
+    description: Seeded lateral shove on the torso, 100-200 N for 0.1 s at t in [1.5, 2.5] s, survive to 6 s.
+    params: {kind: push_recovery, push_axis: y, push_N_range: [100, 200], push_duration_s: 0.1, push_onset_s_range: [1.5, 2.5], hold_s: 6, start_jitter_deg: 1.0, threshold_source: "provisional (hbench)"}
+  - id: push_recovery_sagittal
+    category: mobility
+    scene: g1_flat
+    timeout_s: 6
+    success: no_fall_for_hold_s
+    source: "hbench (disturbance rejection; not in NIST list)"
+    provisional: true
+    description: Seeded forward/backward shove on the torso, 20-80 N for 0.1 s, survive to 6 s (G1 is weaker in the sagittal plane).
+    params: {kind: push_recovery, push_axis: x, push_N_range: [20, 80], push_duration_s: 0.1, push_onset_s_range: [1.5, 2.5], hold_s: 6, start_jitter_deg: 1.0, threshold_source: "provisional (hbench)"}
+  - id: slope_stand
+    category: mobility
+    scene: g1_tilted_gravity
+    timeout_s: 6
+    success: no_fall_for_hold_s
+    source: https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark
+    provisional: true
+    description: Stand on a seeded pitch/roll slope of 0-6 deg in a random direction (gravity tilt), proxy for NIST "Pitch & Roll Ramps".
+    params: {kind: slope_stand, slope_deg_range: [0, 6], hold_s: 6, start_jitter_deg: 1.0, threshold_source: "provisional (hbench)"}

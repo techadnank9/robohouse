@@ -78,6 +78,16 @@ Open the comparison path printed by the command. Say: “These two mock runs sho
 
 Say: “We reused Unity, ML-Agents, the organizers' humanoid and controller, and the NIST task list. We built the runner, instrumentation, result format, verification, and scorecards. Any lab can publish this evidence; procurement teams and CI systems can use matched runs to make explicit acceptance decisions. We do no training.”
 
+## Real-physics fallback (no Unity needed)
+
+```sh
+hbench run --suite suites/mujoco_g1.yaml --adapter mujoco_g1 --trials 3      # ~1 s, real MuJoCo physics
+open examples/mujoco_g1/*hold_stiff*/scorecard.html                        # 80 trials with videos
+hbench verify examples/mujoco_g1/*hold_stiff* --sample 10 --adapter-arg capture_video=false
+```
+
+Say: "Same runner, same scorecard, a real physics engine and a real humanoid model. Every shove is seeded, so verify reproduces the exact final joint state."
+
 ## Fallback if Unity or the live run fails
 
 Use the mock commands above. If the CLI or environment fails too, open the pre-generated `$FALLBACK_RUN/scorecard.html`, show `manifest.json`, `trials.jsonl`, and `verify.json` from that same directory, and say: “This is a pre-generated synthetic run. Live execution is unavailable; these artifacts show what the pipeline records.” The HTML is self-contained and needs no network. Do not relabel a drifted or unverified run as reproduced. If no pre-generated run exists, show the suite and traceability table and disclose that execution has not been demonstrated.

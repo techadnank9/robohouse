@@ -73,7 +73,7 @@ def _mini_md(lines) -> str:
             out.append(f'<p>{escape(t)}</p>')
     if in_list:
         out.append('</ul>')
-    return ''.join(out).replace('**', '')
+    return ''.join(out).replace('**', '').replace('*', '')
 
 
 def _document(title, body):
@@ -167,6 +167,15 @@ def write_report(run_dir: str | Path) -> tuple[Path, Path]:
     if tiles:
         html += [f'<h2>Failure gallery</h2><p>Top-down root trace of failed trials (showing {len(tiles)} of n={len(failed)} failures). Dot replays the trial.</p><div class="gallery">{"".join(tiles)}</div>']
         md += [f'## Failure gallery\n\n{len(failed)} failed trials have trace SVGs in `videos/`.']
+    vids = [r for r in records if str(r.get('video_path') or '').endswith('.mp4') and (root / str(r['video_path'])).is_file()]
+    if vids:
+        fails = [r for r in vids if not r.get('success')][:6]
+        passes = [r for r in vids if r.get('success')][:2]
+        tiles = ''.join(
+            f'<figure class="trace"><video src="{escape(_video_link(r["video_path"]), quote=True)}" controls muted loop playsinline preload="metadata" width="480"></video>'
+            f'<figcaption>{escape(r["task_id"])} · seed {r.get("seed")} · {"PASS" if r.get("success") else "FAIL: " + escape(str(r.get("failure_reason")))}</figcaption></figure>'
+            for r in fails + passes)
+        html += [f'<h2>Trial videos</h2><p>Sim recordings next to this file in videos/ (showing {len(fails)} failures and {len(passes)} passes of n={len(vids)} recorded trials).</p><div class="gallery">{tiles}</div>']
     analysis = root / 'analysis.md'
     if analysis.is_file():
         text = analysis.read_text(encoding='utf-8')

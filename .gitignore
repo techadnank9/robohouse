@@ -4,3 +4,4 @@ __pycache__/
 results/*/videos/
 .pytest_cache/
 .codex-logs/
+third_party/
