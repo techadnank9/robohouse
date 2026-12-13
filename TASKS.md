@@ -1,68 +1,90 @@
-# Pending tasks
+# Pending tasks: three lanes
 
-Updated Dec 13 2026, 13:35 PST. Deadline: submission 6:00 PM PST, live demo right after.
-Claim a task by writing your name next to it, commit, and push. When it's done, move it to "Done" with a line on how you verified it, and add an entry to `docs/WORKLOG.md`.
+Updated Dec 13 2026, 13:45 PST. Submission 6:00 PM PST, live demo right after. Code freeze at **5:15 PM**.
 
-## P0: makes or breaks the Track 3 demo
+| Lane | Owner | Owns | Delivers to |
+|---|---|---|---|
+| A. Unity + NIST arena | **Kaushik** | Unity Editor, arena scene, Kinema exports, Unity video | Lane B (task files), Lane C (exports + video) |
+| B. Policies + latency | **Jason** | trained controllers per arena task, latency before/after | Lane C (run dirs, latency numbers) |
+| C. Harness, MuJoCo wrap, demo | **Adnan** (+ Claude/Codex) | hbench, MuJoCo arena wrap, suites, verify, site, demo, submission | the jury |
 
-### 1. Get the NIST arena from Ultimate Bots (BLOCKED: needs a person at the event)
-- Ask the Ultimate Bots team (Xenia / Vitaly Bulatov) for the NIST arena (door, lever latch, cabinets, drawers): the Unity project, or its Kinema export (`props.xml` + `task.yaml` per task).
-- Also ask whether they have trained policies for those tasks (rlkit run dirs or ONNX).
-- Owner: _unassigned (human)_
+Rules for everyone: `git pull --rebase` before you start, push small commits to `main`, tick your boxes here, and add a line to `docs/WORKLOG.md` when something lands. Ask in the team chat before editing another lane's files.
 
-### 2. Benchmark the NIST arena through Kinema (blocked by 1)
-- Add one entry per arena task to a new `suites/kinema_nist_arena.yaml` (template in `docs/KINEMA.md`). Source = "workshop scene"; `provisional: false` only where the exported success predicate defines the pass criterion.
-- Controllers: their policies if provided; otherwise train small PPO policies with `python -m rlkit train --task-spec <task.yaml> --backend mujoco_cpu --device cpu` (the tutorial took 23 s), plus a weak baseline.
-- Run with `--workers 4`, `hbench verify --sample 0`, `hbench compare`, then commit the runs to `examples/kinema_nist/` and rebuild the site.
-- Owner: _agent once 1 lands_
+## The handoff contract (agree on this first, by 2:15 PM)
 
-### 3. Unity Editor on this Mac (needs the user to sign into Unity Hub)
-- Install Unity 6000.3+ with URP through Unity Hub (multi-GB download; a licensed seat needs the user's Hub sign-in).
-- Use it to: (a) open the arena project and export tasks with Kinema's exporter; (b) build the Kinema render server player for Unity-rendered trial videos (`renderlink`).
-- Fallback if no arena: build a small door + drawer scene ourselves and export it, to prove the Unity → Kinema → hbench path.
-- Owner: _user (sign-in) + agent_
+Kaushik exports each arena task with Kinema's exporter into this layout and commits it:
 
-## P1: strengthens the submission
+```
+nist_arena/
+  door/            props.xml  task.yaml  meshes/*.obj  props.unity.json
+  lever_latch/     same files
+  cabinet/         same files
+  drawer/          same files
+  README.md        robot used, Unity version, scene name, what "success" means per task
+```
 
-### 4. Re-measure throughput, 1 vs 4 vs 8 workers, on an idle machine
-- The 9.1 → 15.1 trials/s figure was measured while Codex was using CPU. Rerun on the 200-trial g1_walk suite and check the hashes are identical across all three.
-- Owner: _agent_
+- **Robot:** `robot: panda` (bundled, trains in minutes on CPU) for the manipulation tasks. `robot: g1` / `g1_with_hands` is supported by Kinema but is unlikely to get a working policy today.
+- **Success:** every `task.yaml` must have a `success:` predicate (e.g. drawer slide joint > 0.20 m held 10 steps, door hinge > 60°). It is the pass criterion hbench reports, so write down where each threshold came from.
+- **Seeding:** a `reset:` with `joint_noise` and/or `KinemaSpawnRegion`, so seeded trials differ.
+- **Self-check before pushing:** `python -m scene2mjcf check nist_arena/<task>` (round trip) and `python -m taskdef inspect --task-spec nist_arena/<task>/task.yaml` (parses and compiles), both in the Kinema venv.
 
-### 5. Rehearse the demo
-- `bash scripts/demo.sh` end to end. Open the site and one scorecard. Time the talk track in `docs/DEMO.md` at under 2 minutes, and fix anything rough.
-- Owner: _team_
+Jason writes trained policies to `third_party/kinema/kinema-modules/runs/<task>_<variant>/` (rlkit run dirs; `third_party/` is gitignored, so share them as a zip or Drive link) and the latency numbers to `docs/LATENCY.md`.
 
-### 6. Write the submission text
-- What we built vs reused, headline results (G1 walking table, curb capability edge, paired test, Kinema 50/50 vs 6/50, 675/675 reproduced, latency), known limits (sim only, provisional thresholds), repo + site links.
-- Owner: _agent_
+---
 
-### 7. Share the results site
-- https://claude.ai/artifact/KfJ9dbhAwMbWhLoa5MMQMd is private. The owner shares it from its page on claude.ai (only the owner can).
-- Owner: _user_
+## Lane A: Kaushik (Unity + NIST arena)
 
-## P2: nice to have
+- [ ] **A1. Unity 6000.3+ Editor with URP** installed and licensed (Unity Hub). _by 2:15_
+- [ ] **A2. Get the NIST arena scene** from the Ultimate Bots team (door, lever latch, cabinets, drawers). Ask too whether they have trained policies or reference success criteria. _by 2:15_
+- [ ] **A3. Add the Kinema Unity packages** to the project as `file:` dependencies: `01_unity_scene_to_mjcf/unity` (exporter), plus `06_unity_render_server/unity` if doing A6. Sources are in the Kinema zip (organizer Track 3 doc, "Files" section).
+- [ ] **A4. Author one task per arena station** with `KinemaTaskAuthoring`: action kind, observations, a `success` term and resets. Start with the **drawer** (simplest: one slide joint), then lever latch, cabinet, door.
+- [ ] **A5. Export and commit** each task to `nist_arena/<task>/` per the contract. Run the two self-checks first. **First export (drawer) pushed by 3:00 PM**, so Lanes B and C can start for real.
+- [ ] **A6. (stretch) Unity-rendered video:** build the Kinema render server player (`renderlink`, module 6) and render a few hbench trials (poses from `trials.jsonl` replays). Get the Ultimate Bots team's OK before publishing screenshots or video of their packages.
+- [ ] **A7. Note what broke** in Kinema or Domain Randomizer (machine, Unity version, error text) for Unity's feedback request.
 
-### 8. Turn on CI
-- Run `gh auth refresh -h github.com -s workflow`, then move `ci/hbench.yml` to `.github/workflows/hbench.yml` and push.
-- Owner: _user (token) + agent_
+Fallback if the official arena doesn't arrive by 2:30: build a minimal drawer + lever scene yourself (box + ConfigurableJoint slide, box + HingeJoint), export it the same way, and mark it in `nist_arena/README.md` as "hbench-built stand-in, not the official arena".
 
-### 9. Camera-based policy + Domain Randomizer sweep
-- Only meaningful with a policy that reads pixels. Lighting and texture sweeps do not change state-based policies (ours), so don't report them as robustness results for those.
-- Needs: Unity Editor (task 3), the Kinema render server, and a camera policy.
-- Owner: _unassigned_
+## Lane B: Jason (policies + latency)
 
-### 10. Physical Unitree G1 on site (LeRobot)
-- Only with an organizer present, the e-stop in reach, and the user's go-ahead. Start with a stand-still or slow-walk trial on flat ground, no pushes.
-- Owner: _user decides_
+Setup: the Kinema venv at `third_party/kinema/kinema-modules/.venv-kinema` (see `docs/KINEMA.md`). If your machine lacks it, recreate it with the install order in the Kinema README (Python 3.12, `mujoco==3.16.0`).
 
-### 11. Decide the fate of the ML-Agents harness
-- `hbench/adapters/unity.py` + `unity/Assets/HBench/*.cs` were built before we knew Kinema is the Track 3 path. They compile but have never run in an Editor. Either mark them legacy in the README or remove them after the hackathon.
-- Owner: _unassigned_
+- [ ] **B1. Warm up on the tutorial** (already working): `python -m rlkit train --task-spec 01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml --backend mujoco_cpu --device cpu --envs 64 --iters 150 --run-name reach` reaches 100% success in about 23 s. _now_
+- [ ] **B2. Policy per arena task**, as soon as each export lands. For each task train a **strong** policy (enough iterations to plateau) and a **weak baseline** (e.g. 25 iterations), same seed, same settings; record iterations and train time. Use a Nebius GPU box with `--backend mjwarp --device cuda` if CPU is too slow (needs a CUDA machine; our Nebius key can't create VMs, so ask organizers for compute). Expect drawer/lever with Panda to be feasible today; a G1 door policy is not.
+- [ ] **B3. Latency before/after (Track 3 judging asks for this explicitly).** On one trained policy, measure per-step inference latency and control-loop Hz for: (a) PyTorch eager, (b) ONNX export via `python -m policydeploy` + onnxruntime, (c) optionally Unity's in-engine ONNX runtime (module 5) if Kaushik's Editor is up. Same machine, same inputs, 1,000+ calls; report mean, p50, p99 and the max-abs-diff of actions between (a) and (b). Write the table to `docs/LATENCY.md`.
+- [ ] **B4. (stretch) Sim-to-sim check:** evaluate the same policy on the `mujoco_cpu` vs `mjwarp` backend and report the success-rate difference (needs CUDA).
+- [ ] **B5. Hand the run dir names to Adnan** (team chat, or a line in `docs/WORKLOG.md`) so they go into the suites.
 
-## Done (summary; details in docs/WORKLOG.md)
-- Core runner, verify, compare, scorecards, stats, leaderboard, power analysis, explain (Nebius).
-- Adapters: mock, mujoco_g1, g1_walk, kinema, process, unity (compile-checked only).
-- G1 walking benchmark: 400 trials, 400/400 reproduced; difficulty curves; paired McNemar.
-- Kinema tutorial: PPO 50/50 vs weak 6/50, 100/100 reproduced.
-- Latency and control-frequency reporting; `--workers` parallel runner.
-- Results site published privately; `scripts/demo.sh`; AGENTS.md, CLAUDE.md, HANDOFF.md, WORKLOG.md.
+## Lane C: Adnan + Claude/Codex (harness, MuJoCo wrap, demo)
+
+- [ ] **C1. MuJoCo-native arena stand-in** (start now; don't wait on A): a small MJCF with a drawer (slide), lever latch (hinge), cabinet door (hinge) and room door (hinge), with the Panda from Kinema's bundled robot, plus matching `task.yaml` files in the exact Lane A layout under `nist_arena_standin/`. This lets B and C run the full pipeline before Kaushik's export arrives, and becomes the fallback if it never does. Clearly labelled "stand-in, not the official NIST arena".
+- [ ] **C2. Validate every export when it lands** (MuJoCo wrap): load `props.xml` composed with the robot (`python -m scene2mjcf compose`), check it compiles in MuJoCo 3.16, check that the `success` predicate can trigger (scripted joint motion), and check that seeded resets actually vary. Report problems back to Kaushik within 15 minutes of each push.
+- [ ] **C3. `suites/kinema_nist_arena.yaml`**: one entry per exported task, `source: "workshop scene"`; `provisional: false` only where the threshold comes from the export or the organizers.
+- [ ] **C4. Benchmark runs:** strong vs weak policy per task, 50 trials each, `--workers 4`, `hbench verify --sample 0`, `hbench compare` (paired McNemar), commit to `examples/kinema_nist/`.
+- [ ] **C5. Latency in the scorecards:** fold Jason's `docs/LATENCY.md` before/after table into the README and the site. Re-measure hbench throughput at 1 / 4 / 8 workers on an idle machine, checking hashes are identical.
+- [ ] **C6. Rebuild and republish the site** (`scripts/build_site.py`) with the arena results; update `scripts/demo.sh` to include one arena task.
+- [ ] **C7. Submission text + 2-minute talk track** (README "Headline results", `docs/DEMO.md`); rehearse at 5:15.
+- [ ] **C8. Share the results site** from claude.ai (owner only): https://claude.ai/artifact/KfJ9dbhAwMbWhLoa5MMQMd
+- [ ] **C9. (optional) CI:** `gh auth refresh -h github.com -s workflow`, then move `ci/hbench.yml` to `.github/workflows/`.
+
+## Timeline
+
+| Time | Milestone |
+|---|---|
+| 2:15 PM | A1/A2 done (Editor + arena scene in hand), handoff contract agreed. C1 stand-in pushed. B1 done. |
+| 3:00 PM | First real export (drawer) in `nist_arena/`. C2 validated it. B2 training on it. |
+| 4:00 PM | 2+ arena tasks exported; strong + weak policies for them; first arena benchmark run verified. B3 latency table done. |
+| 4:45 PM | All available tasks benchmarked, compared, committed. Site rebuilt. |
+| 5:15 PM | Code freeze. Demo rehearsal. |
+| 5:45 PM | Submit (15 min slack). |
+
+If the official arena isn't in hand by **3:30 PM**, the demo uses the C1 stand-in for the arena tasks (labelled as such) plus the G1 walking results, which already stand on their own.
+
+## Parked (not today unless someone has spare time)
+- Physical Unitree G1 on site: only with an organizer present, e-stop in reach, and Adnan's go-ahead; stand-still or slow walk only.
+- Domain Randomizer lighting/texture sweeps: only meaningful with a camera-based policy (ours read joint state).
+- ML-Agents harness (`hbench/adapters/unity.py`, `unity/Assets/HBench`): built before we knew Kinema is the path; mark legacy after the event.
+
+## Done (details in docs/WORKLOG.md)
+- hbench core: run / verify / compare / report / explain / power / leaderboard; Wilson CIs, paired McNemar, difficulty curves, latency section, `--workers`.
+- Adapters: `g1_walk` (400/400 reproduced, curb edge 3.8–5.5 cm, paired p = 0.004), `mujoco_g1` (160/160), `kinema` (tutorial: PPO 50/50 vs weak 6/50, 100/100), `process`, `mock`, `unity` (compile-checked only).
+- Results site (private), `scripts/demo.sh` (13 s), AGENTS.md / CLAUDE.md / HANDOFF.md / WORKLOG.md.

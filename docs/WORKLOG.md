@@ -2,6 +2,9 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 13:45 Tasks split into three lanes
+- `TASKS.md` rewritten: Lane A Kaushik (Unity Editor, NIST arena, Kinema exports to `nist_arena/<task>/`), Lane B Jason (strong + weak policies per arena task, latency before/after in `docs/LATENCY.md`), Lane C Adnan + agents (MuJoCo arena stand-in, export validation, suites, verified runs, site, demo, submission). Handoff contract + timeline with 5:15 code freeze.
+
 ## 13:35 Pending tasks
 - Added `TASKS.md`: P0 NIST arena from Ultimate Bots + Kinema benchmark + Unity Editor, P1 throughput re-measure / demo rehearsal / submission text / share site, P2 CI, camera policy, physical G1, ML-Agents harness fate. Linked from AGENTS.md, CLAUDE.md, README, HANDOFF.
 
