@@ -52,6 +52,9 @@ def _table(headers, rows) -> tuple[str, str]:
     return md, html + '</tbody></table></div>'
 
 
+CSS += '.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}'
+
+
 def _document(title, body):
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><style>{CSS}</style></head><body><main>{body}</main></body></html>'
 
@@ -133,6 +136,16 @@ def write_report(run_dir: str | Path) -> tuple[Path, Path]:
     m, h = _table(['Failure reason', 'Count'], failure_rows)
     md += ['## Failure breakdown', m if failure_rows else f"No failures (n={len(records)} trials)."]
     html += ['<h2>Failure breakdown</h2>', h if failure_rows else f'<p>No failures (n={len(records)} trials).</p>']
+    # Inline failure gallery: embed up to 8 failed-trial trace SVGs so the HTML stays self-contained.
+    failed = [r for r in records if not r.get('success') and str(r.get('video_path') or '').endswith('.svg')]
+    tiles = []
+    for r in failed[:8]:
+        svg_path = root / str(r['video_path'])
+        if svg_path.is_file() and svg_path.resolve().is_relative_to(root.resolve()):
+            tiles.append(f'<figure class="trace">{svg_path.read_text(encoding="utf-8")}<figcaption>seed {r.get("seed")} · hash {str(r.get("state_hash", ""))[:12]}</figcaption></figure>')
+    if tiles:
+        html += [f'<h2>Failure gallery</h2><p>Top-down root trace of failed trials (showing {len(tiles)} of n={len(failed)} failures). Dot replays the trial.</p><div class="gallery">{"".join(tiles)}</div>']
+        md += [f'## Failure gallery\n\n{len(failed)} failed trials have trace SVGs in `videos/`.']
     trial_rows = [[r['task_id'], r.get('seed', '—'), str(bool(r['success'])).lower(), r.get('failure_reason') or '—', f"{r['sim_time_s']:.2f} (n=1)", str(r.get('state_hash', ''))[:12], r.get('video_path') or '—'] for r in records]
     m, h = _table(['Task', 'Seed (n=1/trial)', 'Success (n=1)', 'Reason', 'Time, seconds', 'State hash', 'Video'], trial_rows)
     # Replace only escaped video cells with safe, relative anchors.

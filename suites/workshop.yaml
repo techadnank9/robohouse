@@ -1,0 +1,73 @@
+# All numeric settings below are provisional hbench choices, NOT NIST thresholds.
+# Coordinates use Unity axes: x lateral, y up, z forward; bounds are [x, y, z].
+# Jitter values are symmetric uniform half-ranges; cm and deg are explicit units.
+# The NIST URL identifies task-list provenance, not endorsement of our criteria.
+# TEMPLATE ONLY: resolve every TODO before using this suite as workshop evidence.
+# TODO: replace robot/controller names and scene names with organizer identifiers.
+# Keep provisional: true until organizers provide the actual pass criteria.
+# Only then set provisional: false and threshold_source to the organizer criterion reference.
+# Confirm timeout, bounds, fall rule, apparatus dimensions, and jitter with organizers too.
+suite: workshop
+trials_per_task: 5
+base_seed: 42
+robot: organizer_humanoid
+controller: organizer_controller
+fixed_dt: 0.02
+tasks:
+- id: walk_flat
+  category: mobility
+  scene: TODO_ORGANIZER_WalkFlat
+  timeout_s: 30
+  success: reached_goal_without_fall
+  source: workshop scene
+  provisional: true
+  description: 'TODO: replace scene and criterion with organizer-approved values;
+    current numbers are hbench placeholders.'
+  params:
+    threshold_source: provisional (hbench)
+    zone_radius_m: 0.3
+    fall_torso_height_ratio: 0.5
+    out_of_bounds_box_m:
+      min:
+      - -3.0
+      - -0.5
+      - -2.0
+      max:
+      - 3.0
+      - 4.0
+      - 8.0
+    start_pose_jitter_cm: 2.0
+    start_pose_jitter_deg: 2.0
+    object_placement_jitter_cm: 2.0
+    goal_distance_m: 5.0
+- id: move_tote
+  category: loco_manipulation
+  scene: TODO_ORGANIZER_MoveTote
+  timeout_s: 60
+  success: object_in_target_zone
+  source: workshop scene
+  provisional: true
+  description: 'TODO: replace scene and criterion with organizer-approved values;
+    current numbers are hbench placeholders.'
+  params:
+    threshold_source: provisional (hbench)
+    zone_radius_m: 0.3
+    fall_torso_height_ratio: 0.5
+    out_of_bounds_box_m:
+      min:
+      - -3.0
+      - -0.5
+      - -2.0
+      max:
+      - 3.0
+      - 4.0
+      - 8.0
+    start_pose_jitter_cm: 2.0
+    start_pose_jitter_deg: 2.0
+    object_placement_jitter_cm: 2.0
+    object_id: tote
+    target_position_m:
+    - 0.0
+    - 0.75
+    - 2.0
+    object_mass_kg: 2.0

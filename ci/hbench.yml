@@ -1,0 +1,20 @@
+# Regression gate: every push reruns the smoke suite on the mock sim, then `hbench verify` must
+# reproduce every trial bit-for-bit. Swap --adapter mock for --adapter unity on a self-hosted runner
+# with the headless Linux build to gate controller changes on real benchmark numbers.
+name: hbench
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e '.[dev]'
+      - run: pytest -q
+      - name: Run smoke suite
+        run: hbench run --suite suites/smoke.yaml --adapter mock --out results -q
+      - name: Verify reproducibility
+        run: hbench verify "results/$(ls results | head -1)" --sample 0
+      - uses: actions/upload-artifact@v4
+        with: { name: scorecard, path: results/ }

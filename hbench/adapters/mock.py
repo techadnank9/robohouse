@@ -34,7 +34,7 @@ CATEGORY_DEFAULT = {
 # controllers trade speed against stability, so `compare` has a real story
 CONTROLLERS = {
     "baseline": dict(speed=1.0, hazard=1.0, fumble=1.0),
-    "cautious": dict(speed=0.65, hazard=0.45, fumble=0.6),
+    "cautious": dict(speed=0.7, hazard=0.25, fumble=0.5),
     "aggressive": dict(speed=1.45, hazard=1.9, fumble=1.4),
 }
 
@@ -110,6 +110,7 @@ class MockAdapter:
         evs: list[str] = []
         if r.random() < self.hazard * dt:
             self._finish(False, "fall"); self.falls += 1; torso = 0.25; evs.append("fall")
+            self.trace.append([round(self.t, 4), round(self.x, 5), round(self.y, 5), torso, round(self.yaw, 5)])
         elif abs(self.y) > self.bounds:
             self._finish(False, "out_of_bounds"); evs.append("out_of_bounds")
         elif self.progress >= self.goal:

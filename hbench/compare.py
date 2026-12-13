@@ -7,6 +7,18 @@ from pathlib import Path
 from .report import _document, _load, _rate, _table
 
 
+def _time(t) -> str:
+    if not t or t.get('median_time_s') is None:
+        return '— (n=0)'
+    return f"{t['median_time_s']:.2f} (n={t.get('n_times', 0)})"
+
+
+def _falls(t) -> str:
+    if not t or not t.get('n'):
+        return '— (n=0)'
+    return f"{t['falls_mean']:.2f} (n={t['n']})"
+
+
 def compare_runs(run_a: str | Path, run_b: str | Path, out: str | Path | None = None) -> Path:
     a_root, _, a_manifest, a_summary = _load(run_a)
     b_root, _, b_manifest, b_summary = _load(run_b)
@@ -26,8 +38,9 @@ def compare_runs(run_a: str | Path, run_b: str | Path, out: str | Path | None = 
             difference = f"{100*(b['success_rate']-a['success_rate']):+.1f} pp (n={a['n']} A; n={b['n']} B)"
             flag = 'non-overlapping intervals' if a['ci_high'] < b['ci_low'] or b['ci_high'] < a['ci_low'] else 'overlapping intervals'
         provisional = any(t and t['provisional'] for t in (a, b))
-        rows.append([task_id + (' (provisional)' if provisional else ''), _rate(a), _rate(b), difference, flag])
-    md_table, html_table = _table(['Task', f'A: {a_id} [95% CI]', f'B: {b_id} [95% CI]', 'Difference B − A', 'Interval check'], rows)
+        rows.append([task_id + (' (provisional)' if provisional else ''), _rate(a), _rate(b), difference, flag, _time(a), _time(b), _falls(a), _falls(b)])
+    md_table, html_table = _table(['Task', f'A: {a_id} [95% CI]', f'B: {b_id} [95% CI]', 'Difference B − A', 'Interval check',
+                                   'A median time, s', 'B median time, s', 'A falls/trial', 'B falls/trial'], rows)
     note = 'Task rates show Wilson 95% confidence intervals. Differences are percentage points (B − A). Non-overlap is a descriptive flag, not a paired significance test. Compare task definitions, robot, controller, and environment before attributing changes.'
     title = f'Run comparison: {a_id} vs {b_id}'
     (target/'compare.md').write_text(f'# {escape(title)}\n\n{note}\n\n{md_table}', encoding='utf-8')

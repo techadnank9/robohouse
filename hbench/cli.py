@@ -137,6 +137,12 @@ def cmd_verify(a) -> int:
         out["platform"] = {"os": f"{_p.system()} {_p.release()}", "cpu": _cpu()}
     except Exception:
         pass
+    orig = manifest.get("platform", {})
+    same = bool(out["platform"]) and out["platform"].get("os") == orig.get("os") and out["platform"].get("cpu") == orig.get("cpu")
+    out["same_machine_as_run"] = same
+    if not same:
+        print("NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed "
+              "deterministic for the same build on the same machine, so drift here may be legitimate.")
     (run_dir / "verify.json").write_text(json.dumps(out, indent=2))
     n_bad = len({(x["task_id"], x["trial_index"]) for x in drifted})
     print(f"\n{reproduced} of {checked} trials reproduced exactly" + (f", {n_bad} drifted" if n_bad else ""))

@@ -1,0 +1,93 @@
+# All numeric settings below are provisional hbench choices, NOT NIST thresholds.
+# Coordinates use Unity axes: x lateral, y up, z forward; bounds are [x, y, z].
+# Jitter values are symmetric uniform half-ranges; cm and deg are explicit units.
+# The NIST URL identifies task-list provenance, not endorsement of our criteria.
+suite: smoke
+trials_per_task: 5
+base_seed: 42
+robot: organizer_humanoid
+controller: organizer_controller
+fixed_dt: 0.02
+tasks:
+- id: walk_flat
+  category: mobility
+  scene: WalkFlat
+  timeout_s: 30
+  success: reached_goal_without_fall
+  source: https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark
+  provisional: true
+  description: Flat-ground control task added by hbench; not a named NIST task.
+  params:
+    threshold_source: provisional (hbench)
+    zone_radius_m: 0.3
+    fall_torso_height_ratio: 0.5
+    out_of_bounds_box_m:
+      min:
+      - -3.0
+      - -0.5
+      - -2.0
+      max:
+      - 3.0
+      - 4.0
+      - 8.0
+    start_pose_jitter_cm: 2.0
+    start_pose_jitter_deg: 2.0
+    object_placement_jitter_cm: 2.0
+    goal_distance_m: 5.0
+- id: ramp_traverse
+  category: mobility
+  scene: Ramps
+  timeout_s: 45
+  success: reached_goal_without_fall
+  source: https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark
+  provisional: true
+  description: Traverse a ramp and reach the goal without falling.
+  params:
+    threshold_source: provisional (hbench)
+    zone_radius_m: 0.3
+    fall_torso_height_ratio: 0.5
+    out_of_bounds_box_m:
+      min:
+      - -3.0
+      - -0.5
+      - -2.0
+      max:
+      - 3.0
+      - 4.0
+      - 8.0
+    start_pose_jitter_cm: 2.0
+    start_pose_jitter_deg: 2.0
+    object_placement_jitter_cm: 2.0
+    goal_distance_m: 5.0
+    ramp_angle_deg: 10.0
+    ramp_length_m: 2.0
+- id: move_tote
+  category: loco_manipulation
+  scene: MoveTote
+  timeout_s: 60
+  success: object_in_target_zone
+  source: https://www.nist.gov/el/intelligent-systems-division-73500/humanoid-robot-baseline-performance-benchmark
+  provisional: true
+  description: Move the tote into the target zone.
+  params:
+    threshold_source: provisional (hbench)
+    zone_radius_m: 0.3
+    fall_torso_height_ratio: 0.5
+    out_of_bounds_box_m:
+      min:
+      - -3.0
+      - -0.5
+      - -2.0
+      max:
+      - 3.0
+      - 4.0
+      - 8.0
+    start_pose_jitter_cm: 2.0
+    start_pose_jitter_deg: 2.0
+    object_placement_jitter_cm: 2.0
+    object_id: tote
+    target_position_m:
+    - 0.0
+    - 0.75
+    - 2.0
+    object_mass_kg: 2.0

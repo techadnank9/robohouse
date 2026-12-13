@@ -1,0 +1,191 @@
+{
+  "run_id": "baseline-mock-baseline-20261213-115727",
+  "suite": {
+    "name": "baseline",
+    "path": "suites/baseline.yaml",
+    "sha256": "d7cf41798d9de127010be0f1e9665e36ebc73049948c8762ef5b6378091474cb",
+    "n_tasks": 10,
+    "trials_per_task": 10
+  },
+  "adapter": {
+    "name": "mock",
+    "sim": "hbench-mock",
+    "sim_version": "1",
+    "fixed_dt": 0.02,
+    "controller": "baseline",
+    "controller_checksum": "mock-baseline-v1",
+    "robot": "mock-humanoid",
+    "deterministic": true,
+    "adapter_kwargs": {
+      "controller": "baseline",
+      "dt": 0.02,
+      "drift": false,
+      "crash_task": null
+    }
+  },
+  "robot": "mock-humanoid",
+  "controller": "baseline",
+  "controller_checksum": "mock-baseline-v1",
+  "physics": {
+    "fixed_dt": 0.02,
+    "solver_iterations": null,
+    "enhanced_determinism": null
+  },
+  "seeds": {
+    "base_seed": 42,
+    "trials_per_task": 10,
+    "derivation": "hbench.types.trial_seed(base_seed, task_index, trial_index)",
+    "per_task": {
+      "walk_flat": [
+        42000126,
+        42000127,
+        42000128,
+        42000129,
+        42000130,
+        42000131,
+        42000132,
+        42000133,
+        42000134,
+        42000135
+      ],
+      "ramp_traverse": [
+        42010133,
+        42010134,
+        42010135,
+        42010136,
+        42010137,
+        42010138,
+        42010139,
+        42010140,
+        42010141,
+        42010142
+      ],
+      "curb_step": [
+        42020140,
+        42020141,
+        42020142,
+        42020143,
+        42020144,
+        42020145,
+        42020146,
+        42020147,
+        42020148,
+        42020149
+      ],
+      "step_field": [
+        42030147,
+        42030148,
+        42030149,
+        42030150,
+        42030151,
+        42030152,
+        42030153,
+        42030154,
+        42030155,
+        42030156
+      ],
+      "stairs": [
+        42040154,
+        42040155,
+        42040156,
+        42040157,
+        42040158,
+        42040159,
+        42040160,
+        42040161,
+        42040162,
+        42040163
+      ],
+      "go_through_door": [
+        42050161,
+        42050162,
+        42050163,
+        42050164,
+        42050165,
+        42050166,
+        42050167,
+        42050168,
+        42050169,
+        42050170
+      ],
+      "move_tote": [
+        42060168,
+        42060169,
+        42060170,
+        42060171,
+        42060172,
+        42060173,
+        42060174,
+        42060175,
+        42060176,
+        42060177
+      ],
+      "press_buttons": [
+        42070175,
+        42070176,
+        42070177,
+        42070178,
+        42070179,
+        42070180,
+        42070181,
+        42070182,
+        42070183,
+        42070184
+      ],
+      "turn_valve": [
+        42080182,
+        42080183,
+        42080184,
+        42080185,
+        42080186,
+        42080187,
+        42080188,
+        42080189,
+        42080190,
+        42080191
+      ],
+      "open_drawer": [
+        42090189,
+        42090190,
+        42090191,
+        42090192,
+        42090193,
+        42090194,
+        42090195,
+        42090196,
+        42090197,
+        42090198
+      ]
+    }
+  },
+  "git": {
+    "commit": "2553da74fc0ff91f9c08e09ba17ba516f39113ea",
+    "dirty": true
+  },
+  "platform": {
+    "os": "Darwin 27.0.0",
+    "machine": "arm64",
+    "cpu": "Apple M2",
+    "gpu": "Apple arm64 integrated",
+    "python": "3.12.13"
+  },
+  "packages": {
+    "hbench": "0.1.0",
+    "pyyaml": "6.0.4"
+  },
+  "started_at": "2026-12-13T19:57:27+00:00",
+  "ended_at": "2026-12-13T19:57:27+00:00",
+  "command": [
+    "hbench",
+    "run",
+    "--suite",
+    "suites/baseline.yaml",
+    "--controller",
+    "baseline",
+    "--out",
+    "examples/mock",
+    "-q",
+    "--no-report"
+  ],
+  "determinism_note": "Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift."
+}

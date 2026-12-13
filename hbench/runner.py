@@ -29,7 +29,7 @@ def make_run_id(suite: SuiteConfig, adapter_name: str, controller: str | None = 
 
 
 def run_trial(adapter, task: TaskConfig, seed: int, trial_index: int, run_id: str,
-              dt: float = 0.02) -> TrialRecord:
+              dt: float = 0.02, video_dir: Optional[Path] = None) -> TrialRecord:
     """Run one trial. Never raises: any adapter error becomes a 'crash' failure."""
     t0 = time.perf_counter()
     try:
@@ -45,6 +45,13 @@ def run_trial(adapter, task: TaskConfig, seed: int, trial_index: int, run_id: st
             if time.perf_counter() - t0 > wall_budget:
                 raise TimeoutError(f"wall clock budget {wall_budget:.0f}s exceeded")
         raw = adapter.result()
+        if video_dir is not None and not raw.video_path and raw.pose_trace:
+            try:
+                from .trace_viz import write_trace
+                goal = getattr(adapter, "goal", None) if task.category != "manipulation" else None
+                raw.video_path = write_trace(Path(video_dir), task.id, trial_index, raw, goal)
+            except Exception:
+                pass  # a visual is never worth failing a trial over
         return to_record(raw, run_id=run_id, task=task, seed=seed, trial_index=trial_index,
                          wall_time_s=time.perf_counter() - t0)
     except KeyboardInterrupt:
@@ -108,7 +115,7 @@ def run_suite(suite: SuiteConfig, adapter, out_dir: str | Path, adapter_name: st
     dt = float(manifest.get("physics", {}).get("fixed_dt") or suite.fixed_dt)
     with open(run_dir / "trials.jsonl", "a") as f:
         for i, (_ti, task, k, seed) in enumerate(todo, 1):
-            rec = run_trial(adapter, task, seed, k, run_id, dt=dt)
+            rec = run_trial(adapter, task, seed, k, run_id, dt=dt, video_dir=run_dir / "videos")
             f.write(json.dumps(rec.to_dict()) + "\n")
             f.flush()
             if progress:
