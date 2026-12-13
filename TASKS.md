@@ -34,6 +34,12 @@ Jason writes trained policies to `third_party/kinema/kinema-modules/runs/<task>_
 
 ---
 
+## NOW (submission = running on the physical G1)
+- [x] **R1. `g1_real` adapter** (Adnan, 16:00): Unitree's walking policy on the real G1 through their deploy_real logic, hbench trials, safety gates; MuJoCo dry run 15/15; 4 safety tests. Runbook `docs/G1_REAL.md`. NOT yet run on hardware.
+- [ ] **R2. Confirm with organizers:** G1 variant (29-DoF `hg` layout needed), debug-mode low-level access over Ethernet, hoist/gantry available, when we get robot time. (whoever is at the robot)
+- [ ] **R3. First hardware session** with an organizer: `--only step_in_place --trials 3` on the hoist, then walk_slow, then walk_forward (runbook section 2). Laptop needs `.venv-g1real` (this Mac has it).
+- [ ] **R4. Commit the physical run** to `examples/g1_real_physical/`, compare with the sim run (`hbench compare`), add to README / site / talk track.
+
 ## Lane A: Kaushik (Unity + NIST arena)
 
 - [x] **A1. Unity 6000.3+ Editor with URP** installed and licensed (Unity Hub). _by 2:15_ Done 1:50: Editor 6000.7.0f1, URP 17.7.0, macOS M4.

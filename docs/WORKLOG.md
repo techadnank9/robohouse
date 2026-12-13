@@ -2,6 +2,13 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 16:00 Physical G1 path (Lane C): `g1_real` adapter + runbook
+- Submission requirement: run on the physical Unitree G1. Only Unitree's pretrained walking policy is meant for the real robot (our G1 manipulation tasks rely on a torso brace and unrealistic wrist speeds).
+- `hbench/adapters/g1_real.py`: Unitree's deploy_real control logic (same obs, gains, arm hold, 29-motor `hg` layout, init matches their `init_cmd_hg`) wrapped in hbench trials. Gates: START to stand (hoisted), A per trial, B/stick abort, SELECT damping, auto-damping above 40 deg tilt with session halt, vx <= 0.5 m/s, <= 10 s per trial, `allow_motion=true` + typed GO required for hardware.
+- MuJoCo backend runs the identical code (with an emulated hoist): `suites/g1_real.yaml` dry run 15/15, reproduced. `tests/test_g1_real.py`: 4 safety tests pass. `verify` refuses physical runs (not re-executable) and points to sim-vs-real `compare`.
+- `unitree_sdk2py` needs cyclonedds 0.10.2 = Python 3.10: `.venv-g1real` on this Mac has SDK + torch + MuJoCo + hbench.
+- Runbook: `docs/G1_REAL.md`. Not yet run on hardware.
+
 ## 15:50 Lane A: G1 drawer policy + Unity viewer recipe
 - `policies/standin_drawer_g1/`: the trained G1 drawer policy as ONNX (50/50 in hbench), its layout file, a viewer camera, and the steps to build Kinema's standalone viewer app for it.
 - Built and ran the viewer on macOS (Unity 6000.7.0f1): G1 opens the drawer in a Unity window, 6/6 episodes in a 3 s test. The app itself is not committed: it embeds Kinema (pre-release, team only).

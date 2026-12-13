@@ -74,6 +74,7 @@ Unzip Kinema to `third_party/kinema/kinema-modules` (gitignored), then follow [d
 
 | Adapter | What it runs | Status |
 |---|---|---|
+| `g1_real` | **Physical Unitree G1**: Unitree's walking policy via their `deploy_real` logic + hbench trials and safety gates (operator remote gates, tilt auto-damping, speed/time caps); MuJoCo backend for dry runs. Runbook: [docs/G1_REAL.md](docs/G1_REAL.md) | dry run 15/15; not yet run on hardware |
 | `g1_walk` | Unitree G1, Unitree's pretrained RL walking policy (unitree_rl_gym), seeded curb / ramp / step field / push terrain, MuJoCo | verified, 400/400 reproduced |
 | `mujoco_g1` | Unitree G1 (mujoco_menagerie) standing posture hold: push recovery, slopes | verified, 160/160 reproduced |
 | `kinema` | Unity Kinema task.yaml exports + trained rlkit policies (Kinema's own venv, via the process protocol) | verified on tutorial task; NIST arena export pending |

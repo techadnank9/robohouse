@@ -1,0 +1,40 @@
+# Physical Unitree G1 protocol (also runs on the MuJoCo backend for a dry run / sim-to-real comparison).
+# Controller: Unitree's pretrained walking policy via deploy_real logic. Read docs/G1_REAL.md first.
+#   dry run:  .venv-g1real/bin/hbench run --suite suites/g1_real.yaml --adapter g1_real
+#   robot:    .venv-g1real/bin/hbench run --suite suites/g1_real.yaml --adapter g1_real \
+#               --adapter-arg backend=unitree --adapter-arg net=<iface> --adapter-arg allow_motion=true
+# Success = the trial ran its full duration with torso tilt under the limit and no operator abort.
+suite: g1_real
+trials_per_task: 5
+base_seed: 0
+robot: unitree_g1
+controller: real_walk_0.3
+fixed_dt: 0.02
+tasks:
+  - id: step_in_place
+    category: mobility
+    scene: flat_floor
+    timeout_s: 10
+    success: no_fall_no_abort_for_duration
+    source: "hbench real-robot protocol (not in NIST list)"
+    provisional: true
+    description: Step in place (zero velocity command) for 10 s on flat floor.
+    params: {cmd_vx_mps: 0.0, duration_s: 10, threshold_source: "provisional (hbench)"}
+  - id: walk_slow
+    category: mobility
+    scene: flat_floor
+    timeout_s: 6
+    success: no_fall_no_abort_for_duration
+    source: "hbench real-robot protocol (not in NIST list)"
+    provisional: true
+    description: Walk forward at 0.2 m/s for 6 s on flat floor (about 1.2 m; keep 3 m clear).
+    params: {cmd_vx_mps: 0.2, duration_s: 6, threshold_source: "provisional (hbench)"}
+  - id: walk_forward
+    category: mobility
+    scene: flat_floor
+    timeout_s: 6
+    success: no_fall_no_abort_for_duration
+    source: "hbench real-robot protocol (not in NIST list)"
+    provisional: true
+    description: Walk forward at 0.4 m/s for 6 s on flat floor (about 2.4 m; keep 4 m clear).
+    params: {cmd_vx_mps: 0.4, duration_s: 6, threshold_source: "provisional (hbench)"}

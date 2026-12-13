@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanoid benchmark — g1_real</title><style>
+:root{color-scheme:light}body{background:#f5f4ef;color:#20262a;font:15px Georgia,serif;margin:0}
+main{max-width:1120px;margin:36px auto;padding:36px;background:#fff;border-top:5px solid #243b48}
+h1{font-size:30px;margin-bottom:8px}h2{font-size:21px;margin-top:32px;border-bottom:1px solid #89969d;padding-bottom:8px}
+p{line-height:1.6}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:12px monospace;color:#52606a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th{text-align:left;background:#eef1f2}
+th,td{padding:10px 8px;border-bottom:1px solid #d9dfe1;vertical-align:top}td,code,pre,.number{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge,.tag{display:inline-block;padding:4px 8px;border:1px solid;border-radius:2px;font:12px monospace}
+.green{color:#166334;background:#edf8ef}.red{color:#982a27;background:#fff0ee}.grey{color:#596169;background:#f0f1f2}
+.tag{color:#735113;background:#fff8e6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5f5;padding:16px}
+.scroll{overflow-x:auto}svg{width:100%;height:auto}summary{cursor:pointer;padding:12px 0}footer{border-top:2px solid #243b48;margin-top:36px}a{color:#214e70}
+@media(max-width:700px){main{margin:0;padding:18px}th,td{padding:7px}}@media print{main{margin:0;padding:0}details{display:block}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}</style></head><body><main><p class="eyebrow">HBENCH / laboratory test report</p><h1>Humanoid benchmark — g1_real</h1><p>Robot: unitree_g1 12-dof (MuJoCo) · Controller: real_walk_0.3 · Suite: g1_real · Run: g1_real-g1_real-real_walk_0.3-20261213-155012 · Date: 2026-12-13T23:50:12+00:00</p><span class="badge green">15/15 reproduced exactly (n=15)</span><h2>Overall score</h2><p class="number">100.0% [mean Wilson bounds 56.6%, 100.0%] (n=3 measured tasks; n=15 trials; n=3 planned tasks)</p><p>Scores are unweighted means of measured task success rates; unrun tasks are excluded. Aggregate brackets are means of task Wilson bounds, not a confidence interval for the aggregate. Task intervals are Wilson 95% CIs. Times use successful trials only; IQR shows Q1–Q3 (linear interpolation).</p><h2>Task success rates</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 191" role="img" aria-label="Task success rates with Wilson 95% confidence intervals"><text x="0" y="24" font-size="13" font-family="monospace">step_in_place</text><rect x="240" y="10" width="300" height="18" fill="#edf0f1"/><rect x="240" y="10" width="300.0" height="18" fill="#78949e"/><path d="M 409.6525515743757 19 H 540.0 M 409.6525515743757 13 V 25 M 540.0 13 V 25" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="24" font-family="monospace" font-size="12">100.0% [56.6%, 100.0%] (n=5)</text><text x="0" y="76" font-size="13" font-family="monospace">walk_slow</text><rect x="240" y="62" width="300" height="18" fill="#edf0f1"/><rect x="240" y="62" width="300.0" height="18" fill="#78949e"/><path d="M 409.6525515743757 71 H 540.0 M 409.6525515743757 65 V 77 M 540.0 65 V 77" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="76" font-family="monospace" font-size="12">100.0% [56.6%, 100.0%] (n=5)</text><text x="0" y="128" font-size="13" font-family="monospace">walk_forward</text><rect x="240" y="114" width="300" height="18" fill="#edf0f1"/><rect x="240" y="114" width="300.0" height="18" fill="#78949e"/><path d="M 409.6525515743757 123 H 540.0 M 409.6525515743757 117 V 129 M 540.0 117 V 129" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="128" font-family="monospace" font-size="12">100.0% [56.6%, 100.0%] (n=5)</text></svg><h2>mobility</h2><p class="number">100.0% [mean Wilson bounds 56.6%, 100.0%] (n=3 measured tasks; n=15 trials; n=3 planned tasks)</p><div class="scroll"><table><thead><tr><th>Task</th><th>n</th><th>Success rate [95% CI]</th><th>Median time, seconds (IQR)</th><th>Falls/trial</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>step_in_place</td><td>n=5</td><td>100.0% [56.6%, 100.0%] (n=5)</td><td>10.00 (10.00–10.00; n=5)</td><td>0.00 (n=5)</td><td>hbench real-robot protocol (not in NIST list)</td><td>provisional</td></tr><tr><td>walk_slow</td><td>n=5</td><td>100.0% [56.6%, 100.0%] (n=5)</td><td>6.00 (6.00–6.00; n=5)</td><td>0.00 (n=5)</td><td>hbench real-robot protocol (not in NIST list)</td><td>provisional</td></tr><tr><td>walk_forward</td><td>n=5</td><td>100.0% [56.6%, 100.0%] (n=5)</td><td>6.00 (6.00–6.00; n=5)</td><td>0.00 (n=5)</td><td>hbench real-robot protocol (not in NIST list)</td><td>provisional</td></tr></tbody></table></div><h2>Failure breakdown</h2><p>No failures (n=15 trials).</p><h2>Latency and throughput</h2><p>Wall-clock timing on the machine in the manifest, measured per control tick. Timing varies run to run and is never compared by verify.</p><table><thead><tr><th>Task</th><th>Policy ms/tick (mean)</th><th>Physics ms/tick</th><th>Control Hz achievable</th><th>Real-time factor</th><th>Trials</th></tr></thead><tbody><tr><td>step_in_place</td><td>0.036 (p99 max 0.063)</td><td>0.196</td><td>4,312 vs 50.0 required</td><td>86.2×</td><td>n=5</td></tr><tr><td>walk_slow</td><td>0.037 (p99 max 0.049)</td><td>0.192</td><td>4,380 vs 50.0 required</td><td>87.6×</td><td>n=5</td></tr><tr><td>walk_forward</td><td>0.035 (p99 max 0.046)</td><td>0.192</td><td>4,411 vs 50.0 required</td><td>88.2×</td><td>n=5</td></tr></tbody></table><p class="number">Run throughput: 10.793 trials/s with 1 worker(s), 15 trials in 1.39 s.</p><details><summary>Per-trial observations (n=15)</summary><div class="scroll"><table><thead><tr><th>Task</th><th>Seed (n=1/trial)</th><th>Success (n=1)</th><th>Reason</th><th>Time, seconds</th><th>State hash</th><th>Video</th></tr></thead><tbody><tr><td>step_in_place</td><td>0</td><td>true</td><td>—</td><td>10.00 (n=1)</td><td>7de0b4bd49f7</td><td><a href="videos/step_in_place_000.svg">videos/step_in_place_000.svg</a></td></tr><tr><td>step_in_place</td><td>1</td><td>true</td><td>—</td><td>10.00 (n=1)</td><td>896236b0d282</td><td><a href="videos/step_in_place_001.svg">videos/step_in_place_001.svg</a></td></tr><tr><td>step_in_place</td><td>2</td><td>true</td><td>—</td><td>10.00 (n=1)</td><td>7f34fbeae5ca</td><td><a href="videos/step_in_place_002.svg">videos/step_in_place_002.svg</a></td></tr><tr><td>step_in_place</td><td>3</td><td>true</td><td>—</td><td>10.00 (n=1)</td><td>d9351281b384</td><td><a href="videos/step_in_place_003.svg">videos/step_in_place_003.svg</a></td></tr><tr><td>step_in_place</td><td>4</td><td>true</td><td>—</td><td>10.00 (n=1)</td><td>e0d0838ebe47</td><td><a href="videos/step_in_place_004.svg">videos/step_in_place_004.svg</a></td></tr><tr><td>walk_slow</td><td>10007</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>a20119e45fe1</td><td><a href="videos/walk_slow_000.svg">videos/walk_slow_000.svg</a></td></tr><tr><td>walk_slow</td><td>10008</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>6ff3888cca6b</td><td><a href="videos/walk_slow_001.svg">videos/walk_slow_001.svg</a></td></tr><tr><td>walk_slow</td><td>10009</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>398b4d302c49</td><td><a href="videos/walk_slow_002.svg">videos/walk_slow_002.svg</a></td></tr><tr><td>walk_slow</td><td>10010</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>b9b2a6ee2778</td><td><a href="videos/walk_slow_003.svg">videos/walk_slow_003.svg</a></td></tr><tr><td>walk_slow</td><td>10011</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>4652810ea47b</td><td><a href="videos/walk_slow_004.svg">videos/walk_slow_004.svg</a></td></tr><tr><td>walk_forward</td><td>20014</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>385e47e2e112</td><td><a href="videos/walk_forward_000.svg">videos/walk_forward_000.svg</a></td></tr><tr><td>walk_forward</td><td>20015</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>4f814af5e556</td><td><a href="videos/walk_forward_001.svg">videos/walk_forward_001.svg</a></td></tr><tr><td>walk_forward</td><td>20016</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>81e5cd924b5c</td><td><a href="videos/walk_forward_002.svg">videos/walk_forward_002.svg</a></td></tr><tr><td>walk_forward</td><td>20017</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>2271745c30cc</td><td><a href="videos/walk_forward_003.svg">videos/walk_forward_003.svg</a></td></tr><tr><td>walk_forward</td><td>20018</td><td>true</td><td>—</td><td>6.00 (n=1)</td><td>b18515764f37</td><td><a href="videos/walk_forward_004.svg">videos/walk_forward_004.svg</a></td></tr></tbody></table></div></details><footer><h2>Regenerate</h2><pre>hbench run --suite suites/g1_real.yaml --adapter g1_real --out examples/g1_real -q</pre><details><summary>Full manifest JSON</summary><pre>{
+  &quot;run_id&quot;: &quot;g1_real-g1_real-real_walk_0.3-20261213-155012&quot;,
+  &quot;suite&quot;: {
+    &quot;name&quot;: &quot;g1_real&quot;,
+    &quot;path&quot;: &quot;suites/g1_real.yaml&quot;,
+    &quot;sha256&quot;: &quot;08d23edd8d0ca5d3126d44c57bc821aebcf4410788ab52bd80d00b06c1806077&quot;,
+    &quot;n_tasks&quot;: 3,
+    &quot;trials_per_task&quot;: 5
+  },
+  &quot;adapter&quot;: {
+    &quot;name&quot;: &quot;g1_real&quot;,
+    &quot;sim&quot;: &quot;mujoco (g1_real sim backend)&quot;,
+    &quot;physical&quot;: false,
+    &quot;robot&quot;: &quot;unitree_g1 12-dof (MuJoCo)&quot;,
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;controller&quot;: &quot;real_walk_0.3&quot;,
+    &quot;controller_checksum&quot;: &quot;motion.pt sha256 cf668f75b90d1abf&quot;,
+    &quot;controller_note&quot;: &quot;Unitree pretrained walking policy via deploy_real logic, vx cap 0.5 m/s&quot;,
+    &quot;safety&quot;: {
+      &quot;tilt_limit_deg&quot;: 40.0,
+      &quot;vx_cap_mps&quot;: 0.5,
+      &quot;trial_cap_s&quot;: 10.0,
+      &quot;operator_gates&quot;: &quot;START to stand, A per trial, B/stick abort, SELECT damping&quot;
+    },
+    &quot;enhanced_determinism&quot;: &quot;MuJoCo + single-thread torch&quot;,
+    &quot;adapter_kwargs&quot;: {
+      &quot;backend&quot;: &quot;sim&quot;,
+      &quot;net&quot;: &quot;&quot;,
+      &quot;controller&quot;: &quot;real_walk_0.3&quot;,
+      &quot;allow_motion&quot;: false,
+      &quot;tilt_limit_deg&quot;: 40.0,
+      &quot;confirm&quot;: true
+    }
+  },
+  &quot;robot&quot;: &quot;unitree_g1 12-dof (MuJoCo)&quot;,
+  &quot;controller&quot;: &quot;real_walk_0.3&quot;,
+  &quot;controller_checksum&quot;: &quot;motion.pt sha256 cf668f75b90d1abf&quot;,
+  &quot;physics&quot;: {
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;solver_iterations&quot;: null,
+    &quot;enhanced_determinism&quot;: &quot;MuJoCo + single-thread torch&quot;
+  },
+  &quot;seeds&quot;: {
+    &quot;base_seed&quot;: 0,
+    &quot;trials_per_task&quot;: 5,
+    &quot;derivation&quot;: &quot;hbench.types.trial_seed(base_seed, task_index, trial_index)&quot;,
+    &quot;per_task&quot;: {
+      &quot;step_in_place&quot;: [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      &quot;walk_slow&quot;: [
+        10007,
+        10008,
+        10009,
+        10010,
+        10011
+      ],
+      &quot;walk_forward&quot;: [
+        20014,
+        20015,
+        20016,
+        20017,
+        20018
+      ]
+    }
+  },
+  &quot;git&quot;: {
+    &quot;commit&quot;: &quot;bd0657e84ee052bb7e5059dd9ae1a3ccdc447cfd&quot;,
+    &quot;dirty&quot;: true
+  },
+  &quot;platform&quot;: {
+    &quot;os&quot;: &quot;Darwin 27.0.0&quot;,
+    &quot;machine&quot;: &quot;arm64&quot;,
+    &quot;cpu&quot;: &quot;Apple M2&quot;,
+    &quot;gpu&quot;: &quot;Apple arm64 integrated&quot;,
+    &quot;python&quot;: &quot;3.10.20&quot;
+  },
+  &quot;packages&quot;: {
+    &quot;hbench&quot;: &quot;0.1.0&quot;,
+    &quot;pyyaml&quot;: &quot;6.0.4&quot;,
+    &quot;numpy&quot;: &quot;2.2.6&quot;,
+    &quot;torch&quot;: &quot;2.14.1&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-13T23:50:12+00:00&quot;,
+  &quot;ended_at&quot;: &quot;2026-12-13T23:50:13+00:00&quot;,
+  &quot;command&quot;: [
+    &quot;hbench&quot;,
+    &quot;run&quot;,
+    &quot;--suite&quot;,
+    &quot;suites/g1_real.yaml&quot;,
+    &quot;--adapter&quot;,
+    &quot;g1_real&quot;,
+    &quot;--out&quot;,
+    &quot;examples/g1_real&quot;,
+    &quot;-q&quot;
+  ],
+  &quot;determinism_note&quot;: &quot;Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.&quot;,
+  &quot;throughput&quot;: {
+    &quot;workers&quot;: 1,
+    &quot;trials&quot;: 15,
+    &quot;wall_s&quot;: 1.39,
+    &quot;trials_per_s&quot;: 10.793
+  }
+}</pre></details></footer></main></body></html>

@@ -1,0 +1,21 @@
+{
+  "run_id": "g1_real-g1_real-real_walk_0.3-20261213-155012",
+  "checked": 15,
+  "reproduced": 15,
+  "drifted": [],
+  "crashed_in_run": 0,
+  "badge": "reproduced",
+  "checked_at": "2026-12-13T23:51:19+00:00",
+  "fields": [
+    "success",
+    "failure_reason",
+    "state_hash",
+    "sim_time_s",
+    "falls"
+  ],
+  "platform": {
+    "os": "Darwin 27.0.0",
+    "cpu": "Apple M2"
+  },
+  "same_machine_as_run": true
+}

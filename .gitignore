@@ -6,3 +6,4 @@ results/*/videos/
 .codex-logs/
 third_party/
 site/
+.venv-g1real/
