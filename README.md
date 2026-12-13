@@ -70,6 +70,27 @@ Kinema and Domain Randomizer are pre-release Unity software and are **not in thi
 
 Unzip Kinema to `third_party/kinema/kinema-modules` (gitignored), then follow [docs/KINEMA.md](docs/KINEMA.md).
 
+## Unity scenes, Kinema exports and the G1 viewer
+
+The stations under `nist_arena/` are built in the Unity Editor by a script and exported with Kinema. They are
+hbench-built stand-ins, **not the official NIST arena** (the official scene has not been received).
+
+| Folder | Robot | Task |
+|---|---|---|
+| `nist_arena/drawer`, `nist_arena/lever_latch` | Panda arm | Pull a drawer open by its bar; press a spring-return lever |
+| `nist_arena/drawer_g1`, `nist_arena/lever_latch_g1` | Unitree G1, right arm, torso braced | Same two stations, placed inside the G1's reach |
+
+- **Rebuild the scenes:** copy `unity/Assets/HBenchArena/Editor/*.cs` into a Unity 6000.7 project that has the
+  Kinema scene-to-MJCF package, then use the `HBench` menu (`Build Stand-in Arena (Panda)` or `(Unitree G1)`,
+  and `Show ...` to open a scene and frame its station), or run
+  `-executeMethod StandinArenaBuilder.BuildAndSave` in batch mode.
+- **Export:** `Kinema > Export Selection as Task...`, or Kinema's batch exporter. The scene holds only the
+  station; the robot comes from the simulator, so no robot is visible in the Unity scene itself.
+- **Criteria, version history, training commands and results:** [nist_arena/README.md](nist_arena/README.md).
+- **See the G1 do it in Unity:** `policies/standin_drawer_g1/` has the trained drawer policy (ONNX) and the
+  steps to build Kinema's standalone viewer, which runs the policy live in a Unity window. The built app is not
+  in this repo because it embeds Kinema.
+
 ## Adapters (one interface, many sims)
 
 | Adapter | What it runs | Status |
@@ -116,7 +137,9 @@ hbench/
 suites/           baseline, smoke, g1_walk, mujoco_g1, kinema_tutorial, workshop
 examples/         committed runs (scorecards, trials, verify results)
 scripts/          demo.sh, fetch_g1.sh, build_site.py, nebius_setup.sh, nebius_run.sh
-unity/            C# harness for ML-Agents projects
+nist_arena/       Unity-authored stations exported with Kinema (props.xml, task.yaml per task); stand-ins
+policies/         trained policies as ONNX, with viewer build steps
+unity/            C# harness for ML-Agents projects; HBenchArena/Editor scene builder for the stations
 ci/               GitHub Actions workflow (move to .github/workflows to enable), C# compile check
 ```
 
@@ -126,14 +149,18 @@ Interfaces between parts are in [CONTRACT.md](CONTRACT.md).
 
 - **Reused:** MuJoCo, PyTorch, Unitree G1 models (mujoco_menagerie, unitree_rl_gym), Unitree's pretrained walking policy, Unity Kinema (pre-release, shared by the organizers), ML-Agents, the NIST task list.
 - **Built today:** everything in `hbench/`, the suites, terrain generation, the C# harness, scripts, scorecards and statistics.
-- **Also trained today:** two small PPO policies on Kinema's tutorial task (23 s and 4 s on CPU), used only as benchmark subjects.
+- **Also built today:** the drawer and lever stations in Unity (scene builder, task definitions, rewards and pass criteria) for the Panda arm and the Unitree G1.
+- **Also trained today:** PPO policies with Kinema's trainer on CPU, used only as benchmark subjects: two on the tutorial task (23 s and 4 s), and strong and weak policies on each Unity-authored station (50 s to 2.5 min each).
 
 ## Known limits
 
 - Simulation only. No result here is a claim about a physical robot.
 - Thresholds and terrain ranges are ours (provisional). NIST has not published pass criteria.
 - Determinism holds per build and per machine.
-- The NIST arena export from Unity is not yet in hand, so Kinema is proven on the tutorial task only.
+- The official NIST arena scene is not in hand. The Unity-authored stations are our own stand-ins, and only drawer and lever latch are exported from Unity.
+- The G1 manipulation tasks use the right arm only with the torso held by a static brace; there is no balance controller. Unbraced, the robot tips over.
+- Trained arms move unrealistically fast (peak hand speed about 2.7 m/s on the Panda, above 5 m/s on the G1).
+- The stations do not vary between trials; only the robot's start pose is seeded.
 - Camera-based policies are not supported by the Kinema shim yet.
 
 ## Optional extras
