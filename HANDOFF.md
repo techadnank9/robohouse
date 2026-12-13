@@ -1,0 +1,46 @@
+# HANDOFF: hbench (RoboHouse Hack, Track 3 Humanoids)
+
+Status as of Dec 13 2026, ~1:05 PM PST. Submission deadline 6:00 PM, live demo right after.
+
+## What it is
+`hbench`: one command runs a humanoid through seeded NIST-style tasks and writes a scorecard anyone can rerun to the same numbers. Pitch: "Humanoid claims are marketing videos. This is a results file you can rerun." We benchmark existing controllers; we do not train anything.
+
+## Where things are
+- Repo: https://github.com/techadnank9/robohouse (branch `main`). Local: `~/Documents/robohouse-hbench`
+- Results site (private until shared from claude.ai): https://claude.ai/artifact/KfJ9dbhAwMbWhLoa5MMQMd
+- Live demo, 13 s, no Unity: `bash scripts/demo.sh`
+- Setup: `uv venv && uv pip install -e '.[dev]' mujoco torch && bash scripts/fetch_g1.sh`
+
+## What works (verified)
+- CLI: `hbench run | report | verify | compare | explain | power | leaderboard`
+- `verify` reruns every seed and diffs a hash of the final state. 575/575 real-physics trials reproduce exactly.
+- Scorecard (one offline HTML file): every rate shows n plus a Wilson 95% interval, difficulty curves, failure gallery, trial videos, manifest and regenerate command.
+- Compare: per-task paired exact McNemar test (same seeds for both controllers) plus unpaired Fisher.
+- Adapters:
+  - `mock`: synthetic, for tests.
+  - `mujoco_g1`: Unitree G1 standing; push and slope tasks.
+  - `g1_walk`: Unitree's pretrained RL walking policy (unitree_rl_gym, unmodified) on seeded curb, ramp, step field and push terrain.
+  - `unity`: ML-Agents side channel plus C# harness. Compiles with 0 errors via `ci/csharp-check`, but never run in a real Editor.
+  - `process`: JSON-lines bridge over stdio or TCP, for ROS or a vendor API.
+- `explain`: LLM-written failure analysis via Nebius AI Studio, labelled on the scorecard. Needs `NEBIUS_API_KEY` in the environment; never commit it.
+- 67 tests pass: `.venv/bin/python -m pytest -q`
+
+## Headline results (g1_walk, MuJoCo sim, 40 trials per task)
+- Curbs: 100% below 3.8 cm, 0% above 5.5 cm. Ramps: 100% up to 9.3°, 44% beyond. Pushes: survives up to ~190 N.
+- 0.8 vs 0.5 m/s command on curbs: 28/40 vs 19/40. Paired McNemar p=0.004 (9 seeds only the fast command passed, 0 the reverse); unpaired Fisher gives p=0.07 and misses it.
+- All thresholds and ranges are ours (`provisional: true`). NIST publishes the task list but no pass criteria (`docs/nist_source.md`).
+
+## Blocked on organizers
+1. How the Unity humanoid is controlled from outside Unity (ML-Agents? ROS? Ultimate Bots API?). If it isn't ML-Agents, use the `process` adapter (`docs/PROCESS_PROTOCOL.md`).
+2. A Linux machine to run on. The Nebius key we have is inference-only; it cannot create VMs.
+3. Someone with a Unity Editor and license to make the Linux build. Then run `bash scripts/nebius_setup.sh` and `bash scripts/nebius_run.sh <build.x86_64>`.
+
+## Gotchas
+- The gh token lacks `workflow` scope, so CI lives at `ci/hbench.yml`. Run `gh auth refresh -s workflow`, then move it to `.github/workflows/`.
+- `mlagents-envs` needs Python 3.10 plus a workaround for its grpcio pin (README "Unity install notes").
+- Video capture is slow (~7 s per trial). Run big stats runs without video and a small run with `--adapter-arg capture_video=true`.
+- After a verify on a video run, pass `--adapter-arg capture_video=false`.
+- Rebuild the site: `.venv/bin/python scripts/build_site.py`, then republish the `site/` folder.
+
+## Key files
+`CONTRACT.md` (interfaces), `README.md`, `docs/DEMO.md` (talk track), `docs/STATISTICS.md`, `docs/nist_tasks.md` (NIST traceability), `suites/*.yaml`, `examples/` (committed runs).
