@@ -21,7 +21,7 @@ namespace HBench
         public bool IsLoading { get; private set; }
         public bool HasFallen { get; private set; }
         float t, timeout, nextSample, distance, deviation, energy;
-        int ticks;
+        int ticks, maxTicks, nextEvent;
         Vector3 start, previous, goal;
         ArticulationBody[] joints;
         Transform[] fallbackJoints;
@@ -35,6 +35,7 @@ namespace HBench
             switch ((string)command["cmd"])
             {
                 case "reset":
+                    StopAllCoroutines();
                     Abort(); config = command;
                     StartCoroutine(Load());
                     break;
@@ -50,11 +51,19 @@ namespace HBench
         {
             IsLoading = true;
             // LoadScene is synchronous API, but activation/lifecycle finish next frame.
-            string scene = (string)config["scene"];
-            int seed = (int)config["seed"];
-            UnityEngine.Random.InitState(seed); // also seed scene Awake/OnEnable
+            int seed = 0;
             bool loaded = false;
-            try { SceneManager.LoadScene(scene, LoadSceneMode.Single); loaded = true; }
+            try
+            {
+                // Iterator exceptions do not propagate to Handle's caller. Keep
+                // decoding inside this catch too, or IsLoading stays true forever.
+                string scene = (string)config["scene"];
+                if (string.IsNullOrWhiteSpace(scene)) throw new ArgumentException("Missing scene");
+                seed = (int)config["seed"];
+                UnityEngine.Random.InitState(seed); // also seed scene Awake/OnEnable
+                SceneManager.LoadScene(scene, LoadSceneMode.Single);
+                loaded = true;
+            }
             catch (Exception e)
             {
                 Abort(); channel.Send(new { type = "error", message = e.ToString() });
@@ -67,7 +76,12 @@ namespace HBench
         }
         void InitializeTrial(int seed)
         {
-            var all = FindObjectsOfType<MonoBehaviour>().Where(x => x.gameObject.scene == SceneManager.GetActiveScene())
+#if UNITY_6000_0_OR_NEWER
+            var behaviours = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+#else
+            var behaviours = FindObjectsOfType<MonoBehaviour>();
+#endif
+            var all = behaviours.Where(x => x.gameObject.scene == SceneManager.GetActiveScene())
                 .OrderBy(x => StablePath(x.transform), StringComparer.Ordinal).ThenBy(x => x.GetType().FullName, StringComparer.Ordinal).ToArray();
             var candidates = all.OfType<HBenchSceneBindings>().ToArray();
             if (candidates.Length != 1) throw new Exception("Scene needs exactly one HBenchSceneBindings");
@@ -80,6 +94,10 @@ namespace HBench
                 throw new Exception("Scene successPredicate does not match task.success");
             timeout = (float)config["timeout_s"];
             if (timeout <= 0 || float.IsNaN(timeout) || float.IsInfinity(timeout)) throw new Exception("Invalid timeout_s");
+            double tickBudget = Math.Ceiling((double)timeout / bootstrap.FixedDt);
+            if (tickBudget > int.MaxValue || tickBudget * bootstrap.FixedDt > float.MaxValue)
+                throw new Exception("timeout_s / fixedDt exceeds the supported tick budget");
+            maxTicks = (int)tickBudget;
             var parameters = config["params"] is JObject p ? p.ToObject<Dictionary<string, object>>() : new Dictionary<string, object>();
             UnityEngine.Random.InitState(seed);
             var rng = new System.Random(seed);
@@ -97,7 +115,7 @@ namespace HBench
                 sensor.bindings = bindings; sensor.runner = this;
             }
             t = nextSample = distance = deviation = energy = 0;
-            ticks = 0; HasFallen = groundContact = false;
+            ticks = nextEvent = 0; HasFallen = groundContact = false;
             events.Clear(); trace.Clear();
             start = previous = bindings.robotRoot.position;
             goal = bindings.goal != null ? bindings.goal.position : start;
@@ -107,6 +125,7 @@ namespace HBench
             Event("task_start"); Sample(); nextSample = .1f;
             capture.Capture(t);
             bootstrap.SendHello(controller, bindings.robotName);
+            SendStep();
         }
         void RequireActive() { if (!active) throw new InvalidOperationException("Reset a scene before running a trial"); }
         public void ReportGroundContact() { if (active) groundContact = true; }
@@ -118,7 +137,7 @@ namespace HBench
         }
         void Tick()
         {
-            float dt = bootstrap.fixedDt;
+            float dt = bootstrap.FixedDt;
             controller.Tick(dt);
             Physics.SyncTransforms();
             Physics.Simulate(dt);
@@ -147,20 +166,34 @@ namespace HBench
             }
             if (t + 1e-6f >= nextSample) { Sample(); nextSample += .1f; }
             capture.Capture(t);
-            channel.Send(new { type = "step", t, torso_h = bindings.torso.position.y });
             // Failure wins over success on the same physics tick.
             if (groundContact || bindings.torso.position.y < bindings.torsoMinHeight)
             { HasFallen = true; Finish(false, "fall"); }
             else if (bindings.allowedBounds != null && !Inside(bindings.allowedBounds, position)) Finish(false, "out_of_bounds");
             else if (predicate.Failed(out string reason)) Finish(false, NormalizeReason(reason));
             else if (predicate.Succeeded()) Finish(true, null);
-            else if (t + 1e-6f >= timeout) Finish(false, "timeout");
+            else if (ticks >= maxTicks || t + 1e-6f >= timeout) Finish(false, "timeout");
+            if (active) SendStep();
+        }
+        void SendStep()
+        {
+            // StepInfo.events is a list of strings; result.events contains objects.
+            var stepEvents = events.Skip(nextEvent).Select(e => (string)e["type"]).ToArray();
+            channel.Send(new { type = "step", t, torso_h = bindings.torso.position.y, events = stepEvents });
+            nextEvent = events.Count;
         }
         static string NormalizeReason(string value)
         {
-            return value == "fall" || value == "timeout" || value == "out_of_bounds" ? value : "task_failed";
+            return value == "fall" || value == "timeout" || value == "out_of_bounds" || value == "crash"
+                ? value : "task_failed";
         }
-        public static bool Inside(Collider volume, Vector3 p) { return (volume.ClosestPoint(p) - p).sqrMagnitude < 1e-8f; }
+        public static bool Inside(Collider volume, Vector3 p)
+        {
+            // ClosestPoint returns p for a disabled collider, which would otherwise
+            // make a disabled goal accept every position.
+            return volume != null && volume.enabled && volume.gameObject.activeInHierarchy &&
+                (volume.ClosestPoint(p) - p).sqrMagnitude < 1e-8f;
+        }
         void Finish(bool success, string reason)
         {
             if (reason == "fall") HasFallen = true;
@@ -177,6 +210,7 @@ namespace HBench
                 foreach (var obj in GameObject.FindGameObjectsWithTag(bindings.recordedObjectTag))
                     objects.Add(StablePath(obj.transform), Pose(obj.transform));
             active = false;
+            SendStep();
             channel.Send(new {
                 type = "result", success, failure_reason = reason, sim_time_s = t,
                 events, pose_trace = trace,

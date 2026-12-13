@@ -11,8 +11,8 @@ namespace HBench
         public string OutputDirectory { get; private set; }
         Camera cameraToCapture;
         Texture2D texture;
-        float nextTime;
-        int frame;
+        double nextTime;
+        long frame;
         public void Configure(bool enabledCapture, string directory, Camera camera)
         {
             OutputDirectory = null; nextTime = 0; frame = 0;
@@ -26,7 +26,11 @@ namespace HBench
         }
         public void Capture(float time)
         {
+            if (float.IsNaN(time) || float.IsInfinity(time) || time < 0)
+                throw new ArgumentException("Capture time must be nonnegative and finite");
             if (OutputDirectory == null || time + 1e-6f < nextTime) return;
+            if (fps <= 0 || (double)time * fps >= int.MaxValue)
+                throw new InvalidOperationException("Capture exceeds the supported frame budget");
             // Explicit Camera.Render works during a synchronous Physics.Simulate loop.
             // For URP/HDRP replace this hook with the pipeline's render-request API.
             var rt = RenderTexture.GetTemporary(width, height, 24);
@@ -51,7 +55,7 @@ namespace HBench
                 while (time + 1e-6f >= nextTime)
                 {
                     File.WriteAllBytes(Path.Combine(OutputDirectory, "frame_" + frame.ToString("D6") + ".png"), png);
-                    frame++; nextTime = (float)frame / fps;
+                    frame++; nextTime = (double)frame / fps;
                 }
             }
             finally

@@ -30,6 +30,8 @@ The Python adapter can be imported without ML-Agents installed.
    after checking the project setting. This field is an attestation, not a runtime
    toggle; false logs a warning and is recorded in hello. `hello` also reports the
    actual fixed timestep and default solver iterations.
+   The validated timestep is frozen at bootstrap initialization; changing the inspector
+   value during a trial has no effect. Restart Play mode to change it.
 5. In **each task scene**, add exactly one `HBenchSceneBindings` component. Assign:
    - Robot root, torso transform, goal transform and robot name.
    - A MonoBehaviour implementing `IHumanoidController` and a component implementing
@@ -118,6 +120,13 @@ so always use the done loop. Subsequent steps never resend `run_trial`.
 `mode="step"` sends one `step` command per Python call; status messages reflect the
 latest delivered simulation state. Do not switch modes halfway through a trial.
 
+The JSON side-channel UUID is `9ccfcba2-26b1-4d94-a6ac-97d18095d234` on both
+sides. `step` includes numeric `t` and `torso_h`, plus `events` as a list of new
+event-name strings. `result.events` instead contains `{t, type}` objects. A reset
+emits an initial step; a terminal step precedes its result. Newtonsoft.Json is
+required for nested dictionaries/arrays; do not replace it with `JsonUtility`.
+Non-finite simulation numbers produce an `error` instead of JSON string values.
+
 Wall timeout covers reset plus trial exchanges (default 120 seconds), including
 blocked transport calls, independently of simulated `timeout_s`. Increase it for slow
 CPU inference/video. A timeout raises and poisons the adapter; recreate it before
@@ -160,7 +169,7 @@ After `result()`, Python invokes local `ffmpeg` if available to create an adjace
 Otherwise `video_path` points to the retained PNG folder. Both processes must see the
 same filesystem. PNGs are intentionally retained even after encoding.
 
-- Events: task_start, task_success, fall, timeout, out_of_bounds, task_failed.
+- Events: task_start, task_success, fall, timeout, out_of_bounds, crash, task_failed.
 - Trace: root world pose at 10 Hz (nearest physics tick), plus initial/final sample.
 - Final state: root xyz/quaternion + articulation joint positions (stable hierarchy
   order), and tagged object poses, rounded to four decimals.
@@ -195,6 +204,13 @@ The real-channel test skips when ML-Agents is absent. No Unity project, scenes o
 controller are bundled, so C# compilation and full Editor/build trials must be checked
 in the organizer's project. Smoke test both modes, two consecutive identical seeds,
 a deliberate fall, timeout, missing scene, disconnected process and a captured video.
+Check Unity 2022.3 LTS and Unity 6 (6000.x) with the selected ML-Agents 3.x package.
+Regression cases for the script review: missing/invalid reset seed returns `error`
+and allows another reset; disabled goal/carried colliders cannot succeed; invalid or
+overflowing timeout/timestep combinations fail; non-finite metrics return `error`;
+terminal step events are strings and result events remain objects. Also check invalid
+bootstrap configuration followed by teardown does not overwrite global physics settings.
+These C# cases require the Editor/build; the Python tests alone do not validate them.
 
 - [ML-Agents low-level Python API](https://github.com/Unity-Technologies/ml-agents/blob/develop/com.unity.ml-agents/Documentation~/Python-LLAPI-Documentation.md)
 - [Unity Physics.Simulate](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/simulate)

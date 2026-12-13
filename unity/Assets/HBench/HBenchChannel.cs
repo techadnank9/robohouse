@@ -18,11 +18,23 @@ namespace HBench
         }
         public void Send(object payload)
         {
+            var json = JToken.FromObject(payload);
+            ValidateNumbers(json);
             using (var message = new OutgoingMessage())
             {
-                message.WriteString(JsonConvert.SerializeObject(payload));
+                message.WriteString(json.ToString(Formatting.None));
                 QueueMessageToSend(message);
             }
+        }
+        static void ValidateNumbers(JToken token)
+        {
+            if (token.Type == JTokenType.Float)
+            {
+                double value = token.Value<double>();
+                if (double.IsNaN(value) || double.IsInfinity(value))
+                    throw new JsonSerializationException("HBench cannot send non-finite simulation values");
+            }
+            foreach (var child in token.Children()) ValidateNumbers(child);
         }
     }
 }
