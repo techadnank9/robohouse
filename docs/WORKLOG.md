@@ -2,7 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
-## 18:30 Lane A (after the freeze): dressed Unity scene for the mug handover
+## 17:47 Lane A (after the freeze): bottle handed to an open palm, 37/50
+- `nist_arena/bottle_handover_g1/`: the G1 carries a bottle to a fixed open palm (a plate standing in for a hand), sets it down and lets go. Controller mode `to_palm`. `suites/g1_bottle_handover.yaml`, run in `examples/g1_bottle_handover/`: 37/50, 13 timeouts, verify 50/50. Can and mug re-run: 46/50 and 49/50. 102 tests pass.
+- `unity_real_scene/`: the same episode rendered with a seated avatar whose hand is under the palm position.
+- Open: the palm is rigid and fixed, no person in the physics; failures (bottle slips during the lift) not fixed.
+
+## 17:37 Lane A (after the freeze): dressed Unity scene for the mug handover
 - `unity_real_scene/`: one successful mug handover played back in a furnished Unity room with a person (Poly Haven CC0 furniture and lighting, Microsoft Rocketbox avatar, MIT). Video, still, builder script and motion exporter. Render only: the person is static, nothing is released, furniture has no physics. Assets not committed.
 
 ## 2026-12-13 Codex: cup PPO diagnosis and dense-reward experiment (uncommitted)

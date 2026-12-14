@@ -7,7 +7,7 @@ Modes: full (gentle squeeze) | firm_squeeze | no_raise (skips the raise step: ar
 import numpy as np
 
 JOINTS = ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_roll", "wrist_pitch", "wrist_yaw")
-MODES = ("full", "firm_squeeze", "no_raise", "one_hand")
+MODES = ("full", "firm_squeeze", "no_raise", "one_hand", "to_palm")
 OFF = np.array([0.02, 0.0, 0.0])   # centre of the wrist link's collision box (the hand shell does not collide)
 WIDE, STEP, LIFT_STEP, FWD, GRIP_HEIGHT, HOLD, SCALE = 0.17, 0.012, 0.004, 0.015, 0.04, 15, 0.8
 
@@ -34,6 +34,13 @@ class G1CanHandover:
         names = [model.body(i).name for i in range(model.nbody)]
         self.can = model.body("props/cup" if "props/cup" in names else "props/can").id   # mug or can
         self.phase = self.timer = self.held = self.t = 0
+        self.palm = None
+        if mode == "to_palm":   # a fixed plate standing in for a person's open hand: set the object on it and let go
+            g = model.geom("props/palm_geom")
+            self.palm_geom = g.id
+            self.palm = np.array([model.geom_pos[g.id][0], model.geom_pos[g.id][1], model.geom_pos[g.id][2] + model.geom_size[g.id][2]])
+            self.half_h = float(model.geom_size[model.geom("props/can_geom").id][1])
+            self.low = 0.0
         self.bias = np.zeros(3)
 
     def _point(self, qpos, a):
@@ -94,6 +101,18 @@ class G1CanHandover:
                 tg = np.array([can[0] + FWD, sg * WIDE, can[2] + GRIP_HEIGHT])
             elif p == 3:    # close in and squeeze
                 tg = np.array([can[0] + FWD, can[1] + sg * self.squeeze, can[2] + GRIP_HEIGHT])
+            elif self.palm is not None and p == 4:    # carry to just above the palm
+                high = can[2] > self.palm[2] + self.half_h + 0.008   # straight up first, forward only once clear of the palm
+                self.cx = self.palm[0] if high else getattr(self, "cx", can[0])
+                tg = np.array([self.cx + FWD, self.palm[1] + sg * self.squeeze, self.palm[2] + self.half_h + 0.03 + GRIP_HEIGHT + 0.03])   # +0.03: the arms sag under load
+                step = LIFT_STEP
+            elif self.palm is not None and p == 5:    # lower until the object touches the palm
+                tg = np.array([self.palm[0] + FWD, self.palm[1] + sg * self.squeeze, self.palm[2] + self.half_h + 0.03 + GRIP_HEIGHT - self.low])
+                step = LIFT_STEP
+            elif self.palm is not None and p == 6:    # let go: wrists apart
+                tg = np.array([here[0], self.palm[1] + sg * WIDE, here[2]])
+            elif self.palm is not None and p >= 7:    # draw the arms back
+                tg = np.array([0.12, sg * 0.24, here[2] if self.timer < 5 else 1.0])
             else:           # carry to the handover point
                 tg = np.array([goal[0] + FWD, goal[1] + sg * self.squeeze, goal[2] + GRIP_HEIGHT])
                 step = LIFT_STEP
@@ -114,6 +133,17 @@ class G1CanHandover:
             self.held = self.held + 1 if both else 0
             if self.held >= HOLD or self.timer > 150:
                 self.phase, self.timer = 4, 0
+        if self.palm is not None and self.phase >= 4:
+            on = any({int(c.geom1), int(c.geom2)} == {self.palm_geom, int(m.geom("props/can_geom").id)} for c in d.contact[:d.ncon])
+            off = float(np.linalg.norm(can[:2] - self.palm[:2]))
+            if self.phase == 4 and ((off < 0.02 and err < 0.05) or self.timer > 220):
+                self.phase, self.timer = 5, 0
+            elif self.phase == 5:
+                self.low = min(self.low + 0.0015, 0.09)
+                if on or self.timer > 120:
+                    self.phase, self.timer = 6, 0
+            elif self.phase == 6 and self.timer > 35:
+                self.phase, self.timer = 7, 0
         qpos = d.qpos.copy()
         for a in self.arms:
             qpos[a["q"]] = a["cmd"]

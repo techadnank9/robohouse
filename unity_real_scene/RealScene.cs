@@ -13,7 +13,7 @@ public static class RealScene
 {
     const string A = "Assets/Real/";
     [System.Serializable] class Geom { public int body; public string obj; public float r, g, b; }
-    [System.Serializable] class Traj { public int nframes, nbodies; public string[] names; public Geom[] geoms; public float[] data; public float[] goal; }
+    [System.Serializable] class Traj { public int nframes, nbodies; public string[] names; public Geom[] geoms; public float[] data; public float[] goal; public float[] palm; public string kind; }
 
     static string Arg(string k, string d) { var a = System.Environment.GetCommandLineArgs(); int i = System.Array.IndexOf(a, k); return i >= 0 && i + 1 < a.Length ? a[i + 1] : d; }
 
@@ -132,19 +132,33 @@ public static class RealScene
         return root;
     }
 
+    static GameObject Bottle()
+    {
+        var root = new GameObject("bottle");
+        var coat = Lit(new Color(0.04f, 0.42f, 0.40f), 0.38f, 0.1f); coat.SetFloat("_Cull", 0);
+        var body = new List<Vector2> { new Vector2(0, -0.07f), new Vector2(0.041f, -0.07f), new Vector2(0.0445f, -0.067f), new Vector2(0.045f, -0.062f), new Vector2(0.045f, 0.045f), new Vector2(0.043f, 0.058f), new Vector2(0.036f, 0.068f), new Vector2(0.026f, 0.074f), new Vector2(0.0215f, 0.078f) };
+        MeshGo("body", Lathe(body, 64), coat, root.transform);
+        var steel = Lit(new Color(0.78f, 0.79f, 0.80f), 0.7f, 1f); steel.SetFloat("_Cull", 0);
+        MeshGo("neck", Lathe(new List<Vector2> { new Vector2(0.0215f, 0.078f), new Vector2(0.020f, 0.082f), new Vector2(0.020f, 0.128f), new Vector2(0.0215f, 0.130f) }, 48), steel, root.transform);
+        var cap = Lit(new Color(0.03f, 0.03f, 0.035f), 0.45f, 0f); cap.SetFloat("_Cull", 0);
+        MeshGo("cap", Lathe(new List<Vector2> { new Vector2(0.0225f, 0.128f), new Vector2(0.0235f, 0.131f), new Vector2(0.0235f, 0.150f), new Vector2(0.021f, 0.154f), new Vector2(0, 0.154f) }, 48), cap, root.transform);
+        return root;
+    }
+    static void Aim(Transform joint, Transform child, Vector3 dir) { if (joint != null && child != null) joint.rotation = Quaternion.FromToRotation(child.position - joint.position, dir) * joint.rotation; }
+
     static Transform Bone(Transform root, string name) { return root.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == name); }
     static void Reach(Transform up, Transform fore, Transform hand, Vector3 target, Vector3 elbowBias)
     {
         if (up == null || fore == null || hand == null) { Debug.LogWarning("REAL arm bones missing"); return; }
-        Vector3 dir = ((target - up.position).normalized + elbowBias).normalized;
-        up.rotation = Quaternion.FromToRotation(fore.position - up.position, dir) * up.rotation;
-        for (int it = 0; it < 30; it++)
-        {
-            fore.rotation = Quaternion.FromToRotation(hand.position - fore.position, target - fore.position) * fore.rotation;
-            up.rotation = Quaternion.FromToRotation(hand.position - up.position, target - up.position) * up.rotation;
-        }
+        float la = (fore.position - up.position).magnitude, lb = (hand.position - fore.position).magnitude;
+        Vector3 toT = target - up.position; float c = Mathf.Min(toT.magnitude, la + lb - 0.002f); Vector3 dT = toT.normalized;
+        float x = (la * la - lb * lb + c * c) / (2 * c); float h = Mathf.Sqrt(Mathf.Max(0, la * la - x * x));
+        Vector3 perp = Vector3.ProjectOnPlane(elbowBias, dT).normalized; Vector3 elbow = up.position + dT * x + perp * h;
+        up.rotation = Quaternion.FromToRotation(fore.position - up.position, elbow - up.position) * up.rotation;
+        fore.rotation = Quaternion.FromToRotation(hand.position - fore.position, target - fore.position) * fore.rotation;
+        Debug.Log("REAL reach " + hand.name + " arm " + (la + lb).ToString("F3") + " need " + toT.magnitude.ToString("F3") + " miss " + (target - hand.position).magnitude.ToString("F3"));
     }
-    static GameObject Human(Vector3 pos, Vector3 lookAt, Vector3 rTarget, Vector3 lTarget)
+    static GameObject Human(Vector3 pos, Vector3 lookAt, Vector3 rTarget, Vector3 lTarget, bool seated = false, float height = 1.68f, bool palmUp = false)
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(A + "Human/Female_Adult_01.fbx"); if (prefab == null) { Debug.LogWarning("REAL no human"); return null; }
         var g = (GameObject)Object.Instantiate(prefab); g.name = "person";
@@ -158,7 +172,7 @@ public static class RealScene
             r.sharedMaterials = mats;
             var sk = r as SkinnedMeshRenderer; if (sk != null) sk.updateWhenOffscreen = true;
         }
-        var b = BoundsOf(g); g.transform.localScale *= 1.68f / b.size.y;
+        var b = BoundsOf(g); g.transform.localScale *= height / b.size.y;
         Transform foot = Bone(g.transform, "Bip01 L Foot"), toe = Bone(g.transform, "Bip01 L Toe0");
         if (foot != null && toe != null)
         {
@@ -166,10 +180,39 @@ public static class RealScene
             g.transform.rotation = Quaternion.FromToRotation(f.normalized, want.normalized) * g.transform.rotation;
         }
         b = BoundsOf(g); g.transform.position += new Vector3(pos.x - b.center.x, pos.y - b.min.y, pos.z - b.center.z);
+        Vector3 fwd = (lookAt - pos); fwd.y = 0; fwd.Normalize(); Vector3 side = Vector3.Cross(Vector3.up, fwd);
+        if (seated)
+        {
+            foreach (var sd in new[] { "L", "R" })
+            {
+                Transform th = Bone(g.transform, "Bip01 " + sd + " Thigh"), cf = Bone(g.transform, "Bip01 " + sd + " Calf"), ft = Bone(g.transform, "Bip01 " + sd + " Foot"), to = Bone(g.transform, "Bip01 " + sd + " Toe0");
+                Aim(th, cf, (fwd + new Vector3(0, -0.08f, 0) + side * (sd == "L" ? -0.12f : 0.12f)).normalized); Aim(cf, ft, (Vector3.down + fwd * 0.12f).normalized); Aim(ft, to, (fwd + Vector3.down * 0.25f).normalized);
+            }
+            float lean = float.Parse(Arg("-realLean", "38"));
+            foreach (var sp in new[] { "Bip01 Spine", "Bip01 Spine1", "Bip01 Spine2" }) { var t = Bone(g.transform, sp); if (t != null) t.rotation = Quaternion.AngleAxis(lean / 3f, side) * t.rotation; else Debug.LogWarning("REAL no bone " + sp); }
+            Transform pel = Bone(g.transform, "Bip01 Pelvis"), toe0 = Bone(g.transform, "Bip01 L Toe0");
+            if (pel != null && toe0 != null) g.transform.position += new Vector3(pos.x - pel.position.x, 0.035f - toe0.position.y, pos.z - pel.position.z);
+            Debug.Log("REAL seated pelvis " + (pel != null ? pel.position.ToString("F2") : "none"));
+        }
         Vector3 bias = new Vector3(0, -0.9f, 0);
         Reach(Bone(g.transform, "Bip01 R UpperArm"), Bone(g.transform, "Bip01 R Forearm"), Bone(g.transform, "Bip01 R Hand"), rTarget, bias);
         Reach(Bone(g.transform, "Bip01 L UpperArm"), Bone(g.transform, "Bip01 L Forearm"), Bone(g.transform, "Bip01 L Hand"), lTarget, bias);
-        var hd = Bone(g.transform, "Bip01 Head"); if (hd != null) hd.rotation = Quaternion.AngleAxis(14, Vector3.Cross(Vector3.up, (lookAt - pos).normalized)) * hd.rotation;
+        if (palmUp)
+        {
+            Transform hand = Bone(g.transform, "Bip01 R Hand"), f2 = Bone(g.transform, "Bip01 R Finger2"), f0 = Bone(g.transform, "Bip01 R Finger0");
+            if (hand != null && f2 != null && f0 != null)
+            {
+                Vector3 wantF = (fwd + Vector3.up * 0.04f).normalized;
+                hand.rotation = Quaternion.FromToRotation(f2.position - hand.position, wantF) * hand.rotation;
+                Vector3 f = (f2.position - hand.position).normalized; Vector3 n = Vector3.Cross(f, f0.position - hand.position);
+                float sign = float.Parse(Arg("-realPalmSign", "1"));
+                float ang = Vector3.SignedAngle(Vector3.ProjectOnPlane(n, f), Vector3.up * sign, f);
+                hand.rotation = Quaternion.AngleAxis(ang, f) * hand.rotation;
+                Vector3 gap = rTarget - hand.position; if (gap.magnitude < 0.04f) hand.position += gap; Debug.Log("REAL hand gap " + gap.magnitude.ToString("F3"));
+            }
+            else Debug.LogWarning("REAL hand bones missing");
+        }
+        var hd = Bone(g.transform, "Bip01 Head"); if (hd != null) hd.rotation = Quaternion.AngleAxis(seated ? -24 : 14, Vector3.Cross(Vector3.up, (lookAt - pos).normalized)) * hd.rotation;
         Debug.Log("REAL human height " + BoundsOf(g).size.y + " bones " + (foot != null) + (Bone(g.transform, "Bip01 R UpperArm") != null));
         return g;
     }
@@ -181,7 +224,7 @@ public static class RealScene
         FixImports();
         QualitySettings.SetQualityLevel(QualitySettings.names.Length - 1, true);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var traj = JsonUtility.FromJson<Traj>(File.ReadAllText(A + "traj.json"));
+        var traj = JsonUtility.FromJson<Traj>(File.ReadAllText(A + Arg("-realTraj", "traj") + ".json")); bool toPalm = traj.palm != null && traj.palm.Length == 3;
 
         // lighting
         var sky = new Material(Shader.Find("Skybox/Cubemap")); sky.SetTexture("_Tex", AssetDatabase.LoadAssetAtPath<Cubemap>(A + "HDRI/room.hdr")); sky.SetFloat("_Exposure", 1.0f);
@@ -201,12 +244,13 @@ public static class RealScene
         Furniture("small_wooden_table_01", new Vector3(0.29f, 0, 0), 0, new Vector3(0.30f, 0.71f, 0.50f));
         Furniture("wooden_bookshelf_worn", new Vector3(-1.25f, 0, 2.25f), 0);
         Furniture("potted_plant_02", new Vector3(-0.1f, 0, 2.15f), 0);
-        Furniture("modern_arm_chair_01", new Vector3(1.75f, 0, 1.75f), float.Parse(Arg("-realChairYaw", "180")));
+        if (toPalm) Furniture("modern_arm_chair_01", new Vector3(float.Parse(Arg("-realSeatX", "0.79")) + 0.10f, 0, 0), float.Parse(Arg("-realChairYaw", "-90")));
+        else Furniture("modern_arm_chair_01", new Vector3(1.75f, 0, 1.75f), 180);
         Furniture("side_table_01", new Vector3(2.75f, 0, 2.1f), 0);
 
         // robot
         var robot = new GameObject("unitree_g1"); var bodies = new Transform[traj.nbodies]; var matCache = new Dictionary<string, Material>();
-        for (int i = 0; i < traj.nbodies; i++) { var go = i == traj.nbodies - 1 ? Mug() : new GameObject(traj.names[i]); if (i < traj.nbodies - 1) go.transform.SetParent(robot.transform, false); bodies[i] = go.transform; }
+        for (int i = 0; i < traj.nbodies; i++) { var go = i == traj.nbodies - 1 ? (traj.kind == "bottle" ? Bottle() : Mug()) : new GameObject(traj.names[i]); if (i < traj.nbodies - 1) go.transform.SetParent(robot.transform, false); bodies[i] = go.transform; }
         foreach (var ge in traj.geoms)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(A + "G1/" + ge.obj + ".obj"); if (prefab == null) continue;
@@ -221,7 +265,12 @@ public static class RealScene
 
         // person, hands just beyond the handover point
         Vector3 goal = new Vector3(traj.goal[0], traj.goal[1], traj.goal[2]);
-        Human(new Vector3(0.80f, 0, 0), new Vector3(0, 0, 0), goal + new Vector3(0.30f, -0.02f, 0.09f), goal + new Vector3(0.30f, -0.02f, -0.09f));
+        if (toPalm)
+        {
+            Vector3 palm = new Vector3(traj.palm[0], traj.palm[1], traj.palm[2]); float sx = float.Parse(Arg("-realSeatX", "0.79"));
+            Human(new Vector3(sx, 0, 0), new Vector3(0, 0, 0), palm + new Vector3(0.085f, -0.022f, 0.0f), new Vector3(sx - 0.38f, 0.60f, -0.20f), true, 1.66f, true);
+        }
+        else Human(new Vector3(0.80f, 0, 0), new Vector3(0, 0, 0), goal + new Vector3(0.30f, -0.02f, 0.09f), goal + new Vector3(0.30f, -0.02f, -0.09f));
 
         // camera + post
         var camGo = new GameObject("camera"); var cam = camGo.AddComponent<Camera>(); cam.fieldOfView = 34; cam.nearClipPlane = 0.05f; cam.allowHDR = true; cam.allowMSAA = true;
@@ -232,11 +281,11 @@ public static class RealScene
         var vg = prof.Add<Vignette>(true); vg.intensity.Override(0.22f);
         var ca = prof.Add<ColorAdjustments>(true); ca.postExposure.Override(float.Parse(Arg("-realExposure", "0.5"))); ca.contrast.Override(8f); ca.saturation.Override(-4f);
         AssetDatabase.CreateAsset(prof, A + "PostProfile.asset");
-        EditorSceneManager.SaveScene(scene, "Assets/Scenes/RealHandover.unity");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
 
         var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); rt.antiAliasing = 4; var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
         int lead = 20, hold = 70, total = Mathf.Min(maxFrames, lead + traj.nframes + hold); int stride = maxFrames < 1000 ? Mathf.Max(1, (lead + traj.nframes + hold) / maxFrames) : 1;
-        Vector3 look = new Vector3(0.36f, 0.98f, 0);
+        Vector3 look = toPalm ? new Vector3(0.48f, 0.88f, 0) : new Vector3(0.36f, 0.98f, 0);
         for (int f = 0; f < total; f++)
         {
             int ff = f * stride; int k = Mathf.Clamp(ff - lead, 0, traj.nframes - 1);
@@ -252,7 +301,7 @@ public static class RealScene
             RenderTexture.active = rt; tex.ReadPixels(new Rect(0, 0, W, H), 0, 0); tex.Apply(); RenderTexture.active = null;
             File.WriteAllBytes(Path.Combine(outDir, "f_" + f.ToString("D4") + ".jpg"), tex.EncodeToJPG(95));
         }
-        EditorSceneManager.SaveScene(scene, "Assets/Scenes/RealHandover.unity");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
         Debug.Log("REAL rendered " + total + " frames to " + outDir);
         EditorApplication.Exit(0);
     }

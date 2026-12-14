@@ -1,0 +1,26 @@
+# Braced Unitree G1 picks up a bottle, sets it on a fixed open palm and lets go (hbench-built stand-in, hand-written MJCF).
+# NOT learned: scripted waypoints + IK (examples/kinema_shim/g1_can_controller.py), mode: to_palm.
+#   .venv/bin/hbench run --suite suites/g1_bottle_handover.yaml --adapter kinema --workers 4 \
+#     --adapter-arg task_spec=nist_arena/bottle_handover_g1/task.yaml --adapter-arg run_dir= \
+#     --adapter-arg script=g1_can_handover --adapter-arg script_mode=to_palm
+# Needs Kinema in third_party/ and the G1 model fetched (see nist_arena/README.md).
+suite: g1_bottle_handover
+trials_per_task: 50
+base_seed: 42
+robot: unitree_g1
+controller: scripted_g1_can_handover_to_palm
+fixed_dt: 0.02
+tasks:
+  - id: bottle_handover_g1
+    category: manipulation
+    scene: bottle_handover_g1
+    timeout_s: 8
+    success: kinema_success
+    source: hbench stand-in (not the official arena)
+    provisional: true
+    description: Braced G1 clamps a bottle between its wrists, carries it to a fixed open palm (a plate standing in for a person's hand), sets it down and lets go; success is the bottle resting on the palm with neither wrist touching it for 25 control steps
+    params:
+      task_spec: nist_arena/bottle_handover_g1/task.yaml
+      script: g1_can_handover
+      script_mode: to_palm
+      threshold_source: provisional (hbench)

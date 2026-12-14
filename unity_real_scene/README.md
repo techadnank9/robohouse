@@ -7,6 +7,16 @@ episode 0, scripted controller) played back at half speed inside a furnished Uni
 236 frames, rendered in Unity 6 (URP) batch mode by `RealScene.cs`. No Kinema or Domain Randomizer package is in
 this Unity project; the motion itself was simulated with Kinema's environment and exported as body poses.
 
+## Bottle handed to a seated person
+
+![still](still_bottle.jpg)
+
+`g1_bottle_handover_real_scene.mp4`: one successful episode of `nist_arena/bottle_handover_g1` (seed 42, episode 0):
+the robot sets the bottle on the open palm and lets go. In the simulation the palm is a fixed plate; in the render
+a seated avatar's hand is posed under that plate's position (the wrist is within 1 cm of its target). The person
+does not move, and her knees pass through the table. Rebuild with step 3 given two more arguments,
+`to_palm traj_bottle`, and step 4 given `-realTraj traj_bottle`.
+
 ## What is real and what is not
 
 - The robot motion and the mug's motion are the simulation's, frame for frame. Robot meshes are the MuJoCo

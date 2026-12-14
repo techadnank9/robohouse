@@ -1,0 +1,21 @@
+{
+  "run_id": "g1_bottle_handover-kinema-scripted_g1_can_handover_to_palm-20261213-174235",
+  "checked": 50,
+  "reproduced": 50,
+  "drifted": [],
+  "crashed_in_run": 0,
+  "badge": "reproduced",
+  "checked_at": "2026-12-14T01:43:27+00:00",
+  "fields": [
+    "success",
+    "failure_reason",
+    "state_hash",
+    "sim_time_s",
+    "falls"
+  ],
+  "platform": {
+    "os": "Darwin 25.6.0",
+    "cpu": "Apple M4"
+  },
+  "same_machine_as_run": true
+}
