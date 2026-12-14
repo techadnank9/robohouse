@@ -7,6 +7,8 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 > Agents and teammates: start with [HANDOFF.md](HANDOFF.md) (current status, blockers, next steps) , [TASKS.md](TASKS.md) (pending work and owners) and [docs/WORKLOG.md](docs/WORKLOG.md) (what changed, newest first).
 
 
+**Live GPU training stats:** [docs/training/STATUS.md](docs/training/STATUS.md), updated every 10 minutes from the Nebius H200.
+
 ## Live in Unity: Unitree G1 picks up a mug and hands it over
 
 ![G1 mug handover rendered live in Unity (URP)](docs/media/unity_live_mug_1.png)
