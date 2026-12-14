@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/training"; OUT.mkdir(parents=True, exist_ok=True)
 VM = os.environ.get("HBENCH_VM", "hbench@204.12.190.200")
-GLOB = sys.argv[1] if len(sys.argv) > 1 else "can_learn_gpu_s*"
+GLOB = sys.argv[1] if len(sys.argv) > 1 else "can_v2_gpu_s*"
 RUNS = "Documents/robohouse-hbench/third_party/kinema/kinema-modules/runs"
 cmd = (f"cd {RUNS} && for d in $(ls -d {GLOB} 2>/dev/null); do echo \"###$d\"; cat $d/train_log.jsonl; done; "
        "echo '###GPU'; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader")
@@ -28,10 +28,11 @@ for line in raw.splitlines():
         pass
 runs.pop("GPU", None)
 TERMS = {"expr_0": "reach L", "expr_1": "reach R", "expr_2": "reach both", "expr_3": "touch one", "expr_4": "touch both",
-         "expr_5": "lift (gripped)", "expr_6": "carry to person", "success_7": "success bonus"}
+         "expr_5": "lift (gripped)", "expr_6": "carry to person", "expr_7": "pin on body (penalty, v2)",
+         "success_7": "success bonus (v1)", "success_8": "success bonus (v2)"}
 now = time.strftime("%Y-%m-%d %H:%M %Z")
 md = [f"# GPU training status (auto-updated)", "",
-      f"Updated {now}. Task: `nist_arena/can_handover_g1_learn` (braced Unitree G1 picks up the can and holds it at "
+      f"Updated {now}. Task: `nist_arena/can_handover_g1_learn2` (v2: upright-gated grip/lift/carry rewards, penalty for pinning the can against the body, can-tilt termination at 70 deg, scripted controller passes 10/10 under these rules; braced Unitree G1 picks up the can and holds it at "
       f"the handover point; staged rewards, same success test as the benchmark task). PPO (rlkit), MuJoCo Warp on one "
       f"NVIDIA H200 (Nebius), 4,096 parallel envs. GPU now: {gpu or 'n/a'}.", "",
       "| run | iteration | env steps | steps/s | episode return | episode length | **success** |",
@@ -48,7 +49,8 @@ for name, rows in sorted(runs.items()):
         t = rows[-1].get("terms", {})
         md.append(f"| {name} | " + " | ".join(f"{t.get(k, 0):.3f}" for k in TERMS) + " |")
 md += ["", "![training curves](training_curves.png)", "",
-       "Reading it: `reach` rising means the wrists find the can; `touch both` means the clamp; `lift` and `carry` are "
+       "v1 (`can_learn_gpu_s*`, stopped at iteration ~200): learned to drag the can off the table, tip it and pin it against "
+       "its belly with both forearms, which paid the contact reward without a lift. v2 blocks that. Reading it: `reach` rising means the wrists find the can; `touch both` means the clamp; `lift` and `carry` are "
        "the pick-up and the move to the person; success needs the can within 4 cm of the handover point, both wrists "
        "touching, held for 10 steps. Earlier run on the original rewards: 0% after 59M steps (the policy learned to knock "
        "the object off the table to end episodes early); see `.codex-logs/policy_report.md`."]
