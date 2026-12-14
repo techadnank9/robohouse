@@ -31,7 +31,8 @@ class G1CanHandover:
         for a in self.arms:
             a["home"] = key[a["q"]].copy()
             a["cmd"] = a["home"].copy()
-        self.can = model.body("props/can").id
+        names = [model.body(i).name for i in range(model.nbody)]
+        self.can = model.body("props/cup" if "props/cup" in names else "props/can").id   # mug or can
         self.phase = self.timer = self.held = self.t = 0
 
     def _point(self, qpos, a):

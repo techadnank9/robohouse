@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 17:00 Lane A: G1 mug handover (hollow mug with handle), 49/50 through hbench
+- `nist_arena/cup_handover_g1/`: the can replaced by a hollow blue mug (16 wall segments, base, handle), same outer size and mass. Same scripted controller. Suites `suites/g1_cup_handover*.yaml`, runs in `examples/g1_cup_handover/`: 49/50, no raise 0/50, verify 50/50 each, paired p = 3.6e-15. 98 tests pass.
+- A shorter mug (10-12 cm) got 15/50: the wrists passed over it at nearer start positions. Size then set to the can's, so 49/50 is tuned on these seeds.
+- `scripts/g1_cup_handover_live.py`: live MuJoCo viewer window of the handover.
+- Open: handle not used, no person or release, torso braced, scripted not learned.
+
 ## 16:40 Lane A: G1 can handover now runs through hbench (46/50, verified)
 - The Kinema shim and adapter take a scripted controller: `--adapter-arg script=g1_can_handover --adapter-arg script_mode=full|firm_squeeze|no_raise` (controller in `examples/kinema_shim/g1_can_controller.py`). Policies and existing suites are unaffected; 94 tests pass.
 - Suites `suites/g1_can_handover*.yaml`, runs in `examples/g1_can_handover/`: default 46/50, firm squeeze 42/50, no raise 0/50; verify 50/50 reproduced on each; default vs no raise paired McNemar p = 2.8e-14, default vs firm p = 0.39.

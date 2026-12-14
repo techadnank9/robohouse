@@ -1,0 +1,26 @@
+# Braced Unitree G1 picks up a hollow mug and holds it at a handover point (hbench-built stand-in, hand-written MJCF).
+# NOT learned: scripted waypoints + IK (examples/kinema_shim/g1_can_controller.py), mode: full.
+#   .venv/bin/hbench run --suite suites/g1_cup_handover.yaml --adapter kinema --workers 4 \
+#     --adapter-arg task_spec=nist_arena/cup_handover_g1/task.yaml --adapter-arg run_dir= \
+#     --adapter-arg script=g1_can_handover --adapter-arg script_mode=full
+# Needs Kinema in third_party/ and the G1 model fetched (see nist_arena/README.md).
+suite: g1_cup_handover
+trials_per_task: 50
+base_seed: 42
+robot: unitree_g1
+controller: scripted_g1_can_handover_full
+fixed_dt: 0.02
+tasks:
+  - id: cup_handover_g1
+    category: manipulation
+    scene: cup_handover_g1
+    timeout_s: 8
+    success: kinema_success
+    source: hbench stand-in (not the official arena)
+    provisional: true
+    description: Braced G1 clamps a mug between its wrists, lifts it and holds it within 4 cm of a handover point for 10 control steps (no person simulated, no release)
+    params:
+      task_spec: nist_arena/cup_handover_g1/task.yaml
+      script: g1_can_handover
+      script_mode: full
+      threshold_source: provisional (hbench)
