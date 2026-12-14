@@ -7,6 +7,10 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.
 - 8 seeds of the pick-up task training on Jason's Mac (CPU), 0% success at iteration 170 of 600. MuJoCo Warp needs CUDA, which this Mac lacks; anyone with a Nebius GPU box can train with `--backend mjwarp --device cuda --envs 4096`.
 
+## 16:05 Combined Jason's can tasks + Kaushik's README (Lane C)
+- Jason's `can_pickup_g1` / `can_handover_g1` load and compile in the export checker; their compound success predicates are not auto-checkable; no passing policy yet, so they stay out of the results (parked in TASKS.md).
+- Kaushik's README section merges cleanly with the `g1_real` row. 91 tests pass.
+
 ## 16:00 Physical G1 path (Lane C): `g1_real` adapter + runbook
 - Submission requirement: run on the physical Unitree G1. Only Unitree's pretrained walking policy is meant for the real robot (our G1 manipulation tasks rely on a torso brace and unrealistic wrist speeds).
 - `hbench/adapters/g1_real.py`: Unitree's deploy_real control logic (same obs, gains, arm hold, 29-motor `hg` layout, init matches their `init_cmd_hg`) wrapped in hbench trials. Gates: START to stand (hoisted), A per trial, B/stick abort, SELECT damping, auto-damping above 40 deg tilt with session halt, vx <= 0.5 m/s, <= 10 s per trial, `allow_motion=true` + typed GO required for hardware.

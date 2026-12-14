@@ -89,6 +89,7 @@ Setup: the Kinema venv at `third_party/kinema/kinema-modules/.venv-kinema` (see 
 If the official arena isn't in hand by **3:30 PM**, the demo uses the C1 stand-in for the arena tasks (labelled as such) plus the G1 walking results, which already stand on their own.
 
 ## Parked (not today unless someone has spare time)
+- G1 can pick-up / handover (Jason, `nist_arena_standin/can_*_g1`): compile and pass the export checker's load checks; compound success (lift + both-wrist contact) is not auto-checked; no passing policy on CPU (0% at 170 iterations). Needs a CUDA box (`--backend mjwarp`). Not in the submission results.
 - Physical Unitree G1 on site: only with an organizer present, e-stop in reach, and Adnan's go-ahead; stand-still or slow walk only.
 - Domain Randomizer lighting/texture sweeps: only meaningful with a camera-based policy (ours read joint state).
 - ML-Agents harness (`hbench/adapters/unity.py`, `unity/Assets/HBench`): built before we knew Kinema is the path; mark legacy after the event.
