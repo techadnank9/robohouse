@@ -1,0 +1,5 @@
+A full seed42 {"mode": "full", "seed": 42, "episodes": 50, "success": 39, "median_time_s": 6.54, "final_phase_counts": [0, 2, 0, 0, 11, 36, 0, 1]}
+B full seed43 {"mode": "full", "seed": 43, "episodes": 50, "success": 31, "median_time_s": 6.1000000000000005, "final_phase_counts": [0, 1, 1, 0, 18, 30, 0, 0]}
+C full seed42 repeat {"mode": "full", "seed": 42, "episodes": 50, "success": 39, "median_time_s": 6.54, "final_phase_counts": [0, 2, 0, 0, 11, 36, 0, 1]}
+D hard-squeeze seed42 {"mode": "full", "seed": 42, "episodes": 50, "success": 17, "median_time_s": 6.46, "final_phase_counts": [0, 2, 0, 0, 31, 16, 0, 1]}
+E no_align seed42 {"mode": "no_align", "seed": 42, "episodes": 50, "success": 12, "median_time_s": 5.4399999999999995, "final_phase_counts": [0, 27, 0, 0, 12, 11, 0, 0]}
