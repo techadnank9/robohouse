@@ -62,7 +62,7 @@ runtimes clear the required 50 Hz by a factor of at least 18. Physics p99 is 1.9
 
 Same script on a G1 policy: `nist_arena/drawer_g1` (29-DoF Unitree G1, torso braced, right arm pulls the drawer
 bar), PPO, 500 iterations, 64 environments, seed 1, trained on this machine in 418.8 s; 64/64 in `rlkit eval`.
-Raw numbers: [latency_drawer_g1.json](latency_drawer_g1.json). Measured 16:30 on a busy machine (load average
+Raw numbers: [latency_drawer_g1.json](latency_drawer_g1.json). Measured 16:23 on a busy machine (load average
 about 11); other training jobs were paused for the measurement.
 
 | Runtime | Calls | Mean | p50 | p99 | Max | Policy-only rate |

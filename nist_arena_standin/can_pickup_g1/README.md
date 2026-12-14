@@ -19,7 +19,7 @@ Train, from `third_party/kinema/kinema-modules` (fetch the robot first: `python 
 # CUDA machine: --backend mjwarp --device cuda --envs 4096
 ```
 
-Status, Dec 13 16:30, Apple M5 CPU: **no policy has lifted the can.**
+Status, Dec 13 16:25, Apple M5 CPU: **no policy has lifted the can.**
 - Round 1 (8 seeds, stopped at iteration 280 of 600): 0% success. Playback showed the arms swatting the can off
   the table; the task ended the episode when the can fell, and with per-step penalties that made knocking it
   away the cheapest strategy.
