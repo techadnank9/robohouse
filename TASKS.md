@@ -5,7 +5,7 @@ Updated Dec 13 2026, 13:45 PST. Submission 6:00 PM PST, live demo right after. C
 | Lane | Owner | Owns | Delivers to |
 |---|---|---|---|
 | A. Unity + NIST arena | **Kaushik** | Unity Editor, arena scene, Kinema exports, Unity video | Lane B (task files), Lane C (exports + video) |
-| B. Policies + latency | **Jason** | trained controllers per arena task, latency before/after | Lane C (run dirs, latency numbers) |
+| B. Policies + latency | **Adnan** (+ Claude/Codex) | trained controllers per arena task, latency before/after | Lane C (run dirs, latency numbers) |
 | C. Harness, MuJoCo wrap, demo | **Adnan** (+ Claude/Codex) | hbench, MuJoCo arena wrap, suites, verify, site, demo, submission | the jury |
 
 Rules for everyone: `git pull --rebase` before you start, push small commits to `main`, tick your boxes here, and add a line to `docs/WORKLOG.md` when something lands. Ask in the team chat before editing another lane's files.
@@ -30,7 +30,7 @@ nist_arena/
 - **Self-check before pushing:** `python -m scene2mjcf check nist_arena/<task>` (round trip), `python -m taskdef inspect --task-spec nist_arena/<task>/task.yaml` (parses and compiles), and `python scripts/check_arena_export.py nist_arena` (robot not touching props at home, success not already true, the prop joint CAN reach success, handle within reach), all in the Kinema venv.
 - **Reference:** `nist_arena_standin/` is a complete working example of this layout (look at its task.yaml files). Gotcha it already caught: MJCF hinge ranges are in DEGREES by default.
 
-Jason writes trained policies to `third_party/kinema/kinema-modules/runs/<task>_<variant>/` (rlkit run dirs; `third_party/` is gitignored, so share them as a zip or Drive link) and the latency numbers to `docs/LATENCY.md`.
+Lane B writes trained policies to `third_party/kinema/kinema-modules/runs/<task>_<variant>/` (rlkit run dirs; `third_party/` is gitignored, so share them as a zip or Drive link) and the latency numbers to `docs/LATENCY.md`.
 
 ---
 
@@ -53,15 +53,15 @@ Jason writes trained policies to `third_party/kinema/kinema-modules/runs/<task>_
 
 Fallback if the official arena doesn't arrive by 2:30: build a minimal drawer + lever scene yourself (box + ConfigurableJoint slide, box + HingeJoint), export it the same way, and mark it in `nist_arena/README.md` as "hbench-built stand-in, not the official arena".
 
-## Lane B: Jason (policies + latency)
+## Lane B: policies + latency (owner: Adnan + agents)
 
 Setup: the Kinema venv at `third_party/kinema/kinema-modules/.venv-kinema` (see `docs/KINEMA.md`). If your machine lacks it, recreate it with the install order in the Kinema README (Python 3.12, `mujoco==3.16.0`).
 
 - [x] **B1. Warm up on the tutorial** (already working): `python -m rlkit train --task-spec 01_unity_scene_to_mjcf/examples/tutorial_reach/task.yaml --backend mujoco_cpu --device cpu --envs 64 --iters 150 --run-name reach` reaches 100% success in about 23 s. _now_
-- [x] **B2. Policy per arena task** (done by Lane C at 14:20 for both Unity exports + 4 stand-in stations: `runs/unity_{drawer,lever_latch}_{strong,weak}`, `runs/standin_*`; ~65 s per strong policy on CPU. Jason: free to take B4 or the lever re-design), as soon as each export lands. For each task train a **strong** policy (enough iterations to plateau) and a **weak baseline** (e.g. 25 iterations), same seed, same settings; record iterations and train time. Use a Nebius GPU box with `--backend mjwarp --device cuda` if CPU is too slow (needs a CUDA machine; our Nebius key can't create VMs, so ask organizers for compute). Expect drawer/lever with Panda to be feasible today; a G1 door policy is not.
+- [x] **B2. Policy per arena task** (done by Lane C at 14:20 for both Unity exports + 4 stand-in stations: `runs/unity_{drawer,lever_latch}_{strong,weak}`, `runs/standin_*`; ~65 s per strong policy on CPU. B4/lever redesign still open), as soon as each export lands. For each task train a **strong** policy (enough iterations to plateau) and a **weak baseline** (e.g. 25 iterations), same seed, same settings; record iterations and train time. Use a Nebius GPU box with `--backend mjwarp --device cuda` if CPU is too slow (needs a CUDA machine; our Nebius key can't create VMs, so ask organizers for compute). Expect drawer/lever with Panda to be feasible today; a G1 door policy is not.
 - [x] **B3. Latency before/after (Track 3 judging asks for this explicitly).** On one trained policy, measure per-step inference latency and control-loop Hz for: (a) PyTorch eager, (b) ONNX export via `python -m policydeploy` + onnxruntime, (c) optionally Unity's in-engine ONNX runtime (module 5) if Kaushik's Editor is up. Same machine, same inputs, 1,000+ calls; report mean, p50, p99 and the max-abs-diff of actions between (a) and (b). Write the table to `docs/LATENCY.md`.
 - [ ] **B4. (stretch) Sim-to-sim check:** evaluate the same policy on the `mujoco_cpu` vs `mjwarp` backend and report the success-rate difference (needs CUDA).
-- [ ] **B5. Hand the run dir names to Adnan** (team chat, or a line in `docs/WORKLOG.md`) so they go into the suites.
+- [x] **B5. Run dir names** (all policies trained by Lane C: `runs/standin_*`, `runs/v2_*`, `runs/v5_*`) (team chat, or a line in `docs/WORKLOG.md`) so they go into the suites.
 
 ## Lane C: Adnan + Claude/Codex (harness, MuJoCo wrap, demo)
 
@@ -90,7 +90,7 @@ Setup: the Kinema venv at `third_party/kinema/kinema-modules/.venv-kinema` (see 
 If the official arena isn't in hand by **3:30 PM**, the demo uses the C1 stand-in for the arena tasks (labelled as such) plus the G1 walking results, which already stand on their own.
 
 ## Parked (not today unless someone has spare time)
-- G1 can pick-up / handover (Jason, `nist_arena_standin/can_*_g1`): compile and pass the export checker's load checks; compound success (lift + both-wrist contact) is not auto-checked; no passing policy on CPU (0% at 170 iterations). Needs a CUDA box (`--backend mjwarp`). Not in the submission results.
+- G1 can pick-up / handover (owner: Adnan; `nist_arena_standin/can_*_g1`): compile and pass the export checker's load checks; compound success (lift + both-wrist contact) is not auto-checked; no passing policy on CPU (0% at 170 iterations). Needs a CUDA box (`--backend mjwarp`). Not in the submission results.
 - Physical Unitree G1 on site: only with an organizer present, e-stop in reach, and Adnan's go-ahead; stand-still or slow walk only.
 - Domain Randomizer lighting/texture sweeps: only meaningful with a camera-based policy (ours read joint state).
 - ML-Agents harness (`hbench/adapters/unity.py`, `unity/Assets/HBench`): built before we knew Kinema is the path; mark legacy after the event.

@@ -35,6 +35,11 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.
 - 8 seeds of the pick-up task training on Jason's Mac (CPU), 0% success at iteration 170 of 600. MuJoCo Warp needs CUDA, which this Mac lacks; anyone with a Nebius GPU box can train with `--backend mjwarp --device cuda --envs 4096`.
 
+## 17:00 Lane ownership + GPU training (Lane C)
+- Lane B (policies, latency, can tasks) owner changed to Adnan + agents; commits authored as "Jason Chen" were made from this team's setup.
+- `hbench-repro` H200 restarted; G1 can pick-up training on GPU (MuJoCo Warp, 4,096 envs, 600 iterations, ~38k env steps/s vs ~8k on the Mac CPU). 0% success at iteration 60.
+- Unity 6000.7.0f1 reinstalling via Hub GUI after clearing caches (20 GB free).
+
 ## 16:50 Nebius H200: cross-machine reproducibility + GPU throughput (Lane C)
 - Cross-machine (Mac arm64 -> Linux x86 Xeon): 568/595 trials bit-exact, 595/595 identical outcomes; drift only in final-state hashes of chaotic tasks. Details `docs/nebius/README.md`.
 - Kinema GPU physics (MuJoCo Warp, H200) on the Unity drawer task: 126,502 env steps/s at 4,096 envs vs best CPU 10,276 (12.3x); GPU slower than CPU for 1 env.
