@@ -61,3 +61,18 @@ Limits:
 - The colour randomizer had almost no visible effect on the labelled parts; we did not find out why.
 - No robot is in the images. The station is our stand-in, not the official arena.
 - 40 frames shows the pipeline works; it is far too few to train on.
+
+## 3. Unity-rendered video of the scripted G1 can handover
+
+`scripts/render_g1_can_handover_unity.py` steps the can handover task with the scripted controller in Python and
+sends each frame's body poses to the same Unity render player (URP shading, camera in front of the table).
+
+```sh
+cd third_party/kinema/kinema-modules
+RENDERLINK_PLAYER=<project>/Builds/Render/KinemaRender.app/Contents/MacOS/KinemaRender \
+  .venv-kinema/bin/python ../../../scripts/render_g1_can_handover_unity.py \
+  ../../../nist_arena/can_handover_g1/task.yaml g1_can_handover_unity.mp4 12 42
+```
+
+Result: 600 frames (12 s at 50 fps, 1280x720, 1.5 MB); two episodes end inside the 12 seconds. A checked frame
+shows the G1 holding the can at the handover marker. The video is not committed, for the same reason as above.
