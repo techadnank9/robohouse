@@ -97,6 +97,7 @@ hbench-built stand-ins, **not the official NIST arena** (the official scene has 
 | Adapter | What it runs | Status |
 |---|---|---|
 | `g1_real` | **Physical Unitree G1**: Unitree's walking policy via their `deploy_real` logic + hbench trials and safety gates (operator remote gates, tilt auto-damping, speed/time caps); MuJoCo backend for dry runs. Runbook: [docs/G1_REAL.md](docs/G1_REAL.md) | dry run 15/15; not yet run on hardware |
+| `g1_handover` | **Scripted drink hand-over on the physical G1**: IK waypoints (reach within 1 mm, no arm-body contact), right arm only via Unitree's `rt/arm_sdk` while the stock controller stands, optional Dex3 grip, operator-gated and operator-scored. Runbook: [docs/G1_HANDOVER.md](docs/G1_HANDOVER.md), preview `docs/media/g1_handover_preview.mp4` | preview 5/5 reproduced; not yet run on hardware |
 | `g1_walk` | Unitree G1, Unitree's pretrained RL walking policy (unitree_rl_gym), seeded curb / ramp / step field / push terrain, MuJoCo | verified, 400/400 reproduced |
 | `mujoco_g1` | Unitree G1 (mujoco_menagerie) standing posture hold: push recovery, slopes | verified, 160/160 reproduced |
 | `kinema` | Unity Kinema task.yaml exports + trained rlkit policies (Kinema's own venv, via the process protocol) | verified on tutorial task; NIST arena export pending |

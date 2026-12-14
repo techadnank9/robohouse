@@ -21,4 +21,7 @@ def get_adapter(name: str, **kwargs):
     if name == "g1_real":
         from .g1_real import G1RealAdapter
         return G1RealAdapter(**kwargs)
+    if name == "g1_handover":
+        from .g1_handover import G1HandoverAdapter
+        return G1HandoverAdapter(**kwargs)
     raise ValueError(f"unknown adapter: {name}")

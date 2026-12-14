@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanoid benchmark — g1_handover</title><style>
+:root{color-scheme:light}body{background:#f5f4ef;color:#20262a;font:15px Georgia,serif;margin:0}
+main{max-width:1120px;margin:36px auto;padding:36px;background:#fff;border-top:5px solid #243b48}
+h1{font-size:30px;margin-bottom:8px}h2{font-size:21px;margin-top:32px;border-bottom:1px solid #89969d;padding-bottom:8px}
+p{line-height:1.6}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:12px monospace;color:#52606a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th{text-align:left;background:#eef1f2}
+th,td{padding:10px 8px;border-bottom:1px solid #d9dfe1;vertical-align:top}td,code,pre,.number{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge,.tag{display:inline-block;padding:4px 8px;border:1px solid;border-radius:2px;font:12px monospace}
+.green{color:#166334;background:#edf8ef}.red{color:#982a27;background:#fff0ee}.grey{color:#596169;background:#f0f1f2}
+.tag{color:#735113;background:#fff8e6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5f5;padding:16px}
+.scroll{overflow-x:auto}svg{width:100%;height:auto}summary{cursor:pointer;padding:12px 0}footer{border-top:2px solid #243b48;margin-top:36px}a{color:#214e70}
+@media(max-width:700px){main{margin:0;padding:18px}th,td{padding:7px}}@media print{main{margin:0;padding:0}details{display:block}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}</style></head><body><main><p class="eyebrow">HBENCH / laboratory test report</p><h1>Humanoid benchmark — g1_handover</h1><p>Robot: unitree_g1 29-dof + hands (MuJoCo) · Controller: scripted_handover_ik · Suite: g1_handover · Run: g1_handover-g1_handover-scripted_handover_ik-20261213-160659 · Date: 2026-12-14T00:06:59+00:00</p><span class="badge green">5/5 reproduced exactly (n=5)</span><h2>Overall score</h2><p class="number">100.0% [mean Wilson bounds 56.6%, 100.0%] (n=1 measured tasks; n=5 trials; n=1 planned tasks)</p><p>Scores are unweighted means of measured task success rates; unrun tasks are excluded. Aggregate brackets are means of task Wilson bounds, not a confidence interval for the aggregate. Task intervals are Wilson 95% CIs. Times use successful trials only; IQR shows Q1–Q3 (linear interpolation).</p><h2>Task success rates</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 87" role="img" aria-label="Task success rates with Wilson 95% confidence intervals"><text x="0" y="24" font-size="13" font-family="monospace">drink_handover</text><rect x="240" y="10" width="300" height="18" fill="#edf0f1"/><rect x="240" y="10" width="300.0" height="18" fill="#78949e"/><path d="M 409.6525515743757 19 H 540.0 M 409.6525515743757 13 V 25 M 540.0 13 V 25" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="24" font-family="monospace" font-size="12">100.0% [56.6%, 100.0%] (n=5)</text></svg><h2>manipulation</h2><p class="number">100.0% [mean Wilson bounds 56.6%, 100.0%] (n=1 measured tasks; n=5 trials; n=1 planned tasks)</p><div class="scroll"><table><thead><tr><th>Task</th><th>n</th><th>Success rate [95% CI]</th><th>Median time, seconds (IQR)</th><th>Falls/trial</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>drink_handover</td><td>n=5</td><td>100.0% [56.6%, 100.0%] (n=5)</td><td>10.24 (10.24–10.24; n=5)</td><td>0.00 (n=5)</td><td>hbench real-robot protocol (hand-over; not in NIST list)</td><td>provisional</td></tr></tbody></table></div><h2>Failure breakdown</h2><p>No failures (n=5 trials).</p><h2>Latency and throughput</h2><p>Wall-clock timing on the machine in the manifest, measured per control tick. Timing varies run to run and is never compared by verify.</p><table><thead><tr><th>Task</th><th>Policy ms/tick (mean)</th><th>Physics ms/tick</th><th>Control Hz achievable</th><th>Real-time factor</th><th>Trials</th></tr></thead><tbody><tr><td>drink_handover</td><td>nan (p99 max 0.000)</td><td>nan</td><td>nan vs — required</td><td>nan×</td><td>n=5</td></tr></tbody></table><p class="number">Run throughput: 3.123 trials/s with 1 worker(s), 5 trials in 1.601 s.</p><details><summary>Per-trial observations (n=5)</summary><div class="scroll"><table><thead><tr><th>Task</th><th>Seed (n=1/trial)</th><th>Success (n=1)</th><th>Reason</th><th>Time, seconds</th><th>State hash</th><th>Video</th></tr></thead><tbody><tr><td>drink_handover</td><td>0</td><td>true</td><td>—</td><td>10.24 (n=1)</td><td>8d90b376de72</td><td>—</td></tr><tr><td>drink_handover</td><td>1</td><td>true</td><td>—</td><td>10.24 (n=1)</td><td>8d90b376de72</td><td>—</td></tr><tr><td>drink_handover</td><td>2</td><td>true</td><td>—</td><td>10.24 (n=1)</td><td>8d90b376de72</td><td>—</td></tr><tr><td>drink_handover</td><td>3</td><td>true</td><td>—</td><td>10.24 (n=1)</td><td>8d90b376de72</td><td>—</td></tr><tr><td>drink_handover</td><td>4</td><td>true</td><td>—</td><td>10.24 (n=1)</td><td>8d90b376de72</td><td>—</td></tr></tbody></table></div></details><footer><h2>Regenerate</h2><pre>hbench run --suite suites/g1_handover.yaml --adapter g1_handover --out examples/g1_handover -q</pre><details><summary>Full manifest JSON</summary><pre>{
+  &quot;run_id&quot;: &quot;g1_handover-g1_handover-scripted_handover_ik-20261213-160659&quot;,
+  &quot;suite&quot;: {
+    &quot;name&quot;: &quot;g1_handover&quot;,
+    &quot;path&quot;: &quot;suites/g1_handover.yaml&quot;,
+    &quot;sha256&quot;: &quot;df6fddc7f7362037bbda8bd223590f001b0049ce6a3feb88392d0d50af068ee6&quot;,
+    &quot;n_tasks&quot;: 1,
+    &quot;trials_per_task&quot;: 5
+  },
+  &quot;adapter&quot;: {
+    &quot;name&quot;: &quot;g1_handover&quot;,
+    &quot;sim&quot;: &quot;mujoco (G1 with hands, base held)&quot;,
+    &quot;physical&quot;: false,
+    &quot;robot&quot;: &quot;unitree_g1 29-dof + hands (MuJoCo)&quot;,
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;controller&quot;: &quot;scripted_handover_ik&quot;,
+    &quot;controller_checksum&quot;: &quot;[(&#x27;grasp&#x27;, [-0.3057, -0.138, -0.0831, 0.7799, 0.0102, 0.0321, -0&quot;,
+    &quot;controller_note&quot;: &quot;IK waypoints played back at capped joint speed; arm only via rt/arm_sdk; operator-scored&quot;,
+    &quot;safety&quot;: {
+      &quot;max_joint_speed_rad_s&quot;: 0.5,
+      &quot;kp&quot;: 60.0,
+      &quot;kd&quot;: 1.5,
+      &quot;hand&quot;: &quot;none&quot;
+    },
+    &quot;waypoints&quot;: {
+      &quot;pre_grasp&quot;: [
+        0.2152,
+        -0.0851,
+        -0.0438,
+        0.3793,
+        0.0028,
+        -0.2709,
+        -0.015
+      ],
+      &quot;grasp&quot;: [
+        -0.3057,
+        -0.138,
+        -0.0831,
+        0.7799,
+        0.0102,
+        0.0321,
+        -0.0253
+      ],
+      &quot;lift&quot;: [
+        -0.1356,
+        -0.146,
+        -0.0788,
+        0.3454,
+        0.0059,
+        -0.2298,
+        -0.0296
+      ],
+      &quot;handover&quot;: [
+        -0.7469,
+        -0.04,
+        0.0352,
+        0.5715,
+        -0.0077,
+        -0.0312,
+        0.0073
+      ],
+      &quot;retract&quot;: [
+        0.4014,
+        -0.144,
+        -0.0684,
+        0.061,
+        0.019,
+        -0.4348,
+        -0.0163
+      ]
+    },
+    &quot;adapter_kwargs&quot;: {
+      &quot;backend&quot;: &quot;sim&quot;,
+      &quot;net&quot;: &quot;&quot;,
+      &quot;hand&quot;: &quot;none&quot;,
+      &quot;allow_motion&quot;: false,
+      &quot;max_joint_speed&quot;: 0.5,
+      &quot;hold_timeout_s&quot;: 20.0,
+      &quot;confirm&quot;: true
+    }
+  },
+  &quot;robot&quot;: &quot;unitree_g1 29-dof + hands (MuJoCo)&quot;,
+  &quot;controller&quot;: &quot;scripted_handover_ik&quot;,
+  &quot;controller_checksum&quot;: &quot;[(&#x27;grasp&#x27;, [-0.3057, -0.138, -0.0831, 0.7799, 0.0102, 0.0321, -0&quot;,
+  &quot;physics&quot;: {
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;solver_iterations&quot;: null,
+    &quot;enhanced_determinism&quot;: null
+  },
+  &quot;seeds&quot;: {
+    &quot;base_seed&quot;: 0,
+    &quot;trials_per_task&quot;: 5,
+    &quot;derivation&quot;: &quot;hbench.types.trial_seed(base_seed, task_index, trial_index)&quot;,
+    &quot;per_task&quot;: {
+      &quot;drink_handover&quot;: [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  &quot;git&quot;: {
+    &quot;commit&quot;: &quot;1af47cfd126bb05ea2b71a4428fe9def94797cad&quot;,
+    &quot;dirty&quot;: true
+  },
+  &quot;platform&quot;: {
+    &quot;os&quot;: &quot;Darwin 27.0.0&quot;,
+    &quot;machine&quot;: &quot;arm64&quot;,
+    &quot;cpu&quot;: &quot;Apple M2&quot;,
+    &quot;gpu&quot;: &quot;Apple arm64 integrated&quot;,
+    &quot;python&quot;: &quot;3.12.13&quot;
+  },
+  &quot;packages&quot;: {
+    &quot;hbench&quot;: &quot;0.1.0&quot;,
+    &quot;pyyaml&quot;: &quot;6.0.4&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;,
+    &quot;torch&quot;: &quot;2.15.0&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-14T00:06:59+00:00&quot;,
+  &quot;ended_at&quot;: &quot;2026-12-14T00:07:00+00:00&quot;,
+  &quot;command&quot;: [
+    &quot;hbench&quot;,
+    &quot;run&quot;,
+    &quot;--suite&quot;,
+    &quot;suites/g1_handover.yaml&quot;,
+    &quot;--adapter&quot;,
+    &quot;g1_handover&quot;,
+    &quot;--out&quot;,
+    &quot;examples/g1_handover&quot;,
+    &quot;-q&quot;
+  ],
+  &quot;determinism_note&quot;: &quot;Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.&quot;,
+  &quot;throughput&quot;: {
+    &quot;workers&quot;: 1,
+    &quot;trials&quot;: 5,
+    &quot;wall_s&quot;: 1.601,
+    &quot;trials_per_s&quot;: 3.123
+  }
+}</pre></details></footer></main></body></html>

@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
 
     r = sub.add_parser("run", help="run a suite")
     r.add_argument("--suite", required=True)
-    r.add_argument("--adapter", default="mock", choices=["mock", "unity", "process", "mujoco_g1", "g1_walk", "kinema", "g1_real"])
+    r.add_argument("--adapter", default="mock", choices=["mock", "unity", "process", "mujoco_g1", "g1_walk", "kinema", "g1_real", "g1_handover"])
     r.add_argument("--out", default="results")
     r.add_argument("--controller", help="controller name (mock: baseline|cautious|aggressive; mujoco_g1: hold_stiff|hold_soft; g1_walk: rl_walk_0.5|rl_walk_0.8)")
     r.add_argument("--adapter-arg", action="append", metavar="KEY=VALUE", help="extra adapter kwargs")

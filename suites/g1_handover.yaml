@@ -1,0 +1,20 @@
+# Scripted drink hand-over on the Unitree G1 (right arm via rt/arm_sdk; stock controller keeps it standing).
+# NOT learned: IK waypoints (hbench/handover_plan.py) played back slowly; operator-scored on the robot.
+#   preview:  .venv-g1real/bin/hbench run --suite suites/g1_handover.yaml --adapter g1_handover
+#   robot:    ... --adapter-arg backend=unitree --adapter-arg net=<iface> --adapter-arg allow_motion=true [--adapter-arg hand=dex3]
+suite: g1_handover
+trials_per_task: 5
+base_seed: 0
+robot: unitree_g1
+controller: scripted_handover_ik
+fixed_dt: 0.02
+tasks:
+  - id: drink_handover
+    category: manipulation
+    scene: table_marked_spot
+    timeout_s: 60
+    success: operator_scored_handover
+    source: "hbench real-robot protocol (hand-over; not in NIST list)"
+    provisional: true
+    description: Take a light closed bottle from a marked spot on a table, hold it out at chest height, release it when the person holds it, retract.
+    params: {threshold_source: "provisional (hbench)"}

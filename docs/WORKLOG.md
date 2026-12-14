@@ -13,6 +13,12 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.
 - 8 seeds of the pick-up task training on Jason's Mac (CPU), 0% success at iteration 170 of 600. MuJoCo Warp needs CUDA, which this Mac lacks; anyone with a Nebius GPU box can train with `--backend mjwarp --device cuda --envs 4096`.
 
+## 16:15 Drink hand-over for the physical G1 (Lane C)
+- `hbench/handover_plan.py`: IK on the G1-with-hands model (pelvis fixed): pre-grasp, grasp, lift, hand-over, retract; all within 1 mm, no arm-to-body contact.
+- `hbench/adapters/g1_handover.py`: plays the waypoints at <= 0.5 rad/s (smoothstep). Real robot: right arm only via `rt/arm_sdk` with weight blend (Unitree's arm example gains kp 60/kd 1.5); legs stay with the stock controller. Optional Dex3 grip (`rt/dex3/right/cmd`, provisional close angles). Gates: GO, A to start, hold still until A (person has it), B abort with slow retract (not interruptible by a held B), SELECT releases arm_sdk, 20 s hold timeout; operator scores X/Y.
+- MuJoCo preview: `suites/g1_handover.yaml` 5/5, 5/5 reproduced; `tests/test_g1_handover.py` 5 tests; preview video `docs/media/g1_handover_preview.mp4`. Runbook `docs/G1_HANDOVER.md`. Not yet run on hardware.
+- Unity Editor 6000.7.0f1 downloading on this Mac (Hub CLI); user signs in to Hub for the license when done.
+
 ## 16:05 Combined Jason's can tasks + Kaushik's README (Lane C)
 - Jason's `can_pickup_g1` / `can_handover_g1` load and compile in the export checker; their compound success predicates are not auto-checkable; no passing policy yet, so they stay out of the results (parked in TASKS.md).
 - Kaushik's README section merges cleanly with the `g1_real` row. 91 tests pass.
