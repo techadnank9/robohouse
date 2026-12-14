@@ -2,6 +2,9 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 18:30 Lane A (after the freeze): dressed Unity scene for the mug handover
+- `unity_real_scene/`: one successful mug handover played back in a furnished Unity room with a person (Poly Haven CC0 furniture and lighting, Microsoft Rocketbox avatar, MIT). Video, still, builder script and motion exporter. Render only: the person is static, nothing is released, furniture has no physics. Assets not committed.
+
 ## 17:10 Lane A: one-hand mug pick-up, first version, 22/50
 - `nist_arena/cup_onehand_g1/`: mug with an overhead hook handle; the G1's right wrist slides under the bar and lifts (no fingers on this model, so a hook, not a grasp). Controller mode `one_hand`. `suites/g1_cup_onehand.yaml`, run in `examples/g1_cup_onehand/`: 22/50, verify 50/50. Two-arm mug re-run after the controller change: still 49/50. 100 tests pass.
 - Open: 28/50 failures not diagnosed; no baseline run.
