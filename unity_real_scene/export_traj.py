@@ -36,17 +36,40 @@ def snap(data):
     d = be.data(0)
     for b in ids:
         p = d.xpos[b]; data.extend([float(p[0]), float(p[2]), float(p[1])] + [float(x) for x in uq(d.xmat[b].reshape(3, 3))])
-for ep in range(20):   # first episode that ends in success
-    ctl = G1CanHandover(mujoco, m, MODE); data = []; n = 0; ok = False
+# Capture post-physics poses before Kinema auto-resets a finished episode.
+original_post_step = task.post_step
+success = False
+def record_step(action):
+    global success
+    original_post_step(action)
+    snap(data)
+    success = bool(task.episode_metrics(torch.tensor([0]))["success"][0])
+task.post_step = record_step
+for ep in range(20):
+    ctl = G1CanHandover(mujoco, m, MODE); data = []; ok = False; success = False
+    goal = task.goals["handover"][0].cpu().numpy()
+    snap(data)
     for t in range(400):
-        snap(data); n += 1; z = float(be.data(0).xpos[cup][2])
-        _, _, term, trunc, _ = env.step(torch.from_numpy(ctl.act(be.data(0), goal))[None])
-        if bool(term[0]) or bool(trunc[0]): ok = bool(term[0]) and z > 0.7; break
+        _, _, term, trunc, info = env.step(torch.from_numpy(ctl.act(be.data(0), goal))[None])
+        if bool(term[0]) or bool(trunc[0]):
+            ok = bool(term[0]) and success and not bool(info["nan"][0])
+            break
+    n = len(data) // (len(ids) * 7)
     print("episode", ep, "frames", n, "success", ok)
     if ok: break
+if not ok:
+    raise RuntimeError("Refusing to export: no successful episode in 20 attempts")
+kind = "mug" if OBJ == "props/cup" else "bottle" if MODE == "to_palm" else "can"
+shape = {}
+if kind == "can":
+    g = m.geom("props/can_geom").id
+    if m.geom_type[g] != mujoco.mjtGeom.mjGEOM_CYLINDER:
+        raise ValueError("Expected a cylinder for props/can_geom")
+    shape = dict(object_radius=float(m.geom_size[g][0]), object_height=float(2 * m.geom_size[g][1]))
 palm = []
 if MODE == "to_palm":
     g = m.geom("props/palm_geom").id; pp = m.geom_pos[g]; palm = [float(pp[0]), float(pp[2] + m.geom_size[g][2]), float(pp[1])]
 json.dump(dict(nframes=n, nbodies=len(ids), names=[m.body(b).name for b in ids], geoms=geoms, data=[round(x, 5) for x in data],
-               goal=[float(goal[0]), float(goal[2]), float(goal[1])], palm=palm, kind="bottle" if OBJ == "props/can" else "mug", episode=ep), open(out + "/" + NAME + ".json", "w"))
+               goal=[float(goal[0]), float(goal[2]), float(goal[1])], palm=palm, kind=kind, episode=ep, seed=42, success=success, terminated=bool(term[0]), truncated=bool(trunc[0]),
+               object_body=OBJ, control_dt=float(task.ctrl_dt), controller="g1_can_controller:" + MODE, **shape), open(out + "/" + NAME + ".json", "w"))
 print("frames", n, "bodies", len(ids), "geoms", len(geoms))

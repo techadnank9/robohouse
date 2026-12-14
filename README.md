@@ -9,6 +9,12 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 
 **Live GPU training stats:** [docs/training/STATUS.md](docs/training/STATUS.md), updated every 10 minutes from the Nebius H200.
 
+## The G1 hands a can to a person
+
+![G1 holds a red can out to a person, Unity](docs/media/unity_real_can.jpg)
+
+`nist_arena/can_handover_g1`: **46/50** through hbench, reproduced 50/50. Same furnished Unity room; video `unity_real_scene/g1_can_handover_real_scene.mp4`.
+
 ## The G1 hands a bottle to a person and lets go
 
 ![G1 places a bottle on a seated person's open palm, Unity](docs/media/unity_real_bottle.jpg)

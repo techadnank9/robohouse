@@ -1,4 +1,4 @@
-// Builds a dressed handover scene from openly licensed assets and renders the G1's recorded mug handover in it.
+// Builds a dressed handover scene and renders recorded G1 mug, can or bottle handovers.
 // Assets: Poly Haven (CC0) furniture, textures and HDRI; Microsoft Rocketbox avatar (MIT). Robot motion: Assets/Real/traj.json.
 using System.Collections.Generic;
 using System.IO;
@@ -13,7 +13,7 @@ public static class RealScene
 {
     const string A = "Assets/Real/";
     [System.Serializable] class Geom { public int body; public string obj; public float r, g, b; }
-    [System.Serializable] class Traj { public int nframes, nbodies; public string[] names; public Geom[] geoms; public float[] data; public float[] goal; public float[] palm; public string kind; }
+    [System.Serializable] class Traj { public int nframes, nbodies; public string[] names; public Geom[] geoms; public float[] data; public float[] goal; public float[] palm; public string kind; public float object_radius, object_height; }
 
     static string Arg(string k, string d) { var a = System.Environment.GetCommandLineArgs(); int i = System.Array.IndexOf(a, k); return i >= 0 && i + 1 < a.Length ? a[i + 1] : d; }
 
@@ -132,6 +132,48 @@ public static class RealScene
         return root;
     }
 
+    static GameObject Can(float radius, float height)
+    {
+        var root = new GameObject("generic_red_cola_can");
+        float h = height / 2;
+        var red = Lit(new Color(0.72f, 0.015f, 0.025f), 0.65f, 0.3f);
+        var silver = Lit(new Color(0.75f, 0.78f, 0.81f), 0.82f, 0.8f);
+        var white = Lit(new Color(0.97f, 0.96f, 0.91f), 0.55f, 0.05f);
+        // Closed spun aluminium profile; outer envelope equals the physics cylinder.
+        MeshGo("red_body", Lathe(new List<Vector2> {
+            new Vector2(0, -h), new Vector2(radius * .86f, -h),
+            new Vector2(radius, -h + .008f), new Vector2(radius, h - .012f),
+            new Vector2(radius * .87f, h - .004f), new Vector2(0, h - .004f)
+        }, 96), red, root.transform);
+        foreach (float y in new[] { -h + .002f, h - .002f })
+        {
+            float r = radius * .90f;
+            MeshGo("silver_rolled_rim", Lathe(new List<Vector2> {
+                new Vector2(r - .002f, y - .002f), new Vector2(r + .001f, y - .002f),
+                new Vector2(r + .002f, y), new Vector2(r + .001f, y + .002f),
+                new Vector2(r - .002f, y + .002f), new Vector2(r - .002f, y - .002f)
+            }, 96), silver, root.transform);
+        }
+        MeshGo("silver_lid", Lathe(new List<Vector2> { new Vector2(radius * .88f, h - .003f), new Vector2(0, h - .003f) }, 96), silver, root.transform);
+        var tab = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(tab.GetComponent<Collider>()); tab.name = "pull_tab";
+        tab.transform.SetParent(root.transform, false); tab.transform.localPosition = new Vector3(0, h - .001f, .003f);
+        tab.transform.localScale = new Vector3(.012f, .002f, .023f); tab.GetComponent<Renderer>().sharedMaterial = silver;
+        // A generic sinusoidal white band, no logo, letters or trademark graphics.
+        var v = new List<Vector3>(); var triangles = new List<int>();
+        for (int i = 0; i <= 128; i++)
+        {
+            float a = 2 * Mathf.PI * i / 128f;
+            float y = .018f * Mathf.Sin(2 * a + .4f);
+            foreach (float edge in new[] { -.009f, .009f })
+                v.Add(new Vector3((radius + .0003f) * Mathf.Cos(a), y + edge, (radius + .0003f) * Mathf.Sin(a)));
+            if (i < 128) { int k = 2 * i; triangles.AddRange(new[] { k, k+1, k+2, k+2, k+1, k+3 }); }
+        }
+        var wave = new Mesh(); wave.SetVertices(v); wave.SetTriangles(triangles, 0); wave.RecalculateNormals(); wave.RecalculateBounds();
+        MeshGo("white_wave", wave, white, root.transform);
+        return root;
+    }
+
     static GameObject Bottle()
     {
         var root = new GameObject("bottle");
@@ -221,16 +263,23 @@ public static class RealScene
     {
         string outDir = Arg("-realOut", "/tmp/real_frames"); int maxFrames = int.Parse(Arg("-realFrames", "100000")); int W = int.Parse(Arg("-realW", "1920")), H = int.Parse(Arg("-realH", "1080"));
         Directory.CreateDirectory(outDir);
+        ShaderUtil.allowAsyncCompilation = false;
         FixImports();
         QualitySettings.SetQualityLevel(QualitySettings.names.Length - 1, true);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var traj = JsonUtility.FromJson<Traj>(File.ReadAllText(A + Arg("-realTraj", "traj") + ".json")); bool toPalm = traj.palm != null && traj.palm.Length == 3;
 
+        // This checkout's generic Kinema profile disables HDR and clips room shadows.
+        // Prefer its existing cinematic URP profile when available; other URP projects
+        // continue to use their own assigned pipeline.
+        var cinematic = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Kinema/URP/KinemaURP_Cinematic.asset");
+        if (traj.kind == "can" && cinematic != null) QualitySettings.renderPipeline = cinematic;
+
         // lighting
         var sky = new Material(Shader.Find("Skybox/Cubemap")); sky.SetTexture("_Tex", AssetDatabase.LoadAssetAtPath<Cubemap>(A + "HDRI/room.hdr")); sky.SetFloat("_Exposure", 1.0f);
         RenderSettings.skybox = sky; RenderSettings.ambientMode = AmbientMode.Skybox; RenderSettings.ambientIntensity = 1.0f; RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox; RenderSettings.reflectionIntensity = 1f;
-        var sun = new GameObject("window_light").AddComponent<Light>(); sun.type = LightType.Directional; sun.transform.rotation = Quaternion.Euler(42, 150, 0); sun.color = new Color(1f, 0.97f, 0.92f); sun.intensity = 2.6f; sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.85f;
-        var fill = new GameObject("fill_light").AddComponent<Light>(); fill.type = LightType.Point; fill.transform.position = new Vector3(0.3f, 2.3f, -0.4f); fill.intensity = 6f; fill.range = 7f; fill.color = new Color(1f, 0.9f, 0.78f); fill.shadows = LightShadows.Soft;
+        var sun = new GameObject("window_light").AddComponent<Light>(); sun.type = LightType.Directional; sun.transform.rotation = Quaternion.Euler(42, 150, 0); sun.color = new Color(1f, 0.97f, 0.92f); sun.intensity = traj.kind == "can" ? 1.2f : 2.6f; sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.85f;
+        var fill = new GameObject("fill_light").AddComponent<Light>(); fill.type = LightType.Point; fill.transform.position = new Vector3(0.3f, 2.3f, -0.4f); fill.intensity = traj.kind == "can" ? 2f : 6f; fill.range = 7f; fill.color = new Color(1f, 0.9f, 0.78f); fill.shadows = LightShadows.Soft;
         DynamicGI.UpdateEnvironment();
 
         // room
@@ -250,7 +299,7 @@ public static class RealScene
 
         // robot
         var robot = new GameObject("unitree_g1"); var bodies = new Transform[traj.nbodies]; var matCache = new Dictionary<string, Material>();
-        for (int i = 0; i < traj.nbodies; i++) { var go = i == traj.nbodies - 1 ? (traj.kind == "bottle" ? Bottle() : Mug()) : new GameObject(traj.names[i]); if (i < traj.nbodies - 1) go.transform.SetParent(robot.transform, false); bodies[i] = go.transform; }
+        for (int i = 0; i < traj.nbodies; i++) { var go = i == traj.nbodies - 1 ? (traj.kind == "can" ? Can(traj.object_radius, traj.object_height) : traj.kind == "bottle" ? Bottle() : Mug()) : new GameObject(traj.names[i]); if (i < traj.nbodies - 1) go.transform.SetParent(robot.transform, false); bodies[i] = go.transform; }
         foreach (var ge in traj.geoms)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(A + "G1/" + ge.obj + ".obj"); if (prefab == null) continue;
@@ -270,6 +319,18 @@ public static class RealScene
             Vector3 palm = new Vector3(traj.palm[0], traj.palm[1], traj.palm[2]); float sx = float.Parse(Arg("-realSeatX", "0.79"));
             Human(new Vector3(sx, 0, 0), new Vector3(0, 0, 0), palm + new Vector3(0.085f, -0.022f, 0.0f), new Vector3(sx - 0.38f, 0.60f, -0.20f), true, 1.66f, true);
         }
+        else if (traj.kind == "can")
+        {
+            // Render-only receiving pose: the simulated can stays clamped by the robot.
+            var person = Human(new Vector3(0.70f, 0, 0), Vector3.zero,
+                goal + new Vector3(0.15f, -0.025f, 0.09f), goal + new Vector3(0.15f, -0.025f, -0.09f), false, 1.58f);
+            foreach (var sd in new[] { "R", "L" })
+            {
+                var hand = Bone(person.transform, "Bip01 " + sd + " Hand");
+                var finger = Bone(person.transform, "Bip01 " + sd + " Finger2");
+                Aim(hand, finger, new Vector3(-1, 0.15f, 0));
+            }
+        }
         else Human(new Vector3(0.80f, 0, 0), new Vector3(0, 0, 0), goal + new Vector3(0.30f, -0.02f, 0.09f), goal + new Vector3(0.30f, -0.02f, -0.09f));
 
         // camera + post
@@ -280,15 +341,17 @@ public static class RealScene
         var bl = prof.Add<Bloom>(true); bl.intensity.Override(0.25f); bl.threshold.Override(1.0f);
         var vg = prof.Add<Vignette>(true); vg.intensity.Override(0.22f);
         var ca = prof.Add<ColorAdjustments>(true); ca.postExposure.Override(float.Parse(Arg("-realExposure", "0.5"))); ca.contrast.Override(8f); ca.saturation.Override(-4f);
+        AssetDatabase.DeleteAsset(A + "PostProfile.asset");
         AssetDatabase.CreateAsset(prof, A + "PostProfile.asset");
-        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (traj.kind == "can" ? "RealCanHandover" : toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
 
         var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); rt.antiAliasing = 4; var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
         int lead = 20, hold = 70, total = Mathf.Min(maxFrames, lead + traj.nframes + hold); int stride = maxFrames < 1000 ? Mathf.Max(1, (lead + traj.nframes + hold) / maxFrames) : 1;
         Vector3 look = toPalm ? new Vector3(0.48f, 0.88f, 0) : new Vector3(0.36f, 0.98f, 0);
+        Shader.WarmupAllShaders();
         for (int f = 0; f < total; f++)
         {
-            int ff = f * stride; int k = Mathf.Clamp(ff - lead, 0, traj.nframes - 1);
+            int ff = f * stride; if (Arg("-realPose", "") == "final") ff = lead + traj.nframes + hold - 1; int k = Mathf.Clamp(ff - lead, 0, traj.nframes - 1);
             for (int i = 0; i < traj.nbodies; i++)
             {
                 int o = (k * traj.nbodies + i) * 7;
@@ -296,12 +359,17 @@ public static class RealScene
             }
             float u = ff / (float)(lead + traj.nframes + hold);
             camGo.transform.position = new Vector3(Mathf.Lerp(0.15f, 0.55f, u), Mathf.Lerp(1.38f, 1.30f, u), Mathf.Lerp(-2.75f, -2.45f, u)); camGo.transform.LookAt(look);
+            if (Arg("-realShot", "wide") == "close") { camGo.transform.position = new Vector3(.60f, 1.25f, -1.25f); camGo.transform.LookAt(new Vector3(.30f, 1.02f, 0)); cam.fieldOfView = 32; }
             if (Arg("-realDebug", "") == "front") { camGo.transform.position = new Vector3(0.75f, 1.15f, -0.45f); camGo.transform.LookAt(new Vector3(0, 1.05f, 0)); }
-            cam.targetTexture = rt; cam.Render();
+            cam.targetTexture = rt;
+            // URP's first renders can use stale material bindings after batch imports.
+            // Warm the exact scene/camera before saving frame zero.
+            if (f == 0) for (int warm = 0; warm < 16; warm++) cam.Render();
+            cam.Render();
             RenderTexture.active = rt; tex.ReadPixels(new Rect(0, 0, W, H), 0, 0); tex.Apply(); RenderTexture.active = null;
             File.WriteAllBytes(Path.Combine(outDir, "f_" + f.ToString("D4") + ".jpg"), tex.EncodeToJPG(95));
         }
-        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (traj.kind == "can" ? "RealCanHandover" : toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
         Debug.Log("REAL rendered " + total + " frames to " + outDir);
         EditorApplication.Exit(0);
     }

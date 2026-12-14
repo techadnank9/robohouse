@@ -1,11 +1,11 @@
-# Dressed Unity scene for the G1 mug handover (render only)
+# Dressed Unity scene for G1 drink handovers (render only)
 
 ![still](still.jpg)
 
 `g1_mug_handover_real_scene.mp4`: one successful two-arm mug handover (`nist_arena/cup_handover_g1`, seed 42,
 episode 0, scripted controller) played back at half speed inside a furnished Unity room with a person. 1080p,
-236 frames, rendered in Unity 6 (URP) batch mode by `RealScene.cs`. No Kinema or Domain Randomizer package is in
-this Unity project; the motion itself was simulated with Kinema's environment and exported as body poses.
+236 frames, rendered in Unity 6 (URP) batch mode by `RealScene.cs`. The renderer does not use Kinema or Domain Randomizer at render time; the motion itself was simulated
+with Kinema's environment and exported as body poses. The local project may have those packages installed.
 
 ## Bottle handed to a seated person
 
@@ -17,14 +17,63 @@ a seated avatar's hand is posed under that plate's position (the wrist is within
 does not move, and her knees pass through the table. Rebuild with step 3 given two more arguments,
 `to_palm traj_bottle`, and step 4 given `-realTraj traj_bottle`.
 
+## Red cola can clamp handover
+
+![Can handover](still_can.jpg)
+
+`g1_can_handover_real_scene.mp4` replays a successful episode of
+`nist_arena/can_handover_g1` (seed 42, episode 0), using
+`examples/kinema_shim/g1_can_controller.py`, mode `full`. The generic can has a red
+body, a white wave band and silver rims/lid; there is no logo or wordmark. Its
+body follows the physics cylinder dimensions: radius 0.045 m, height 0.14 m.
+The robot clamps it between both wrists and holds it near the person's hands;
+**it does not release the can**. The standing avatar is posed for this render only.
+
+The exporter checks Kinema's actual task success metric and captures the terminal
+pose before auto-reset. This can trajectory contains 144 poses at a 0.02 s
+simulation interval. Playback at 25 fps is half speed, with opening/final holds.
+The can render uses the local project's `KinemaURP_Cinematic` profile when present
+(HDR and room-scale shadows), reduced key/fill lighting for the can, plus
+synchronous shader warm-up and discarded camera
+frames to prevent unfinished materials in the opening frames. Other URP projects
+use their assigned profile. Mug and bottle selection remain supported.
+
+From the repository root, with the existing Unity 6000.7.0f1 URP project:
+
+```bash
+project="$HOME/Documents/hbench-unity"
+# Existing downloads are checksum-checked and reused by this helper.
+bash scripts/real_scene_fetch.sh "$project"
+cp unity_real_scene/RealScene.cs "$project/Assets/Editor/RealScene.cs"
+SCENE2MJCF_CACHE="$PWD/.codex-logs/tmp/kinema-cache" \
+  third_party/kinema/kinema-modules/.venv-kinema/bin/python \
+  unity_real_scene/export_traj.py "$PWD/nist_arena/can_handover_g1/task.yaml" \
+  "$PWD/examples/kinema_shim" "$project/Assets/Real" full traj_can
+/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/MacOS/Unity \
+  -batchmode -projectPath "$project" -executeMethod RealScene.Render \
+  -realTraj traj_can -realOut "$PWD/.codex-logs/real-scene/can-frames" \
+  -logFile "$PWD/.codex-logs/real-scene/unity-can-final.log"
+ffmpeg -y -framerate 25 -i .codex-logs/real-scene/can-frames/f_%04d.jpg \
+  -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart \
+  unity_real_scene/g1_can_handover_real_scene.mp4
+cp .codex-logs/real-scene/can-frames/f_0180.jpg unity_real_scene/still_can.jpg
+```
+
+For quick previews add `-realFrames 8 -realW 1280 -realH 720` and use a separate
+output directory. For a close inspection add `-realShot close`; for a final-pose
+still add `-realFrames 1 -realPose final`. The scene is saved as
+`Assets/Scenes/RealCanHandover.unity`. Downloaded assets stay outside this checkout;
+the fetch manifest records source URLs, licences and SHA-256 hashes.
+
 ## What is real and what is not
 
 - The robot motion and the mug's motion are the simulation's, frame for frame. Robot meshes are the MuJoCo
   Menagerie G1's visual meshes.
 - Everything else is set dressing with no physics: the room, the furniture, the person. The wooden table is
   stretched to the physics table's size (0.30 x 0.50 x 0.71 m).
-- The person is a static posed avatar. Nothing is handed over: the robot stops with the mug about 20 cm short of
-  her hands, and there is no release.
+- The person is a static posed avatar. In the mug render the robot stops about 20 cm short of her hands.
+  In the can render her hands reach toward the clamped can; neither clamp render includes release.
+  Only the bottle task releases onto a simulated fixed palm plate.
 - The torso brace plates are drawn because they hold the robot up in the simulation.
 - The rendered mug handle is a smooth loop; the simulated one is three small boxes.
 
