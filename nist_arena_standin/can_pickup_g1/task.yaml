@@ -6,7 +6,7 @@ robot: "g1"
 props: .
 control_dt: 0.02
 episode_seconds: 5
-action: {kind: position_offset, actuators: ["left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"], scale: 0.8, key: "stand"}
+action: {kind: position_offset, actuators: ["left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"], scale: 0.4, key: "stand"}
 reset: {key: "stand", joint_noise: 0.05}
 spawn:
   - {body: "props/can", center: [0.30, 0, 0.781], half_extents: [0.02, 0.02, 0]}
@@ -30,9 +30,8 @@ rewards:
   - {expr: "touch_l * touch_r", weight: 1}
   - {potential: "tanh(10 * max(lift - 0.781, 0))", weight: 20, gamma: 0.98}
   - {success: 10}
-  - {action_rate: 0.05}
+  - {action_rate: 0.02}
   - {joint_vel: 0.0005}
   - {expr: "base_height < 0.6", weight: -50}
+  - {expr: "lift < 0.74", weight: -5}
 success: {when: "lift > 0.861 and touch_l and touch_r", hold_steps: 10, terminate: true}
-terminate:
-  - {below: "body:props/can", z: 0.6}

@@ -58,6 +58,30 @@ about 6), so absolute times are a little higher than the tutorial table above; t
 Same picture as the tutorial task: inference is 6.5x faster, the whole loop gains 3.9%, and both
 runtimes clear the required 50 Hz by a factor of at least 18. Physics p99 is 1.92 ms.
 
+## Humanoid: Unitree G1 drawer (braced, right arm)
+
+Same script on a G1 policy: `nist_arena/drawer_g1` (29-DoF Unitree G1, torso braced, right arm pulls the drawer
+bar), PPO, 500 iterations, 64 environments, seed 1, trained on this machine in 418.8 s; 64/64 in `rlkit eval`.
+Raw numbers: [latency_drawer_g1.json](latency_drawer_g1.json). Measured 16:30 on a busy machine (load average
+about 11); other training jobs were paused for the measurement.
+
+| Runtime | Calls | Mean | p50 | p99 | Max | Policy-only rate |
+|---|---|---|---|---|---|---|
+| Before: PyTorch eager | 10,000 | 0.0452 ms | 0.0425 ms | 0.1226 ms | 0.420 ms | 22,114 Hz |
+| After: ONNX Runtime | 10,000 | 0.0070 ms | 0.0067 ms | 0.0137 ms | 0.085 ms | 143,247 Hz |
+| Speedup (before / after) | | 6.5x | 6.3x | 9.0x | 5.0x | 6.5x |
+
+**Actions still match:** largest difference 2.4e-06 over 2,000 observations, on actions as large as 6.84.
+
+| Runtime | Policy | Physics | Tick | Control rate achievable | Policy share of tick |
+|---|---|---|---|---|---|
+| Before: PyTorch eager | 0.0452 ms | 2.699 ms | 2.744 ms | 364 Hz | 1.6% |
+| After: ONNX Runtime | 0.0070 ms | 2.699 ms | 2.706 ms | 370 Hz | 0.3% |
+
+The humanoid's physics step is about 2.6 times the Panda's (2.70 ms, p99 4.72 ms), so the policy is an even
+smaller share of the tick: ONNX makes inference 6.5x faster and the whole loop gains 1.4%. Both runtimes
+clear the required 50 Hz by a factor of 7.
+
 ## Method
 
 - Same machine, same inputs, same process. Batch size 1, one CPU thread for each runtime.

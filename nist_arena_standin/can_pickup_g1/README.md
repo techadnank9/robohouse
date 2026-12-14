@@ -19,5 +19,10 @@ Train, from `third_party/kinema/kinema-modules` (fetch the robot first: `python 
 # CUDA machine: --backend mjwarp --device cuda --envs 4096
 ```
 
-Status, Dec 13 15:55, Apple M5 CPU: 8 seeds of `can_pickup_g1` at iteration 170 of 600, 0% success so far
-(about 650 env steps/s per run with 8 in parallel). `can_handover_g1` has not been trained.
+Status, Dec 13 16:30, Apple M5 CPU: **no policy has lifted the can.**
+- Round 1 (8 seeds, stopped at iteration 280 of 600): 0% success. Playback showed the arms swatting the can off
+  the table; the task ended the episode when the can fell, and with per-step penalties that made knocking it
+  away the cheapest strategy.
+- Fix now in `task.yaml`: no early termination on a fallen can, a penalty for a dropped can instead, lower
+  action-rate penalty, action scale 0.8 to 0.4. `can_handover_g1/task.yaml` still has the round-1 settings.
+- Round 2 (4 seeds with the fix, 4 at scale 0.8 stopped early): 0% success at iteration 380 of 500.

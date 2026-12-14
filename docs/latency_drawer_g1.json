@@ -1,0 +1,46 @@
+{
+  "run": "runs/v5_drawer_g1_strong",
+  "onnx": "runs/v5_drawer_g1_strong/onnx/policy.onnx",
+  "task_spec": "../../../nist_arena/drawer_g1/task.yaml",
+  "batch_size": 1,
+  "threads": 1,
+  "observations": 2000,
+  "rounds": 5,
+  "required_hz": 50.0,
+  "physics_step": {
+    "calls": 2000,
+    "mean_ms": 2.698861259588739,
+    "p50_ms": 2.5452084955759346,
+    "p99_ms": 4.71854709496256,
+    "max_ms": 5.956958048045635
+  },
+  "pytorch": {
+    "calls": 10000,
+    "mean_ms": 0.04522003178135492,
+    "p50_ms": 0.04254200030118227,
+    "p99_ms": 0.12262711126822982,
+    "max_ms": 0.4204590222798288,
+    "policy_only_hz": 22114.093259269204,
+    "control_loop_hz": 364.4206908683487
+  },
+  "onnx_runtime": {
+    "calls": 10000,
+    "mean_ms": 0.006980941904475913,
+    "p50_ms": 0.006708025466650724,
+    "p99_ms": 0.013666004524566233,
+    "max_ms": 0.08466700091958046,
+    "policy_only_hz": 143247.145397219,
+    "control_loop_hz": 369.5707012952018
+  },
+  "action_max_abs_diff": 2.384185791015625e-06,
+  "action_max_abs_value": 6.842780113220215,
+  "machine": {
+    "cpu": "arm",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "onnxruntime": "1.32.0"
+  },
+  "speedup_mean": 6.4776404674506125,
+  "speedup_p99": 8.973150202591645
+}

@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 16:32 Lane B: latency before/after on a Unitree G1 policy; can pick-up still 0%
+- Trained `runs/v5_drawer_g1_strong` on Jason's Mac (`nist_arena/drawer_g1`, 500 iterations, seed 1, 418.8 s; 64/64 in `rlkit eval`), exported to ONNX, ran `scripts/latency.py`.
+- PyTorch eager 0.0452 ms mean / 0.1226 ms p99 vs ONNX Runtime 0.0070 ms / 0.0137 ms (6.5x mean, 9.0x p99), 10,000 calls each; max action difference 2.4e-06. G1 physics step 2.70 ms, so the control loop goes 364 to 370 Hz (+1.4%); required 50 Hz. New section in `docs/LATENCY.md`, raw data `docs/latency_drawer_g1.json`.
+- Can pick-up (`nist_arena_standin/can_pickup_g1`): round 1 learned to swat the can off the table (early termination rewarded it); fixed in `task.yaml`; round 2 still 0% success at iteration 380 of 500. Details in that folder's README. Nebius was not used (Jason's account has no access to the project).
+- Open: README and site latency numbers are still the tutorial ones (C5).
+
 ## 16:25 Lane A: Unitree G1 picks up a can and holds it at a handover point (scripted): 47/50, 45/50
 - `nist_arena/can_handover_g1/` + `scripts/g1_scripted_handover.py`: braced G1 clamps the can between its wrists, lifts it and holds it at the handover marker. Scripted waypoints + IK, no learning. 50 seeded episodes: 47/50 (seed 42), 45/50 (seed 43); firm squeeze 43 and 40; without the raise step 1/50. Details and limits in the folder's README.
 - Why the Lane B version could not work as laid out: at x = 0.30 m the wrists cannot close around the can, and the 20 cm front brace blocks the elbows. This copy moves the can 10 cm closer and narrows the front brace to 8 cm. **Lane B: retraining PPO on this layout may now succeed.**
