@@ -17,10 +17,11 @@ from renderlink.client import UnityRenderClient, UnityLauncher, tree_bodies
 
 scene = sys.argv[1] if len(sys.argv) > 1 else "mug"
 minutes = float(sys.argv[2]) if len(sys.argv) > 2 else 10.0
-spec = ROOT / {"mug": "nist_arena/cup_handover_g1/task.yaml", "can": "nist_arena/can_handover_g1/task.yaml"}[scene]
+spec = ROOT / {"mug": "nist_arena/cup_handover_g1/task.yaml", "can": "nist_arena/can_handover_g1/task.yaml"}.get(scene, f"nist_arena/cup_handover_g1_{scene}/task.yaml")
 task = make_task("spec", spec=str(spec)); be = MujocoCpuBackend(nthread=1)
 env = KinemaVecEnv(task, be, 1, seed=42, stagger=False); env.reset(); m = be.model
-eye, tgt = np.array([0.95, -0.85, 1.30]), np.array([0.12, 0.0, 0.86])
+import os
+eye = np.array([float(v) for v in os.environ.get("HB_EYE", "-0.55,-1.75,1.75").split(",")]); tgt = np.array([0.75, 0.15, 1.0])
 f = (tgt - eye) / np.linalg.norm(tgt - eye); x = np.cross(f, [0, 0, 1]); x /= np.linalg.norm(x); y = np.cross(x, f)
 q = np.zeros(4); mujoco.mju_mat2Quat(q, np.stack([x, y, -f], axis=1).flatten())
 free = [j for j in range(m.njnt) if m.jnt_type[j] == 0]

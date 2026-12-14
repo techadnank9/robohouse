@@ -1,0 +1,44 @@
+# hbench-built stand-in, hand-written (not exported from Unity, not the official arena).
+# Braced Unitree G1 (no hands) clamps a mug between both wrists, lifts it off the table and holds it at a
+# handover point (yellow marker, where a person's hand would be). No person or camera is simulated.
+kinema_task: 1
+name: "standin_cup_handover_g1_cafe"
+robot: "g1"
+props: .
+control_dt: 0.02
+episode_seconds: 8
+action: {kind: position_offset, actuators: ["left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"], scale: 0.8, key: "stand"}
+reset: {key: "stand", joint_noise: 0.05}
+spawn:
+  - {body: "props/cup", center: [0.20, 0, 0.781], half_extents: [0.02, 0.02, 0]}
+goals:
+  - {name: "handover", center: [0.24, 0, 0.90], half_extents: [0, 0, 0], marker: 0.02, marker_rgba: [1, 0.75, 0.1, 1]}
+quantities:
+  give: {distance: ["body:props/cup", "goal:handover"]}
+  reach_l: {distance: ["body:left_wrist_yaw_link@0.1,0,0", "body:props/cup"]}
+  reach_r: {distance: ["body:right_wrist_yaw_link@0.1,0,0", "body:props/cup"]}
+  touch_l: {contact: ["subtree:left_wrist_yaw_link", "subtree:props/cup"]}
+  touch_r: {contact: ["subtree:right_wrist_yaw_link", "subtree:props/cup"]}
+  lift: {height: "body:props/cup"}
+  base_height: {height: "body:pelvis"}
+observations:
+  - joint_pos
+  - joint_vel
+  - last_action
+  - {rel: ["body:props/cup", "body:left_wrist_yaw_link@0.1,0,0"]}
+  - {rel: ["body:props/cup", "body:right_wrist_yaw_link@0.1,0,0"]}
+  - {pos: "body:props/cup"}
+  - {rel: ["goal:handover", "body:props/cup"]}
+rewards:
+  - {expr: "1 - tanh(8 * reach_l)", weight: 1}
+  - {expr: "1 - tanh(8 * reach_r)", weight: 1}
+  - {expr: "touch_l * touch_r", weight: 1}
+  - {potential: "tanh(10 * max(lift - 0.781, 0))", weight: 20, gamma: 0.98}
+  - {potential: "1 - tanh(5 * give)", weight: 20, gamma: 0.98}
+  - {success: 10}
+  - {action_rate: 0.05}
+  - {joint_vel: 0.0005}
+  - {expr: "base_height < 0.6", weight: -50}
+success: {when: "give < 0.04 and touch_l and touch_r", hold_steps: 10, terminate: true}
+terminate:
+  - {below: "body:props/cup", z: 0.6}
