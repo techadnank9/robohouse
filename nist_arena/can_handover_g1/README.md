@@ -17,7 +17,20 @@ Controller: `scripts/g1_scripted_handover.py`. Waypoints for both wrists, turned
 actions by damped least-squares IK. It clamps with the wrist links' collision boxes, 4 cm above the can's
 centre; the hand shells in the model are visual only and do not collide.
 
-## Results (50 seeded episodes each, MuJoCo CPU, Apple M4)
+## Results through hbench (50 seeded trials each, base seed 42, `--adapter kinema`)
+
+| Controller | Passed | `hbench verify` | Paired exact McNemar vs default |
+|---|---|---|---|
+| Default (gentle squeeze), `suites/g1_can_handover.yaml` | **46/50** (92%, 95% CI 81 to 97%) | 50/50 reproduced | |
+| Firm squeeze, `suites/g1_can_handover_firm_squeeze.yaml` | 42/50 (84%) | 50/50 reproduced | p = 0.39 (not distinguishable) |
+| No raise step, `suites/g1_can_handover_no_raise.yaml` | 0/50 | 50/50 reproduced | p = 2.8e-14 |
+
+Runs, scorecards and comparisons are committed in `examples/g1_can_handover/`. The run command is in the first
+lines of each suite file. The controller the shim uses is `examples/kinema_shim/g1_can_controller.py`, selected
+with `--adapter-arg script=g1_can_handover`; it is the same logic as the standalone script below, one episode
+at a time. hbench draws its own per-trial seeds, so these counts differ slightly from the standalone ones.
+
+## Standalone script results (50 seeded episodes each, MuJoCo CPU, Apple M4)
 
 | Controller | Seed 42 | Seed 43 |
 |---|---|---|
@@ -39,8 +52,8 @@ cd third_party/kinema/kinema-modules      # needs: python -m taskdef robots fetc
 renderer (not Unity). The yellow ball is the handover point; the episode ends the moment the hold is achieved.
 
 Limits:
-- **Not run through `hbench`** (its Kinema adapter loads trained policies, not scripts): no state hashes, no
-  `verify` badge, no paired test. Counts are the script's own, using the task's termination rule.
+- The standalone script's counts are its own (it reads success from the task's termination rule); the hbench
+  runs above are the ones with state hashes, a verify badge and a paired test.
 - The squeeze strength was first tried on seed 3 and the gentle setting was then seen to do better on seed 42
   itself, so the default's 47/50 is mildly optimistic; seed 43 was not used for any choice.
 - It is a wrist clamp, not a hand grasp, and there is no release: "handover" means holding the can at a fixed

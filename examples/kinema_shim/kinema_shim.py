@@ -31,7 +31,8 @@ def sha256(path):
 
 
 class Shim:
-    def __init__(self, task_spec, run_dir):
+    def __init__(self, task_spec, run_dir, script=None, script_mode='full'):
+        self.default_script, self.default_script_mode = script, script_mode
         import mujoco
         import numpy as np
         import torch
@@ -75,8 +76,20 @@ class Shim:
         self.policies[key] = net, norm, meta
         return self.policies[key]
 
+    def scripted_meta(self, meta, script, script_mode):
+        if script != 'g1_can_handover':
+            raise ValueError(f'unknown script {script!r}; supported: g1_can_handover')
+        meta = dict(meta, controller=f'scripted_g1_can_handover_{script_mode}',
+                    controller_checksum=sha256(Path(__file__).with_name('g1_can_controller.py')),
+                    policy_checkpoint_path=None, policy_checkpoint_sha256=None)
+        meta.pop('policy_fallback_reason', None)
+        return meta
+
     def hello(self):
-        return dict(self.policy(resolve(self.default_spec), self.default_run)[2], type='hello')
+        meta = self.policy(resolve(self.default_spec), self.default_run)[2]
+        if self.default_script:
+            meta = self.scripted_meta(meta, self.default_script, self.default_script_mode)
+        return dict(meta, type='hello')
 
     def run_trial(self, request):
         from taskdef.tasks.registry import make_task
@@ -92,6 +105,11 @@ class Shim:
         # Missing run_dir means zero actions, even if hello described a default run.
         net, norm, meta = self.policy(spec, params.get('run_dir'))
         task = make_task('spec', spec=str(spec))
+        # params.script selects a hand-written controller instead of a trained policy (no learning).
+        script = params.get('script', self.default_script)
+        if script is not None:
+            script_mode = params.get('script_mode', self.default_script_mode)
+            meta = self.scripted_meta(meta, script, script_mode)
 
         class SingleEpisodeEnv(KinemaVecEnv):
             """Preserve terminal physics and success latches instead of auto-resetting."""
@@ -123,13 +141,19 @@ class Shim:
                 yaw = math.atan2(2 * (w*z + x*y), 1 - 2 * (y*y + z*z))
                 return [round(t, 8), *xyz, yaw]
 
+            scripted = None
+            if script is not None:
+                from g1_can_controller import G1CanHandover
+                scripted = G1CanHandover(self.mujoco, backend.model, script_mode)
             trace = [pose(0)]
             policy_times, step_times = [], []
             success, reason, elapsed = False, 'timeout', 0.0
             with torch.inference_mode():
                 for step in range(limit):
                     start = time.perf_counter()
-                    if net is None:
+                    if scripted is not None:
+                        action = torch.from_numpy(scripted.act(backend.data(0), task.goals['handover'][0].cpu().numpy()))[None]
+                    elif net is None:
                         action = torch.zeros((1, task.action_spec.size))
                     else:
                         state = norm(obs['state'])
@@ -176,6 +200,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--task-spec', default=str(DEFAULT_SPEC))
     parser.add_argument('--run-dir', default='runs/reach')
+    parser.add_argument('--script', default=None, help='hand-written controller instead of a policy: g1_can_handover')
+    parser.add_argument('--script-mode', default='full')
     args = parser.parse_args()
     # Kinema resolves run config/robot assets relative to its checkout.
     # One scene cache per process (parallel workers composing the same scene into a shared cache race on the
@@ -193,7 +219,7 @@ def main():
     os.chdir(KINEMA)
     protocol_out = sys.stdout
     with redirect_stdout(sys.stderr):
-        shim = Shim(args.task_spec, args.run_dir)
+        shim = Shim(args.task_spec, args.run_dir, args.script, args.script_mode)
     for line in sys.stdin:
         try:
             request = json.loads(line)

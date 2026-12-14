@@ -1,0 +1,21 @@
+{
+  "run_id": "g1_can_handover_firm_squeeze-kinema-scripted_g1_can_handover_firm_squeeze-20261213-163213",
+  "checked": 50,
+  "reproduced": 50,
+  "drifted": [],
+  "crashed_in_run": 0,
+  "badge": "reproduced",
+  "checked_at": "2026-12-14T00:34:32+00:00",
+  "fields": [
+    "success",
+    "failure_reason",
+    "state_hash",
+    "sim_time_s",
+    "falls"
+  ],
+  "platform": {
+    "os": "Darwin 25.6.0",
+    "cpu": "Apple M4"
+  },
+  "same_machine_as_run": true
+}

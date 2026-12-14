@@ -2,6 +2,11 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 16:40 Lane A: G1 can handover now runs through hbench (46/50, verified)
+- The Kinema shim and adapter take a scripted controller: `--adapter-arg script=g1_can_handover --adapter-arg script_mode=full|firm_squeeze|no_raise` (controller in `examples/kinema_shim/g1_can_controller.py`). Policies and existing suites are unaffected; 94 tests pass.
+- Suites `suites/g1_can_handover*.yaml`, runs in `examples/g1_can_handover/`: default 46/50, firm squeeze 42/50, no raise 0/50; verify 50/50 reproduced on each; default vs no raise paired McNemar p = 2.8e-14, default vs firm p = 0.39.
+- Open: scripted, not learned; no person, no release; torso braced.
+
 ## 16:25 Lane B: latency before/after on a Unitree G1 policy; can pick-up still 0%
 - Trained `runs/v5_drawer_g1_strong` on Jason's Mac (`nist_arena/drawer_g1`, 500 iterations, seed 1, 418.8 s; 64/64 in `rlkit eval`), exported to ONNX, ran `scripts/latency.py`.
 - PyTorch eager 0.0452 ms mean / 0.1226 ms p99 vs ONNX Runtime 0.0070 ms / 0.0137 ms (6.5x mean, 9.0x p99), 10,000 calls each; max action difference 2.4e-06. G1 physics step 2.70 ms, so the control loop goes 364 to 370 Hz (+1.4%); required 50 Hz. New section in `docs/LATENCY.md`, raw data `docs/latency_drawer_g1.json`.
