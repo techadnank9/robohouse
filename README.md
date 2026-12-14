@@ -9,6 +9,14 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 
 **Live GPU training stats:** [docs/training/STATUS.md](docs/training/STATUS.md), updated every 10 minutes from the Nebius H200.
 
+## The G1 hands a bottle to a person and lets go
+
+![G1 places a bottle on a seated person's open palm, Unity](docs/media/unity_real_bottle.jpg)
+
+`nist_arena/bottle_handover_g1`: the braced G1 picks up a bottle, sets it on an open palm and releases it.
+**37/50** through hbench, **50/50 reproduced** (on the author's machine and again on a second Mac). Rendered in a
+furnished Unity room (Poly Haven CC0, Microsoft Rocketbox avatar MIT); see `unity_real_scene/`.
+
 ## Live in Unity: Unitree G1 picks up a mug and hands it over
 
 ![G1 mug handover rendered live in Unity (URP)](docs/media/unity_live_mug_1.png)
