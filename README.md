@@ -9,6 +9,14 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 
 **Live GPU training stats:** [docs/training/STATUS.md](docs/training/STATUS.md), updated every 10 minutes from the Nebius H200.
 
+## The G1 hands a can over with its fingers (Dex3 hands)
+
+![G1 with Dex3 hands hands a can to a seated person](docs/media/unity_real_dex3.jpg)
+
+One-hand side grasp with the thumb opposing two fingers, upright carry, present, and release once the person's
+palm takes the weight: **50/50** (Wilson 95% CI 92.9–100%), fingers-open ablation **0/50**, **100/100 reproduced**.
+`nist_arena/can_hand_g1_dex3`, `docs/G1_DEX3_HANDOVER.md`; video `unity_real_scene/g1_dex3_can_handover_room.mp4`.
+
 ## Learned policy: the G1 picks up the can from a neural network
 
 ![learned policy gripping the can](docs/media/unity_bc_policy_live.png)
