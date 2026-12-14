@@ -2,6 +2,25 @@
 
 Status as of Dec 13 2026, ~1:30 PM PST. Agents: also read AGENTS.md (rules), TASKS.md (pending work) and docs/WORKLOG.md (recent changes). Submission deadline 6:00 PM, live demo right after.
 
+## Dex3 one-hand can handover (Dec 13, working tree only)
+- `nist_arena/can_hand_g1_dex3/` + `examples/kinema_shim/g1_dex3_handover.py`: right-hand side grasp with real colliding thumb/index/middle fingers, upright carry, supported release and initial retraction. Left arm relaxed; existing brace retained.
+- Full **50/50** (Wilson 95% **92.9–100%**) vs open fingers **0/50** (**0–7.1%**); **100/100 fully reproduced**. Runs `examples/g1_dex3_can_handover/`; renders/commands/limits `docs/G1_DEX3_HANDOVER.md`.
+- Live: `scripts/unity_live.py dex3`; successful episode observed. Optional room trajectory `.codex-logs/dex3/room_export/traj_dex3.json` (finger meshes + receiver track); dressed-room video not rendered. Braced exact-state scripted simulation, not hardware or a human receiver model. No commit/push.
+
+## Dressed can render (Dec 13, working tree only)
+- `unity_real_scene/g1_can_handover_real_scene.mp4` and `still_can.jpg`: successful seed-42 can clamp handover in Kaushik's dressed room, generic red/white/silver can with no branding.
+- README includes rebuild commands; `.codex-logs/real_scene_report.md` records export, visual checks and test limitations. No release; avatar is render-only. No commit/push per user request.
+
+## Can BC + DAgger export (Dec 13, working tree only)
+- Selected neural policy: **31/50 (62%) closed-loop successes on fresh seeds 50000–50049**, original `nist_arena/can_handover_g1/task.yaml`. Above the 50% export milestone; below the 70% target. No hardware or GPU result claimed.
+- Native rlkit checkpoint: `.codex-logs/bc/can/export/ckpt/final.pt`; H200 command: `.codex-logs/bc/can/finetune_h200.sh`; full evidence and mug-v3–v6 reconstruction: `.codex-logs/bc_report.md`.
+- DAgger plus anticipatory plateau targets resolves some hidden expert-timer stalls. Native `--init-from` smoke passed; exported and loaded actors match exactly on 512 observations. Next: H200 PPO and fresh-seed CPU/Warp evaluation. No commit/push; excluded scene/learn directories untouched.
+
+## Cup PPO experiment (Dec 13, working tree only)
+- `nist_arena/cup_handover_g1_learn/` preserves mug physics, resets and the original success predicate; dense reach/contact/lift/carry shaping replaces oversized potential terms.
+- Short CPU PPO improves reach/return, but learned pickup/hold is still unproven (0/16 on fixed-seed evaluation). Do not describe the new policy as a successful handover controller.
+- Evidence, limitations and exact next GPU command: `.codex-logs/policy_report.md`; checkpoints and diagnostic trials: `.codex-logs/policy_runs/`. No commits/pushes per user request. Separate BC work is tracked as B7 in TASKS.md.
+
 ## What it is
 `hbench`: one command runs a humanoid through seeded NIST-style tasks and writes a scorecard anyone can rerun to the same numbers. Pitch: "Humanoid claims are marketing videos. This is a results file you can rerun." We benchmark existing controllers; we do not train anything.
 

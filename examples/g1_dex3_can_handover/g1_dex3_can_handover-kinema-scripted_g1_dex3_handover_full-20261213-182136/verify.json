@@ -1,0 +1,21 @@
+{
+  "run_id": "g1_dex3_can_handover-kinema-scripted_g1_dex3_handover_full-20261213-182136",
+  "checked": 50,
+  "reproduced": 50,
+  "drifted": [],
+  "crashed_in_run": 0,
+  "badge": "reproduced",
+  "checked_at": "2026-12-14T02:28:37+00:00",
+  "fields": [
+    "success",
+    "failure_reason",
+    "state_hash",
+    "sim_time_s",
+    "falls"
+  ],
+  "platform": {
+    "os": "Darwin 27.0.0",
+    "cpu": "Apple M2"
+  },
+  "same_machine_as_run": true
+}

@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanoid benchmark — g1_dex3_can_handover</title><style>
+:root{color-scheme:light}body{background:#f5f4ef;color:#20262a;font:15px Georgia,serif;margin:0}
+main{max-width:1120px;margin:36px auto;padding:36px;background:#fff;border-top:5px solid #243b48}
+h1{font-size:30px;margin-bottom:8px}h2{font-size:21px;margin-top:32px;border-bottom:1px solid #89969d;padding-bottom:8px}
+p{line-height:1.6}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:12px monospace;color:#52606a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th{text-align:left;background:#eef1f2}
+th,td{padding:10px 8px;border-bottom:1px solid #d9dfe1;vertical-align:top}td,code,pre,.number{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge,.tag{display:inline-block;padding:4px 8px;border:1px solid;border-radius:2px;font:12px monospace}
+.green{color:#166334;background:#edf8ef}.red{color:#982a27;background:#fff0ee}.grey{color:#596169;background:#f0f1f2}
+.tag{color:#735113;background:#fff8e6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5f5;padding:16px}
+.scroll{overflow-x:auto}svg{width:100%;height:auto}summary{cursor:pointer;padding:12px 0}footer{border-top:2px solid #243b48;margin-top:36px}a{color:#214e70}
+@media(max-width:700px){main{margin:0;padding:18px}th,td{padding:7px}}@media print{main{margin:0;padding:0}details{display:block}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}</style></head><body><main><p class="eyebrow">HBENCH / laboratory test report</p><h1>Humanoid benchmark — g1_dex3_can_handover</h1><p>Robot: g1 · Controller: scripted_g1_dex3_handover_full · Suite: g1_dex3_can_handover · Run: g1_dex3_can_handover-kinema-scripted_g1_dex3_handover_full-20261213-182136 · Date: 2026-12-14T02:21:36+00:00</p><span class="badge green">50/50 reproduced exactly (n=50)</span><h2>Overall score</h2><p class="number">100.0% [mean Wilson bounds 92.9%, 100.0%] (n=1 measured tasks; n=50 trials; n=1 planned tasks)</p><p>Scores are unweighted means of measured task success rates; unrun tasks are excluded. Aggregate brackets are means of task Wilson bounds, not a confidence interval for the aggregate. Task intervals are Wilson 95% CIs. Times use successful trials only; IQR shows Q1–Q3 (linear interpolation).</p><h2>Task success rates</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 87" role="img" aria-label="Task success rates with Wilson 95% confidence intervals"><text x="0" y="24" font-size="13" font-family="monospace">can_hand_g1_dex3</text><rect x="240" y="10" width="300" height="18" fill="#edf0f1"/><rect x="240" y="10" width="300.0" height="18" fill="#78949e"/><path d="M 518.5949897477044 19 H 540.0 M 518.5949897477044 13 V 25 M 540.0 13 V 25" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="24" font-family="monospace" font-size="12">100.0% [92.9%, 100.0%] (n=50)</text></svg><h2>manipulation</h2><p class="number">100.0% [mean Wilson bounds 92.9%, 100.0%] (n=1 measured tasks; n=50 trials; n=1 planned tasks)</p><div class="scroll"><table><thead><tr><th>Task</th><th>n</th><th>Success rate [95% CI]</th><th>Median time, seconds (IQR)</th><th>Falls/trial</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>can_hand_g1_dex3</td><td>n=50</td><td>100.0% [92.9%, 100.0%] (n=50)</td><td>13.22 (13.18–13.25; n=50)</td><td>0.00 (n=50)</td><td>hbench stand-in (not the official arena)</td><td>provisional</td></tr></tbody></table></div><h2>Failure breakdown</h2><p>No failures (n=50 trials).</p><h2>Latency and throughput</h2><p>Wall-clock timing on the machine in the manifest, measured per control tick. Timing varies run to run and is never compared by verify.</p><table><thead><tr><th>Task</th><th>Policy ms/tick (mean)</th><th>Physics ms/tick</th><th>Control Hz achievable</th><th>Real-time factor</th><th>Trials</th></tr></thead><tbody><tr><td>can_hand_g1_dex3</td><td>0.225 (p99 max 0.502)</td><td>5.527</td><td>174 vs 50.0 required</td><td>3.5×</td><td>n=50</td></tr></tbody></table><p class="number">Run throughput: 0.244 trials/s with 1 worker(s), 50 trials in 205.095 s.</p><details><summary>Per-trial observations (n=50)</summary><div class="scroll"><table><thead><tr><th>Task</th><th>Seed (n=1/trial)</th><th>Success (n=1)</th><th>Reason</th><th>Time, seconds</th><th>State hash</th><th>Video</th></tr></thead><tbody><tr><td>can_hand_g1_dex3</td><td>42000126</td><td>true</td><td>—</td><td>13.30 (n=1)</td><td>0119fb67c594</td><td><a href="videos/can_hand_g1_dex3_000.svg">videos/can_hand_g1_dex3_000.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000127</td><td>true</td><td>—</td><td>13.24 (n=1)</td><td>8bdfe78584f6</td><td><a href="videos/can_hand_g1_dex3_001.svg">videos/can_hand_g1_dex3_001.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000128</td><td>true</td><td>—</td><td>13.16 (n=1)</td><td>dac96b84e852</td><td><a href="videos/can_hand_g1_dex3_002.svg">videos/can_hand_g1_dex3_002.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000129</td><td>true</td><td>—</td><td>13.16 (n=1)</td><td>b69f4325fd2a</td><td><a href="videos/can_hand_g1_dex3_003.svg">videos/can_hand_g1_dex3_003.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000130</td><td>true</td><td>—</td><td>13.24 (n=1)</td><td>b2a398c8a970</td><td><a href="videos/can_hand_g1_dex3_004.svg">videos/can_hand_g1_dex3_004.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000131</td><td>true</td><td>—</td><td>13.14 (n=1)</td><td>2abef4ae7a82</td><td><a href="videos/can_hand_g1_dex3_005.svg">videos/can_hand_g1_dex3_005.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000132</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>6b79a7d2f07b</td><td><a href="videos/can_hand_g1_dex3_006.svg">videos/can_hand_g1_dex3_006.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000133</td><td>true</td><td>—</td><td>13.20 (n=1)</td><td>d7ed61fc009e</td><td><a href="videos/can_hand_g1_dex3_007.svg">videos/can_hand_g1_dex3_007.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000134</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>f9e36f914bf0</td><td><a href="videos/can_hand_g1_dex3_008.svg">videos/can_hand_g1_dex3_008.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000135</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>db67f1fd34dd</td><td><a href="videos/can_hand_g1_dex3_009.svg">videos/can_hand_g1_dex3_009.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000136</td><td>true</td><td>—</td><td>13.14 (n=1)</td><td>404cfc69f824</td><td><a href="videos/can_hand_g1_dex3_010.svg">videos/can_hand_g1_dex3_010.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000137</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>67f5eac8a389</td><td><a href="videos/can_hand_g1_dex3_011.svg">videos/can_hand_g1_dex3_011.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000138</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>4b754f9e609b</td><td><a href="videos/can_hand_g1_dex3_012.svg">videos/can_hand_g1_dex3_012.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000139</td><td>true</td><td>—</td><td>13.18 (n=1)</td><td>d8378f54b911</td><td><a href="videos/can_hand_g1_dex3_013.svg">videos/can_hand_g1_dex3_013.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000140</td><td>true</td><td>—</td><td>13.30 (n=1)</td><td>4c0ceb7c60f0</td><td><a href="videos/can_hand_g1_dex3_014.svg">videos/can_hand_g1_dex3_014.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000141</td><td>true</td><td>—</td><td>13.20 (n=1)</td><td>e4307257a4f7</td><td><a href="videos/can_hand_g1_dex3_015.svg">videos/can_hand_g1_dex3_015.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000142</td><td>true</td><td>—</td><td>13.24 (n=1)</td><td>ff22dec9038a</td><td><a href="videos/can_hand_g1_dex3_016.svg">videos/can_hand_g1_dex3_016.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000143</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>dff379c8d00d</td><td><a href="videos/can_hand_g1_dex3_017.svg">videos/can_hand_g1_dex3_017.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000144</td><td>true</td><td>—</td><td>13.24 (n=1)</td><td>a2020f820b0c</td><td><a href="videos/can_hand_g1_dex3_018.svg">videos/can_hand_g1_dex3_018.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000145</td><td>true</td><td>—</td><td>13.20 (n=1)</td><td>1cf28cb0fac3</td><td><a href="videos/can_hand_g1_dex3_019.svg">videos/can_hand_g1_dex3_019.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000146</td><td>true</td><td>—</td><td>13.16 (n=1)</td><td>5c20ce3c2aa4</td><td><a href="videos/can_hand_g1_dex3_020.svg">videos/can_hand_g1_dex3_020.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000147</td><td>true</td><td>—</td><td>13.18 (n=1)</td><td>fa3afd05b04b</td><td><a href="videos/can_hand_g1_dex3_021.svg">videos/can_hand_g1_dex3_021.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000148</td><td>true</td><td>—</td><td>13.24 (n=1)</td><td>e9bf8b5ad4aa</td><td><a href="videos/can_hand_g1_dex3_022.svg">videos/can_hand_g1_dex3_022.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000149</td><td>true</td><td>—</td><td>13.14 (n=1)</td><td>4bbfe5e668ec</td><td><a href="videos/can_hand_g1_dex3_023.svg">videos/can_hand_g1_dex3_023.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000150</td><td>true</td><td>—</td><td>13.28 (n=1)</td><td>bccd4cabd325</td><td><a href="videos/can_hand_g1_dex3_024.svg">videos/can_hand_g1_dex3_024.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000151</td><td>true</td><td>—</td><td>13.12 (n=1)</td><td>1635ff6c38fb</td><td><a href="videos/can_hand_g1_dex3_025.svg">videos/can_hand_g1_dex3_025.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000152</td><td>true</td><td>—</td><td>13.14 (n=1)</td><td>39d70613ed3d</td><td><a href="videos/can_hand_g1_dex3_026.svg">videos/can_hand_g1_dex3_026.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000153</td><td>true</td><td>—</td><td>13.16 (n=1)</td><td>1315b9d09650</td><td><a href="videos/can_hand_g1_dex3_027.svg">videos/can_hand_g1_dex3_027.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000154</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>202ba31858cf</td><td><a href="videos/can_hand_g1_dex3_028.svg">videos/can_hand_g1_dex3_028.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000155</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>ec775f22ee19</td><td><a href="videos/can_hand_g1_dex3_029.svg">videos/can_hand_g1_dex3_029.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000156</td><td>true</td><td>—</td><td>13.18 (n=1)</td><td>5d2e96c9523b</td><td><a href="videos/can_hand_g1_dex3_030.svg">videos/can_hand_g1_dex3_030.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000157</td><td>true</td><td>—</td><td>13.14 (n=1)</td><td>7fb984dfbd46</td><td><a href="videos/can_hand_g1_dex3_031.svg">videos/can_hand_g1_dex3_031.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000158</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>333012cfef5e</td><td><a href="videos/can_hand_g1_dex3_032.svg">videos/can_hand_g1_dex3_032.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000159</td><td>true</td><td>—</td><td>13.16 (n=1)</td><td>567995a957c0</td><td><a href="videos/can_hand_g1_dex3_033.svg">videos/can_hand_g1_dex3_033.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000160</td><td>true</td><td>—</td><td>13.28 (n=1)</td><td>b9a5fea73433</td><td><a href="videos/can_hand_g1_dex3_034.svg">videos/can_hand_g1_dex3_034.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000161</td><td>true</td><td>—</td><td>13.20 (n=1)</td><td>ec7cd2c03184</td><td><a href="videos/can_hand_g1_dex3_035.svg">videos/can_hand_g1_dex3_035.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000162</td><td>true</td><td>—</td><td>13.24 (n=1)</td><td>c856592de1ee</td><td><a href="videos/can_hand_g1_dex3_036.svg">videos/can_hand_g1_dex3_036.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000163</td><td>true</td><td>—</td><td>13.18 (n=1)</td><td>90fbcdf95975</td><td><a href="videos/can_hand_g1_dex3_037.svg">videos/can_hand_g1_dex3_037.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000164</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>06e7245a0a4e</td><td><a href="videos/can_hand_g1_dex3_038.svg">videos/can_hand_g1_dex3_038.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000165</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>b508bd803014</td><td><a href="videos/can_hand_g1_dex3_039.svg">videos/can_hand_g1_dex3_039.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000166</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>0377d4225327</td><td><a href="videos/can_hand_g1_dex3_040.svg">videos/can_hand_g1_dex3_040.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000167</td><td>true</td><td>—</td><td>13.28 (n=1)</td><td>7770d7ca6067</td><td><a href="videos/can_hand_g1_dex3_041.svg">videos/can_hand_g1_dex3_041.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000168</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>640aee722f26</td><td><a href="videos/can_hand_g1_dex3_042.svg">videos/can_hand_g1_dex3_042.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000169</td><td>true</td><td>—</td><td>13.26 (n=1)</td><td>0bfa07a0a249</td><td><a href="videos/can_hand_g1_dex3_043.svg">videos/can_hand_g1_dex3_043.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000170</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>faa7d6a7b479</td><td><a href="videos/can_hand_g1_dex3_044.svg">videos/can_hand_g1_dex3_044.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000171</td><td>true</td><td>—</td><td>13.24 (n=1)</td><td>85e9b2b68a7e</td><td><a href="videos/can_hand_g1_dex3_045.svg">videos/can_hand_g1_dex3_045.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000172</td><td>true</td><td>—</td><td>13.16 (n=1)</td><td>d446376de2c5</td><td><a href="videos/can_hand_g1_dex3_046.svg">videos/can_hand_g1_dex3_046.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000173</td><td>true</td><td>—</td><td>13.22 (n=1)</td><td>bb9d53175723</td><td><a href="videos/can_hand_g1_dex3_047.svg">videos/can_hand_g1_dex3_047.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000174</td><td>true</td><td>—</td><td>13.18 (n=1)</td><td>5026c0e5e589</td><td><a href="videos/can_hand_g1_dex3_048.svg">videos/can_hand_g1_dex3_048.svg</a></td></tr><tr><td>can_hand_g1_dex3</td><td>42000175</td><td>true</td><td>—</td><td>13.20 (n=1)</td><td>a4715e1aa066</td><td><a href="videos/can_hand_g1_dex3_049.svg">videos/can_hand_g1_dex3_049.svg</a></td></tr></tbody></table></div></details><footer><h2>Regenerate</h2><pre>hbench run --suite suites/g1_dex3_can_handover.yaml --adapter kinema --workers 1 --adapter-arg timeout_s=600 --adapter-arg task_spec=nist_arena/can_hand_g1_dex3/task.yaml --adapter-arg run_dir= --adapter-arg script=g1_dex3_handover --out examples/g1_dex3_can_handover</pre><details><summary>Full manifest JSON</summary><pre>{
+  &quot;run_id&quot;: &quot;g1_dex3_can_handover-kinema-scripted_g1_dex3_handover_full-20261213-182136&quot;,
+  &quot;suite&quot;: {
+    &quot;name&quot;: &quot;g1_dex3_can_handover&quot;,
+    &quot;path&quot;: &quot;suites/g1_dex3_can_handover.yaml&quot;,
+    &quot;sha256&quot;: &quot;073ad9eafd943d8eeaaf76d05cf54ba4921ba6f00a89908ca54512f471372160&quot;,
+    &quot;n_tasks&quot;: 1,
+    &quot;trials_per_task&quot;: 50
+  },
+  &quot;adapter&quot;: {
+    &quot;name&quot;: &quot;kinema&quot;,
+    &quot;sim&quot;: &quot;kinema&quot;,
+    &quot;sim_version&quot;: &quot;3.16.0&quot;,
+    &quot;mujoco_version&quot;: &quot;3.16.0&quot;,
+    &quot;backend&quot;: &quot;mujoco_cpu&quot;,
+    &quot;task_spec_path&quot;: &quot;~/Documents/robohouse-hbench/nist_arena/can_hand_g1_dex3/task.yaml&quot;,
+    &quot;task_spec_sha256&quot;: &quot;b84ddd8be4887425e166a7bb0a32b3862cbcf20874e2e41f77971235fceef7c7&quot;,
+    &quot;policy_checkpoint_path&quot;: null,
+    &quot;policy_checkpoint_sha256&quot;: null,
+    &quot;controller&quot;: &quot;scripted_g1_dex3_handover_full&quot;,
+    &quot;controller_checksum&quot;: &quot;e632362eb68bcd3b13961062c8896e8c628311e1b9003468a1df0ebe8770e063&quot;,
+    &quot;robot&quot;: &quot;g1&quot;,
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;adapter_kwargs&quot;: {
+      &quot;cmd&quot;: &quot;~/Documents/robohouse-hbench/third_party/kinema/kinema-modules/.venv-kinema/bin/python ~/Documents/robohouse-hbench/examples/kinema_shim/kinema_shim.py --task-spec nist_arena/can_hand_g1_dex3/task.yaml --run-dir &#x27;&#x27; --script g1_dex3_handover --script-mode full&quot;,
+      &quot;host&quot;: null,
+      &quot;port&quot;: null,
+      &quot;mode&quot;: &quot;trial&quot;,
+      &quot;timeout_s&quot;: 600.0
+    }
+  },
+  &quot;robot&quot;: &quot;g1&quot;,
+  &quot;controller&quot;: &quot;scripted_g1_dex3_handover_full&quot;,
+  &quot;controller_checksum&quot;: &quot;e632362eb68bcd3b13961062c8896e8c628311e1b9003468a1df0ebe8770e063&quot;,
+  &quot;physics&quot;: {
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;solver_iterations&quot;: null,
+    &quot;enhanced_determinism&quot;: null
+  },
+  &quot;seeds&quot;: {
+    &quot;base_seed&quot;: 42,
+    &quot;trials_per_task&quot;: 50,
+    &quot;derivation&quot;: &quot;hbench.types.trial_seed(base_seed, task_index, trial_index)&quot;,
+    &quot;per_task&quot;: {
+      &quot;can_hand_g1_dex3&quot;: [
+        42000126,
+        42000127,
+        42000128,
+        42000129,
+        42000130,
+        42000131,
+        42000132,
+        42000133,
+        42000134,
+        42000135,
+        42000136,
+        42000137,
+        42000138,
+        42000139,
+        42000140,
+        42000141,
+        42000142,
+        42000143,
+        42000144,
+        42000145,
+        42000146,
+        42000147,
+        42000148,
+        42000149,
+        42000150,
+        42000151,
+        42000152,
+        42000153,
+        42000154,
+        42000155,
+        42000156,
+        42000157,
+        42000158,
+        42000159,
+        42000160,
+        42000161,
+        42000162,
+        42000163,
+        42000164,
+        42000165,
+        42000166,
+        42000167,
+        42000168,
+        42000169,
+        42000170,
+        42000171,
+        42000172,
+        42000173,
+        42000174,
+        42000175
+      ]
+    }
+  },
+  &quot;git&quot;: {
+    &quot;commit&quot;: &quot;f4a6084070ec6de8ca4e982fc7ccd8e650cc8fbc&quot;,
+    &quot;dirty&quot;: true
+  },
+  &quot;platform&quot;: {
+    &quot;os&quot;: &quot;Darwin 27.0.0&quot;,
+    &quot;machine&quot;: &quot;arm64&quot;,
+    &quot;cpu&quot;: &quot;Apple M2&quot;,
+    &quot;gpu&quot;: &quot;Apple arm64 integrated&quot;,
+    &quot;python&quot;: &quot;3.12.13&quot;
+  },
+  &quot;packages&quot;: {
+    &quot;hbench&quot;: &quot;0.1.0&quot;,
+    &quot;pyyaml&quot;: &quot;6.0.4&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;,
+    &quot;torch&quot;: &quot;2.15.0&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-14T02:21:36+00:00&quot;,
+  &quot;ended_at&quot;: &quot;2026-12-14T02:25:01+00:00&quot;,
+  &quot;command&quot;: [
+    &quot;hbench&quot;,
+    &quot;run&quot;,
+    &quot;--suite&quot;,
+    &quot;suites/g1_dex3_can_handover.yaml&quot;,
+    &quot;--adapter&quot;,
+    &quot;kinema&quot;,
+    &quot;--workers&quot;,
+    &quot;1&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;timeout_s=600&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;task_spec=nist_arena/can_hand_g1_dex3/task.yaml&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;run_dir=&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;script=g1_dex3_handover&quot;,
+    &quot;--out&quot;,
+    &quot;examples/g1_dex3_can_handover&quot;
+  ],
+  &quot;determinism_note&quot;: &quot;Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.&quot;,
+  &quot;throughput&quot;: {
+    &quot;workers&quot;: 1,
+    &quot;trials&quot;: 50,
+    &quot;wall_s&quot;: 205.095,
+    &quot;trials_per_s&quot;: 0.244
+  }
+}</pre></details></footer></main></body></html>

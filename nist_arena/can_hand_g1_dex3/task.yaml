@@ -1,0 +1,80 @@
+# hbench stand-in. All success thresholds provisional (hbench).
+kinema_task: 1
+name: standin_can_hand_g1_dex3
+robot: g1
+robot_variant: scene_with_hands.xml
+props: .
+control_dt: 0.02
+episode_seconds: 18
+action:
+  kind: position_offset
+  actuators:
+  - right_shoulder_pitch_joint
+  - right_shoulder_roll_joint
+  - right_shoulder_yaw_joint
+  - right_elbow_joint
+  - right_wrist_roll_joint
+  - right_wrist_pitch_joint
+  - right_wrist_yaw_joint
+  - right_hand_thumb_0_joint
+  - right_hand_thumb_1_joint
+  - right_hand_thumb_2_joint
+  - right_hand_index_0_joint
+  - right_hand_index_1_joint
+  - right_hand_middle_0_joint
+  - right_hand_middle_1_joint
+  scale: 3.2
+  key: stand
+reset:
+  key: stand
+  joint_noise: 0.015
+spawn:
+- body: props/can
+  center:
+  - 0.32
+  - -0.2
+  - 0.811
+  half_extents:
+  - 0.008
+  - 0.008
+  - 0
+goals:
+- name: handover
+  center:
+  - 0.4
+  - -0.2
+  - 1.011
+  half_extents:
+  - 0
+  - 0
+  - 0
+  marker: 0.01
+quantities:
+  on_hand:
+    contact:
+    - geom:props/hand_palm
+    - geom:props/can_geom
+  touch_robot:
+    contact:
+    - subtree:pelvis
+    - geom:props/can_geom
+  upright:
+    upright: body:props/can
+  give:
+    distance:
+    - body:props/can
+    - goal:handover
+observations:
+- joint_pos
+- joint_vel
+- last_action
+- pos: body:props/can
+rewards:
+- success: 10
+success:
+  when: on_hand and not touch_robot and upright > 0.97 and give < 0.04
+  hold_steps: 25
+  terminate: true
+terminate:
+- below: body:props/can
+  z: 0.6

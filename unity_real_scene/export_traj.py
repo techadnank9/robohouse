@@ -1,6 +1,7 @@
 import sys, os, json, numpy as np, torch, mujoco
 sys.path.insert(0, sys.argv[2])
 from g1_can_controller import G1CanHandover
+from g1_dex3_handover import G1Dex3Handover
 from taskdef.tasks.registry import make_task
 from warpsim.backends.mujoco_cpu import MujocoCpuBackend
 from warpsim.vecenv import KinemaVecEnv
@@ -43,13 +44,22 @@ def record_step(action):
     global success
     original_post_step(action)
     snap(data)
+    if MODE == "dex3":
+        hand = m.body("props/hand").id
+        d = be.data(0); p = d.xpos[hand]
+        receiver_data.append([float(p[0]), float(p[2]), float(p[1])] + uq(d.xmat[hand].reshape(3, 3)))
     success = bool(task.episode_metrics(torch.tensor([0]))["success"][0])
 task.post_step = record_step
 for ep in range(20):
-    ctl = G1CanHandover(mujoco, m, MODE); data = []; ok = False; success = False
+    ctl = G1Dex3Handover(mujoco, m) if MODE == "dex3" else G1CanHandover(mujoco, m, MODE)
+    data = []; receiver_data = []; ok = False; success = False
     goal = task.goals["handover"][0].cpu().numpy()
     snap(data)
-    for t in range(400):
+    if MODE == "dex3":
+        hand = m.body("props/hand").id
+        d = be.data(0); p = d.xpos[hand]
+        receiver_data.append([float(p[0]), float(p[2]), float(p[1])] + uq(d.xmat[hand].reshape(3, 3)))
+    for t in range(task.max_episode_steps):
         _, _, term, trunc, info = env.step(torch.from_numpy(ctl.act(be.data(0), goal))[None])
         if bool(term[0]) or bool(trunc[0]):
             ok = bool(term[0]) and success and not bool(info["nan"][0])
@@ -67,9 +77,11 @@ if kind == "can":
         raise ValueError("Expected a cylinder for props/can_geom")
     shape = dict(object_radius=float(m.geom_size[g][0]), object_height=float(2 * m.geom_size[g][1]))
 palm = []
+if MODE == "dex3":
+    palm = [float(goal[0]), float(goal[2] - .061), float(goal[1])]
 if MODE == "to_palm":
     g = m.geom("props/palm_geom").id; pp = m.geom_pos[g]; palm = [float(pp[0]), float(pp[2] + m.geom_size[g][2]), float(pp[1])]
 json.dump(dict(nframes=n, nbodies=len(ids), names=[m.body(b).name for b in ids], geoms=geoms, data=[round(x, 5) for x in data],
                goal=[float(goal[0]), float(goal[2]), float(goal[1])], palm=palm, kind=kind, episode=ep, seed=42, success=success, terminated=bool(term[0]), truncated=bool(trunc[0]),
-               object_body=OBJ, control_dt=float(task.ctrl_dt), controller="g1_can_controller:" + MODE, **shape), open(out + "/" + NAME + ".json", "w"))
+               object_body=OBJ, control_dt=float(task.ctrl_dt), controller=("g1_dex3_handover:full" if MODE == "dex3" else "g1_can_controller:" + MODE), receiving_hand_poses=(receiver_data if MODE == "dex3" else []), **shape), open(out + "/" + NAME + ".json", "w"))
 print("frames", n, "bodies", len(ids), "geoms", len(geoms))

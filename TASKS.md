@@ -43,6 +43,8 @@ Lane B writes trained policies to `third_party/kinema/kinema-modules/runs/<task>
 
 ## Lane A: Kaushik (Unity + NIST arena)
 
+- [x] **A8. Dressed can handover render** (Codex scene, Dec 13, working tree only): successful can trajectory, generic red/white/silver can in Kaushik's room, 1080p video/still and close inspection; README + `.codex-logs/real_scene_report.md`. No commit/push; policy files excluded. Clamp only, no release.
+
 - [x] **A1. Unity 6000.3+ Editor with URP** installed and licensed (Unity Hub). _by 2:15_ Done 1:50: Editor 6000.7.0f1, URP 17.7.0, macOS M4.
 - [ ] **A2. Get the NIST arena scene** from the Ultimate Bots team (door, lever latch, cabinets, drawers). Ask too whether they have trained policies or reference success criteria. _by 2:15_
 - [x] **A3. Add the Kinema Unity packages** to the project as `file:` dependencies: `01_unity_scene_to_mjcf/unity` (exporter), plus `06_unity_render_server/unity` if doing A6. Sources are in the Kinema zip (organizer Track 3 doc, "Files" section).
@@ -54,6 +56,12 @@ Lane B writes trained policies to `third_party/kinema/kinema-modules/runs/<task>
 Fallback if the official arena doesn't arrive by 2:30: build a minimal drawer + lever scene yourself (box + ConfigurableJoint slide, box + HingeJoint), export it the same way, and mark it in `nist_arena/README.md` as "hbench-built stand-in, not the official arena".
 
 ## Lane B: policies + latency (owner: Adnan + agents)
+
+- [x] **B8. Dex3 natural one-hand can handover** (Codex, Dec 13, uncommitted): new colliding-hand task, pose IK/finger controller, inspected renders, full 50/50 vs open fingers 0/50, 100/100 fully reproduced. Unity live successful episode; optional room trajectory exported. Docs `docs/G1_DEX3_HANDOVER.md`. Braced scripted sim; no commit/push; excluded paths untouched.
+
+- [ ] **B7. Can behavioral cloning + DAgger + PPO initialization** (Codex BC, Dec 13): exported native neural policy, 31/50 (62%) on fresh seeds; 70% target remains open. Checkpoint `.codex-logs/bc/can/export/ckpt/final.pt`; exact H200 command and evidence in `.codex-logs/bc_report.md`. No commit/push; B6 and scene files untouched.
+
+- [ ] **B6. Cup PPO diagnosis + learn variant** (Codex, claimed Dec 13): diagnosis/variant/matched CPU evidence completed in working tree; learned reaching but pickup still open (0/16). Report `.codex-logs/policy_report.md`. User requests no commit/push.
 
 Setup: the Kinema venv at `third_party/kinema/kinema-modules/.venv-kinema` (see `docs/KINEMA.md`). If your machine lacks it, recreate it with the install order in the Kinema README (Python 3.12, `mujoco==3.16.0`).
 

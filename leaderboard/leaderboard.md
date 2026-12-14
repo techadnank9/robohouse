@@ -10,6 +10,41 @@ Scores are unweighted means of measured task success rates; unrun tasks are excl
 | 2 | baseline / mock-humanoid | 81.0% | 100/100 reproduced exactly (n=100) | hbench-mock / mock | not recorded / not recorded | 100 | 2026-12-13T19:57:27+00:00 | not assessed | 70.0% [39.7%, 89.2%] (n=10) provisional | 70.0% [39.7%, 89.2%] (n=10) provisional | 90.0% [59.6%, 98.2%] (n=10) provisional | 100.0% [72.2%, 100.0%] (n=10) provisional | 100.0% [72.2%, 100.0%] (n=10) provisional | 80.0% [49.0%, 94.3%] (n=10) provisional | 60.0% [31.3%, 83.2%] (n=10) provisional | 40.0% [16.8%, 68.7%] (n=10) provisional | 100.0% [72.2%, 100.0%] (n=10) provisional | 100.0% [72.2%, 100.0%] (n=10) provisional | [scorecard](../examples/mock/baseline-mock-baseline-20261213-115727/scorecard.html) |
 
 
+## g1_can_handover
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | can_handover_g1 | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | scripted_g1_can_handover_full / g1 | 92.0% | 50/50 reproduced exactly (n=50) | kinema / kinema | not recorded / not recorded | 50 | 2026-12-14T00:31:58+00:00 | not assessed (single run) | 92.0% [81.2%, 96.8%] (n=50) provisional | [scorecard](../examples/g1_can_handover/g1_can_handover-kinema-scripted_g1_can_handover_full-20261213-163158/scorecard.html) |
+
+
+## g1_can_handover_firm_squeeze
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | can_handover_g1 | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | scripted_g1_can_handover_firm_squeeze / g1 | 84.0% | 50/50 reproduced exactly (n=50) | kinema / kinema | not recorded / not recorded | 50 | 2026-12-14T00:32:13+00:00 | not assessed (single run) | 84.0% [71.5%, 91.7%] (n=50) provisional | [scorecard](../examples/g1_can_handover/g1_can_handover_firm_squeeze-kinema-scripted_g1_can_handover_firm_squeeze-20261213-163213/scorecard.html) |
+
+
+## g1_can_handover_no_raise
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | can_handover_g1 | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | scripted_g1_can_handover_no_raise / g1 | 0.0% | 50/50 reproduced exactly (n=50) | kinema / kinema | not recorded / not recorded | 50 | 2026-12-14T00:32:29+00:00 | not assessed (single run) | 0.0% [0.0%, 7.1%] (n=50) provisional | [scorecard](../examples/g1_can_handover/g1_can_handover_no_raise-kinema-scripted_g1_can_handover_no_raise-20261213-163229/scorecard.html) |
+
+
+## g1_handover
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | drink_handover | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | scripted_handover_ik / unitree_g1 29-dof + hands (MuJoCo) | 100.0% | 5/5 reproduced exactly (n=5) | mujoco (G1 with hands, base held) / g1_handover | not recorded / not recorded | 5 | 2026-12-14T00:06:59+00:00 | not assessed (single run) | 100.0% [56.6%, 100.0%] (n=5) provisional | [scorecard](../examples/g1_handover/g1_handover-g1_handover-scripted_handover_ik-20261213-160659/scorecard.html) |
+
+
+## g1_real
+
+| Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | step_in_place | walk_forward | walk_slow | Run scorecard |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | real_walk_0.3 / unitree_g1 12-dof (MuJoCo) | 100.0% | 15/15 reproduced exactly (n=15) | mujoco (g1_real sim backend) / g1_real | not recorded / not recorded | 15 | 2026-12-13T23:50:12+00:00 | not assessed (single run) | 100.0% [56.6%, 100.0%] (n=5) provisional | 100.0% [56.6%, 100.0%] (n=5) provisional | 100.0% [56.6%, 100.0%] (n=5) provisional | [scorecard](../examples/g1_real/g1_real-g1_real-real_walk_0.3-20261213-155012/scorecard.html) |
+
+
 ## g1_walk
 
 | Rank | Controller / robot | Overall score | Verify | Sim / adapter | Model / build hash | n trials | Date | rank-stable? | curb_step | ramp_traverse | step_field | walk_flat | walk_push | Run scorecard |

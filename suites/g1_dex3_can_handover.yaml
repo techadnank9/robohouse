@@ -1,0 +1,21 @@
+suite: g1_dex3_can_handover
+trials_per_task: 50
+base_seed: 42
+robot: unitree_g1_dex3
+controller: scripted_g1_dex3_handover_full
+fixed_dt: 0.02
+tasks:
+- id: can_hand_g1_dex3
+  category: manipulation
+  scene: can_hand_g1_dex3
+  timeout_s: 18
+  success: kinema_success
+  source: hbench stand-in (not the official arena)
+  provisional: true
+  description: Right Dex3 side grasp, upright chest-height carry, supported release;
+    upright can on palm with no robot contact held 25 steps.
+  params:
+    task_spec: nist_arena/can_hand_g1_dex3/task.yaml
+    script: g1_dex3_handover
+    script_mode: full
+    threshold_source: provisional (hbench)

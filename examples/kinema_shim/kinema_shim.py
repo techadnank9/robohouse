@@ -77,10 +77,11 @@ class Shim:
         return self.policies[key]
 
     def scripted_meta(self, meta, script, script_mode):
-        if script != 'g1_can_handover':
-            raise ValueError(f'unknown script {script!r}; supported: g1_can_handover')
-        meta = dict(meta, controller=f'scripted_g1_can_handover_{script_mode}',
-                    controller_checksum=sha256(Path(__file__).with_name('g1_can_controller.py')),
+        files = {'g1_can_handover': 'g1_can_controller.py', 'g1_dex3_handover': 'g1_dex3_handover.py'}
+        if script not in files:
+            raise ValueError(f'unknown script {script!r}; supported: {tuple(files)}')
+        meta = dict(meta, controller=f'scripted_{script}_{script_mode}',
+                    controller_checksum=sha256(Path(__file__).with_name(files[script])),
                     policy_checkpoint_path=None, policy_checkpoint_sha256=None)
         meta.pop('policy_fallback_reason', None)
         return meta
@@ -143,8 +144,12 @@ class Shim:
 
             scripted = None
             if script is not None:
-                from g1_can_controller import G1CanHandover
-                scripted = G1CanHandover(self.mujoco, backend.model, script_mode)
+                if script == 'g1_dex3_handover':
+                    from g1_dex3_handover import G1Dex3Handover
+                    scripted = G1Dex3Handover(self.mujoco, backend.model, script_mode)
+                else:
+                    from g1_can_controller import G1CanHandover
+                    scripted = G1CanHandover(self.mujoco, backend.model, script_mode)
             trace = [pose(0)]
             policy_times, step_times = [], []
             success, reason, elapsed = False, 'timeout', 0.0
@@ -200,7 +205,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--task-spec', default=str(DEFAULT_SPEC))
     parser.add_argument('--run-dir', default='runs/reach')
-    parser.add_argument('--script', default=None, help='hand-written controller instead of a policy: g1_can_handover')
+    parser.add_argument('--script', default=None, help='hand-written controller: g1_can_handover or g1_dex3_handover')
     parser.add_argument('--script-mode', default='full')
     args = parser.parse_args()
     # Kinema resolves run config/robot assets relative to its checkout.

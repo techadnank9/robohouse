@@ -2,6 +2,13 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 2026-12-13 Codex: natural right-hand Dex3 can handover (uncommitted)
+- New `nist_arena/can_hand_g1_dex3/`: real-size 66 × 122 mm can, colliding Dex3 fingers, unchanged torso brace and compliant receiving palm. Right arm pose IK + thumb/index/middle closure, upright chest-height carry, contact-force-gated release and initial retraction; left arm relaxed. No robot-object weld or object pose overrides.
+- Full controller **50/50 (Wilson 95% 92.9–100%)**, no-finger-close **0/50 (0–7.1%)**; both **50/50 fully reproduced**, matched seeds, no transport crashes in final runs. Curated evidence `examples/g1_dex3_can_handover/`. Initial over-parallelized runs with transport timeouts archived in `.codex-logs/dex3/interrupted_parallel_runs/`; complete suites rerun with one worker each.
+- Inspected MuJoCo grasp/carry/present/release renders; `scripts/unity_live.py dex3` completed a successful live Unity episode. Optional `export_traj.py` Dex3 export: 662 frames with finger meshes and receiver track; no new dressed-room movie. Docs `docs/G1_DEX3_HANDOVER.md`, report `.codex-logs/dex3_report.md`.
+- Final project tests: **128 passed, 1 skipped** (`.venv/bin/python -m pytest -q tests`); two successful live Unity episodes; `git diff --check` clean.
+- Limits: braced simulation, exact-state script, narrow jitter, inherited high can friction, cooperating cupped-plate receiver. Success ends during initial retraction, not full return to rest. No hardware or learned-policy claim. No commit/push; forbidden BC/learning paths untouched.
+
 ## 18:04 Lane A (after the freeze): real-size drink can handed to a moving hand, 50/50 and 50/50 held out
 - `nist_arena/can_give_g1/`: 330 ml can (66 x 122 mm, 0.37 kg); a hand (cupped plate on a soft weld to a scripted target) reaches in, takes the can's weight and withdraws 23 cm. Controller mode `give`: shoulder-roll limit (upper arms were jamming on the torso) and wrist-orientation control in the IK.
 - Through hbench, 50 trials each, verify 50/50 on all: seed 42 50/50; held-out seed 43 50/50; no wrist levelling 0/50; no shoulder limit 0/50 (paired p = 1.8e-15 each); no raise step 50/50. Runs in `examples/g1_can_give/`. Earlier suites re-run unchanged (46, 49, 37). 112 tests pass.
