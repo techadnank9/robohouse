@@ -7,6 +7,18 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Through hbench, 50 trials each, verify 50/50 on all: seed 42 50/50; held-out seed 43 50/50; no wrist levelling 0/50; no shoulder limit 0/50 (paired p = 1.8e-15 each); no raise step 50/50. Runs in `examples/g1_can_give/`. Earlier suites re-run unchanged (46, 49, 37). 112 tests pass.
 - Open: hand is a rigid plate on a fixed line, driven by the same script; exact state, +/- 2 cm start jitter; handover height 0.84 m; torso braced.
 
+## 2026-12-13 Codex: can BC/DAgger export (uncommitted)
+- Reconstructed interrupted mug v3–v6 findings, collected can expert/noisy/DAgger trajectories, and trained native rlkit actors. Selected v12 after 20/30 development successes; independent exported-policy evaluation: **31/50 (62%)** on seeds 50000–50049. Meets the 50% export milestone; 70% target remains open.
+- Selected training uses noisy expert and DAgger states plus anticipatory plateau labels to address unobserved teacher dwell timers. No task/physics/success changes, no expert at evaluation. Report: `.codex-logs/bc_report.md`; checkpoint `.codex-logs/bc/can/export/ckpt/final.pt`; H200 recipe `.codex-logs/bc/can/finetune_h200.sh`.
+- Verified export/native init_from exact action equality on 512 states and one native CPU PPO iteration; project tests 112 passed, 1 skipped. Full pytest has the same three pre-existing Unitree SDK import errors. GPU improvement/parity and physical performance remain untested. No commit/push; excluded scene/learn directories untouched.
+
+## 2026-12-13 Codex: dressed red can handover (uncommitted)
+- Built on Kaushik's current mug/bottle renderer; added a generic red cola can with white wave and silver rims/lid matching the .045 m radius, .14 m physics cylinder. Successful seed-42 `can_handover_g1` trajectory, controller `full`; no policy/task physics edits.
+- Exporter now checks the task success metric, captures the terminal pose before auto-reset, and distinguishes can/bottle/mug. Fresh exports for all three pass pose and success checks.
+- Added `unity_real_scene/g1_can_handover_real_scene.mp4` and `still_can.jpg`, updated README rebuild instructions, report `.codex-logs/real_scene_report.md`. Render fixes: material warm-up, receiving pose, cinematic HDR/shadows and can-only light tuning. Assets reused from the external Unity project with 43 manifest checksums verified.
+- Unity batch render: 234 frames at 1920x1080; H.264 playback 25 fps, 9.36 s. Inspected opening, pickup, lift, hold and close-up frames. Project tests before/after: 112 passed, 1 skipped; repo-wide collection retains three pre-existing Unitree SDK import failures. Pull/rebase blocked by existing unstaged changes.
+- Limits: static render-only person, torso brace, wrist clamp only, no release. User requested no commit/push; excluded BC/learning files untouched.
+
 ## 17:47 Lane A (after the freeze): bottle handed to an open palm, 37/50
 - `nist_arena/bottle_handover_g1/`: the G1 carries a bottle to a fixed open palm (a plate standing in for a hand), sets it down and lets go. Controller mode `to_palm`. `suites/g1_bottle_handover.yaml`, run in `examples/g1_bottle_handover/`: 37/50, 13 timeouts, verify 50/50. Can and mug re-run: 46/50 and 49/50. 102 tests pass.
 - `unity_real_scene/`: the same episode rendered with a seated avatar whose hand is under the palm position.

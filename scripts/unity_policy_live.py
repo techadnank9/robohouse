@@ -21,6 +21,9 @@ spec = str(ROOT / os.environ.get("HB_SPEC", "nist_arena/can_handover_g1_learn/ta
 
 
 def fetch():
+    if os.environ.get("HB_LOCAL_RUN"):
+        _, _, net, norm = load_run(os.environ["HB_LOCAL_RUN"], cfg=["spec=" + json.dumps(spec)])
+        return net, norm, "local run " + os.environ["HB_LOCAL_RUN"]
     for f in ("args.json", "ckpt/latest.pt"):
         subprocess.run(["scp", "-q", "-i", KEY, f"{VM}:{REMOTE}/{f}", str(local / f)], check=False, timeout=120)
     it = "?"
@@ -34,7 +37,7 @@ def fetch():
 
 
 net, norm, info = fetch(); print("loaded", run, info, flush=True)
-_, task, _, _ = load_run(str(local), cfg=["spec=" + json.dumps(spec)])
+_, task, _, _ = load_run(os.environ.get("HB_LOCAL_RUN") or str(local), cfg=["spec=" + json.dumps(spec)])
 be = MujocoCpuBackend(nthread=1); env = KinemaVecEnv(task, be, 1, seed=7, stagger=False); obs = env.reset(); m = be.model
 eye = np.array([float(v) for v in os.environ.get("HB_EYE", "0.95,-0.95,1.35").split(",")]); tgt = np.array([0.18, 0.0, 0.88])
 f = (tgt - eye) / np.linalg.norm(tgt - eye); x = np.cross(f, [0, 0, 1]); x /= np.linalg.norm(x); y = np.cross(x, f)
@@ -53,6 +56,7 @@ try:
             s = be.state(); viewer.render(*task.render_poses(s.xpos, s.xquat))
             if bool(term[0]) or bool(trunc[0]):
                 episodes += 1; succ += int(bool(term[0]) and float(r[0]) > 1.0)
+                
                 print(f"episode {episodes}: {'END' if term[0] else 'timeout'} | checkpoint {info}", flush=True)
                 if episodes % int(os.environ.get("HB_REFRESH", "3")) == 0:
                     net, norm, info = fetch(); print("refreshed checkpoint:", info, flush=True)

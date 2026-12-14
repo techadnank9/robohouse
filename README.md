@@ -9,6 +9,18 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 
 **Live GPU training stats:** [docs/training/STATUS.md](docs/training/STATUS.md), updated every 10 minutes from the Nebius H200.
 
+## Learned policy: the G1 picks up the can from a neural network
+
+![learned policy gripping the can](docs/media/unity_bc_policy_live.png)
+
+A neural network (no script at run time) succeeds on **31/50 unseen seeds (62%, Wilson 95% CI 48–74%)** on
+`nist_arena/can_handover_g1`: behaviour cloning from the scripted controller with DAgger (the expert relabels the
+learner's own states) and anticipatory targets. Per-trial results: `docs/training/bc_can_unseen_trials.jsonl`; method and
+every failed variant: `docs/training/BC_REPORT.md`. It is now being fine-tuned with PPO on the Nebius H200
+(`scripts/gpu/finetune_can_bc.sh`), with rewards that block the two shortcuts pure PPO found
+(`docs/training/PPO_DIAGNOSIS.md`: knocking the object off the table; tipping the can and pinning it against the body).
+Live stats: [docs/training/STATUS.md](docs/training/STATUS.md).
+
 ## The G1 hands a can to a person
 
 ![G1 holds a red can out to a person, Unity](docs/media/unity_real_can.jpg)
