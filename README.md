@@ -9,6 +9,15 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 
 **Live GPU training stats:** [docs/training/STATUS.md](docs/training/STATUS.md), updated every 10 minutes from the Nebius H200.
 
+## Videos
+
+| Video | What it shows |
+|---|---|
+| [Unity Editor, Play mode](docs/media/videos/unity_editor_handover.mp4) | Screen recording of Unity 6: the G1 hands the can to the seated person |
+| [Dex3 handover, furnished room](unity_real_scene/g1_dex3_can_handover_room.mp4) · [close-up](unity_real_scene/g1_dex3_can_handover_room_close.mp4) | One-hand finger grasp, carry, release on the palm (50/50) |
+| [Kitchen](docs/media/videos/g1_dex3_kitchen.mp4) · [Café](docs/media/videos/g1_dex3_cafe.mp4) · [Office](docs/media/videos/g1_dex3_office.mp4) | The same Dex3 handover in Sand3D-furnished rooms |
+| [Can, clamp](unity_real_scene/g1_can_handover_real_scene.mp4) · [Bottle to palm](unity_real_scene/g1_bottle_handover_real_scene.mp4) · [Mug](unity_real_scene/g1_mug_handover_real_scene.mp4) | Earlier two-wrist handovers in the Unity room |
+
 ## The G1 hands a can over with its fingers (Dex3 hands)
 
 ![G1 with Dex3 hands hands a can to a seated person](docs/media/unity_real_dex3.jpg)
