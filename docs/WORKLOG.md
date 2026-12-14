@@ -2,6 +2,11 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 16:50 Lane A: Unitree G1 picks up a can and holds it at a handover point (scripted): 47/50, 45/50
+- `nist_arena/can_handover_g1/` + `scripts/g1_scripted_handover.py`: braced G1 clamps the can between its wrists, lifts it and holds it at the handover marker. Scripted waypoints + IK, no learning. 50 seeded episodes: 47/50 (seed 42), 45/50 (seed 43); firm squeeze 43 and 40; without the raise step 1/50. Details and limits in the folder's README.
+- Why the Lane B version could not work as laid out: at x = 0.30 m the wrists cannot close around the can, and the 20 cm front brace blocks the elbows. This copy moves the can 10 cm closer and narrows the front brace to 8 cm. **Lane B: retraining PPO on this layout may now succeed.**
+- Not through hbench (scripted controller), so no verify badge. No person, no release, wrist clamp not a hand grasp.
+
 ## 16:35 Lane A: scripted pick-and-place on the Panda gripper task; G1 can handover still 0%
 - `scripts/scripted_pick_place.py` + `examples/pick_place_scripted/`: hand-written waypoint controller on Kinema's built-in `pickplace` task (Panda, block to a raised stand, stand-in for handing an item over). 50 seeded episodes: 39/50 (seed 42), 31/50 (seed 43), repeat identical; weaker variants 17/50 (full squeeze) and 12/50 (no align). No learning; not through hbench.
 - `nist_arena_standin/can_handover_g1`: trained 2 more seeds on Kaushik's Mac (600 iterations, CPU): 0% both. Checked that both wrists can geometrically reach the can at the table, lifted and handover points, so it is a training problem, not an impossible layout.

@@ -88,6 +88,7 @@ hbench-built stand-ins, **not the official NIST arena** (the official scene has 
   station; the robot comes from the simulator, so no robot is visible in the Unity scene itself.
 - **Criteria, version history, training commands and results:** [nist_arena/README.md](nist_arena/README.md).
 - **Unity-rendered video and a Domain Randomizer dataset:** [docs/UNITY_RENDER_AND_DR.md](docs/UNITY_RENDER_AND_DR.md). Kinema's render server drew an 8 s URP video of the G1 opening the drawer, and Domain Randomizer wrote 40 labelled frames of the drawer station (pull bar, front, carcass) with varied opening, light and camera. Recipes and text outputs are committed; the renders are not.
+- **G1 picks up a can and holds it out for handover** (`nist_arena/can_handover_g1/`, hand-written stand-in, scripted controller, not through hbench): 47/50 and 45/50 over two seeds; 1/50 without the raise step. A Panda gripper pick-and-place by script is in `examples/pick_place_scripted/` (39/50, 31/50).
 - **See the G1 do it in Unity:** `policies/standin_drawer_g1/` has the trained drawer policy (ONNX) and the
   steps to build Kinema's standalone viewer, which runs the policy live in a Unity window. The built app is not
   in this repo because it embeds Kinema.

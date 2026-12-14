@@ -1,0 +1,12 @@
+<!-- hbench-built stand-in (hand-written MJCF, not a Unity export, not the official arena): a can on a table in front of a braced Unitree G1 -->
+<mujoco>
+  <worldbody>
+    <geom name="table_geom" type="box" size="0.15 0.25 0.355" pos="0.29 0 0.355" rgba="0.45 0.35 0.25 1"/>
+    <geom name="brace_front_geom" type="box" size="0.008 0.04 0.08" pos="0.094 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <geom name="brace_back_geom" type="box" size="0.008 0.1 0.08" pos="-0.086 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <body name="can" pos="0.20 0 0.781">
+      <freejoint name="can_free"/>
+      <geom name="can_geom" type="cylinder" size="0.045 0.07" mass="0.2" friction="2 0.02 0.001" condim="4" rgba="0.8 0.1 0.1 1"/>
+    </body>
+  </worldbody>
+</mujoco>
