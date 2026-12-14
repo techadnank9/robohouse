@@ -7,3 +7,4 @@ results/*/videos/
 third_party/
 site/
 .venv-g1real/
+nist_arena_rebuilt/

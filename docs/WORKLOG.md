@@ -35,6 +35,11 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.
 - 8 seeds of the pick-up task training on Jason's Mac (CPU), 0% success at iteration 170 of 600. MuJoCo Warp needs CUDA, which this Mac lacks; anyone with a Nebius GPU box can train with `--backend mjwarp --device cuda --envs 4096`.
 
+## 17:00 Unity pipeline reproduced on this Mac (Lane C, no dependency on Lane A's machine)
+- Unity 6000.7.0f1 reinstalled here (after clearing caches), project from `scripts/setup_unity_project.sh` compiles with 0 errors (Kinema scene-to-MJCF, render-server, policy-runtime packages + HBench arena builder).
+- `scripts/unity_build_export.sh`: builds the stand-in scenes and exports drawer, lever_latch, drawer_g1, lever_latch_g1 through Kinema's exporter headless. All four match the committed `nist_arena/` exports exactly (task.yaml and props.xml, ignoring comment headers) and pass `check_arena_export.py`.
+- GPU can-handover training: iteration 110/400, 0% success so far.
+
 ## 16:55 Combined Kaushik's G1 can handover + Nebius into submission (Lane C)
 - Recount: 2,045/2,045 verified real-physics trials, 0 crashes (adds Kaushik's 150 can-handover trials and the g1_real/g1_handover dry runs). SUBMISSION + DEMO updated with the can handover (46/50, p = 2.8e-14 vs no raise) and Nebius results.
 - GPU training switched to Kaushik's fixed layout `nist_arena/can_handover_g1` (original can_pickup layout is geometrically unreachable per his note): MuJoCo Warp, 4,096 envs, 400 iterations, run `can_handover_g1_gpu` on the H200.

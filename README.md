@@ -94,6 +94,8 @@ hbench-built stand-ins, **not the official NIST arena** (the official scene has 
   steps to build Kinema's standalone viewer, which runs the policy live in a Unity window. The built app is not
   in this repo because it embeds Kinema.
 
+**Unity export, reproducible:** `bash scripts/setup_unity_project.sh && bash scripts/unity_build_export.sh` rebuilds the Unity scenes and re-exports them through Kinema headless; on a second machine all four exports matched the committed files exactly.
+
 ## Adapters (one interface, many sims)
 
 | Adapter | What it runs | Status |
