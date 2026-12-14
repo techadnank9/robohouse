@@ -1,0 +1,82 @@
+<!-- hbench stand-in: real-size can, unchanged G1 brace, compliant scripted receiving palm. -->
+<mujoco>
+  <asset>
+    <mesh name="m_blinds_window_2m_closed_a01" file="../../assets/sand3d/blinds_window_2m_closed_a01.stl"/>
+    <mesh name="m_box_corrugated_brown_b10" file="../../assets/sand3d/box_corrugated_brown_b10.stl"/>
+    <mesh name="m_container_jar_glass_red_a02" file="../../assets/sand3d/container_jar_glass_red_a02.stl"/>
+    <mesh name="m_facilitySystem_kitchenette_module_a01" file="../../assets/sand3d/facilitySystem_kitchenette_module_a01.stl"/>
+    <mesh name="m_fixture_cabinet_b01" file="../../assets/sand3d/fixture_cabinet_b01.stl"/>
+    <mesh name="m_fixture_island_a01" file="../../assets/sand3d/fixture_island_a01.stl"/>
+    <mesh name="m_food_beverage_bottledDrink_b01" file="../../assets/sand3d/food_beverage_bottledDrink_b01.stl"/>
+    <mesh name="m_kitchenware_bowl_k01" file="../../assets/sand3d/kitchenware_bowl_k01.stl"/>
+    <mesh name="m_kitchenware_cuttingBoard_f01" file="../../assets/sand3d/kitchenware_cuttingBoard_f01.stl"/>
+    <mesh name="m_kitchenware_pan_b01" file="../../assets/sand3d/kitchenware_pan_b01.stl"/>
+    <mesh name="m_lamp_ceiling_1m_rectangle_a01" file="../../assets/sand3d/lamp_ceiling_1m_rectangle_a01.stl"/>
+    <mesh name="m_refrigerator_d01" file="../../assets/sand3d/refrigerator_d01.stl"/>
+    <mesh name="m_stool_mobile_padded_vinyl_a01" file="../../assets/sand3d/stool_mobile_padded_vinyl_a01.stl"/>
+    <mesh name="m_storage_shelf_basic_a01" file="../../assets/sand3d/storage_shelf_basic_a01.stl"/>
+    <mesh name="m_table_metal_stainless_a03" file="../../assets/sand3d/table_metal_stainless_a03.stl"/>
+    <mesh name="m_washBasin_a01" file="../../assets/sand3d/washBasin_a01.stl"/>
+    <mesh name="m_water_cooler_a01" file="../../assets/sand3d/water_cooler_a01.stl"/>
+  </asset>
+  <worldbody>
+    <geom name="floor_finish" type="box" pos="0.4 0 -0.002" size="4.0 4.0 0.004" quat="1 0 0 0" rgba="0.82 0.80 0.76 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_back" type="box" pos="4.4 0 1.5" size="0.03 4.0 1.5" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_left" type="box" pos="0.4 4.0 1.5" size="4.0 0.03 1.5" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_right_low" type="box" pos="-1.2 -4.0 1.5" size="0.6 0.03 1.5" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_behind" type="box" pos="-3.6 0 1.5" size="0.03 4.0 1.5" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="k_backsplash" type="box" pos="4.390000000000001 0 1.35" size="0.01 1.6 0.25" quat="1 0 0 0" rgba="0.55 0.70 0.75 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="k_window" type="box" pos="0.4 3.97 1.5" size="0.6 0.01 0.45" quat="1 0 0 0" rgba="0.60 0.80 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_leg_l" type="capsule" fromto="0.95 0.10 0.06 0.78 0.10 0.86" size="0.065" rgba="0.18 0.20 0.28 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_leg_r" type="capsule" fromto="0.95 -0.10 0.06 0.78 -0.10 0.86" size="0.065" rgba="0.18 0.20 0.28 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_shoe_l" type="box" pos="0.74 0.10 0.03" size="0.12 0.05 0.03" quat="1 0 0 0" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_shoe_r" type="box" pos="0.74 -0.10 0.03" size="0.12 0.05 0.03" quat="1 0 0 0" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_hips" type="capsule" fromto="0.95 -0.13 0.92 0.78 0.13 0.92" size="0.09" rgba="0.18 0.20 0.28 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_torso" type="capsule" fromto="0.95 0 0.98 0.78 0 1.36" size="0.17" rgba="0.20 0.45 0.70 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_shoulders" type="capsule" fromto="0.95 -0.2 1.40 0.78 0.2 1.40" size="0.07" rgba="0.20 0.45 0.70 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_neck" type="cylinder" pos="0.95 0 1.50" size="0.045 0.05" rgba="0.86 0.68 0.55 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_head" type="sphere" pos="0.95 0 1.63" size="0.105" rgba="0.86 0.68 0.55 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_hair" type="sphere" pos="0.8 0 1.67" size="0.1" rgba="0.15 0.10 0.07 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_arm_l_up" type="capsule" fromto="0.95 0.22 1.40 0.8 0.25 1.12" size="0.045" rgba="0.20 0.45 0.70 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="p_arm_l_lo" type="capsule" fromto="0.8 0.25 1.12 0.76 0.24 0.88" size="0.04" rgba="0.86 0.68 0.55 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_1_facilitySystem_kitchenet" type="mesh" mesh="m_facilitySystem_kitchenette_module_a01" pos="4.047 0.000 0.000" quat="1.00000 0 0 0.00000" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_2_refrigerator_d01" type="mesh" mesh="m_refrigerator_d01" pos="4.270 -2.355 0.004" quat="0.00000 0 0 1.00000" rgba="0.86 0.87 0.90 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_3_fixture_island_a01" type="mesh" mesh="m_fixture_island_a01" pos="1.304 2.076 0.000" quat="1.00000 0 0 0.00000" rgba="0.92 0.90 0.86 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_4_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.049 1.265 0.000" quat="1.00000 0 0 0.00000" rgba="0.20 0.20 0.22 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_5_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.649 1.265 0.000" quat="1.00000 0 0 0.00000" rgba="0.20 0.20 0.22 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_6_kitchenware_pan_b01" type="mesh" mesh="m_kitchenware_pan_b01" pos="1.150 2.187 0.900" quat="1.00000 0 0 0.00000" rgba="0.15 0.15 0.16 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_7_kitchenware_cuttingBoard" type="mesh" mesh="m_kitchenware_cuttingBoard_f01" pos="1.550 2.175 0.899" quat="0.70711 0 0 0.70711" rgba="0.72 0.52 0.30 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_8_kitchenware_bowl_k01" type="mesh" mesh="m_kitchenware_bowl_k01" pos="1.750 1.950 0.900" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_9_food_beverage_bottledDri" type="mesh" mesh="m_food_beverage_bottledDrink_b01" pos="1.850 2.250 0.900" quat="1.00000 0 0 0.00000" rgba="0.15 0.55 0.25 0.9" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_10_container_jar_glass_red_" type="mesh" mesh="m_container_jar_glass_red_a02" pos="1.400 1.872 0.900" quat="1.00000 0 0 0.00000" rgba="0.80 0.20 0.15 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_11_water_cooler_a01" type="mesh" mesh="m_water_cooler_a01" pos="-1.985 3.671 0.000" quat="1.00000 0 0 0.00000" rgba="0.85 0.88 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_12_lamp_ceiling_1m_rectangl" type="mesh" mesh="m_lamp_ceiling_1m_rectangle_a01" pos="0.800 0.000 2.249" quat="1.00000 0 0 0.00000" rgba="0.95 0.93 0.85 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_13_blinds_window_2m_closed_" type="mesh" mesh="m_blinds_window_2m_closed_a01" pos="0.439 3.893 1.250" quat="0.70711 0 0 0.70711" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_14_box_corrugated_brown_b10" type="mesh" mesh="m_box_corrugated_brown_b10" pos="-2.080 -3.600 0.000" quat="1.00000 0 0 0.00000" rgba="0.65 0.48 0.30 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_15_storage_shelf_basic_a01" type="mesh" mesh="m_storage_shelf_basic_a01" pos="-3.840 -3.900 -0.002" quat="0.70711 0 0 0.70711" rgba="0.55 0.40 0.25 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_16_table_metal_stainless_a0" type="mesh" mesh="m_table_metal_stainless_a03" pos="-2.560 1.501 0.795" quat="1.00000 0 0 0.00000" rgba="0.85 0.85 0.86 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_17_kitchenware_pan_b01" type="mesh" mesh="m_kitchenware_pan_b01" pos="-2.880 1.587 0.850" quat="1.00000 0 0 0.00000" rgba="0.15 0.15 0.16 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_18_kitchenware_bowl_k01" type="mesh" mesh="m_kitchenware_bowl_k01" pos="-2.240 1.500 0.850" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_19_fixture_cabinet_b01" type="mesh" mesh="m_fixture_cabinet_b01" pos="4.146 1.746 -0.001" quat="1.00000 0 0 0.00000" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_20_washBasin_a01" type="mesh" mesh="m_washBasin_a01" pos="-3.626 3.890 0.450" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="table_geom" type="box" size="0.15 0.15 0.375" pos="0.38 -0.20 0.375" rgba="0.45 0.35 0.25 1"/>
+    <geom name="brace_front_geom" type="box" size="0.008 0.04 0.08" pos="0.094 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <geom name="brace_back_geom" type="box" size="0.008 0.1 0.08" pos="-0.086 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <body name="can" pos="0.32 -0.20 0.811">
+      <freejoint name="can_free"/>
+      <geom name="can_geom" type="cylinder" size="0.033 0.061" mass="0.37" friction="2 0.02 0.001" condim="4" rgba="0.8 0.05 0.05 1"/>
+    </body>
+    <body name="hand_target" mocap="true" pos="0.62 -0.20 0.95"/>
+    <body name="hand" pos="0.62 -0.20 0.95" gravcomp="1">
+      <freejoint name="hand_free"/>
+      <geom name="hand_palm" type="box" size="0.05 0.045 0.008" pos="0 0 -0.008" mass="0.35" friction="2 0.02 0.001" condim="4" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_l" type="box" size="0.05 0.005 0.012" pos="0 0.05 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_r" type="box" size="0.05 0.005 0.012" pos="0 -0.05 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_f" type="box" size="0.005 0.045 0.012" pos="-0.055 0 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_b" type="box" size="0.005 0.045 0.012" pos="0.055 0 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+    </body>
+  </worldbody>
+  <equality>
+    <weld name="hand_weld" body1="hand_target" body2="hand" solref="0.06 1" solimp="0.9 0.95 0.002"/>
+  </equality>
+</mujoco>
