@@ -13,7 +13,7 @@
 | 1:00 | Step 5: paired table | "Same seeds for both controllers, so we can use a paired test. Strong vs weak on the Unity drawer: 50 out of 50 vs 0 out of 50. On the Unitree G1 arm, 50 vs 38, and the test still separates them, p under 0.001. The Panda lever passes 46 of 50 even for the weak policy, so that task is too easy. And reviewing trials caught a drawer you could open without its handle; we withdrew those results and fixed the scene. That's the benchmark doing its job." |
 | 1:20 | Site: curb curve | "Difficulty curves find the edge: this policy clears curbs below 3.8 centimetres and none above 5.5. And a faster walking command clears curbs better, which only the paired test detects." |
 | 1:35 | Step 6: latency | "Latency before and after: ONNX makes inference 5.5 times faster with identical actions, but physics is 96% of the loop, so we report both honestly. Both clear 50 Hz by 26 times." |
-| 1:50 | Site / close | "1,875 real-physics trials, every one reproduced. Simulation only, thresholds marked provisional. Drop in the official NIST arena export and it runs the same way." |
+| 1:50 | Site / close | "2,045 real-physics trials, every one reproduced, and the same outcomes on a Nebius Linux GPU box. Simulation only, thresholds marked provisional. Drop in the official NIST arena export and it runs the same way." |
 
 Backup if anything breaks live: open the results site and `examples/*/scorecard.html` (committed, offline, no network needed).
 

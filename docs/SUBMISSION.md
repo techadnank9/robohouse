@@ -40,7 +40,9 @@ Humanoid capability is reported as demo videos and single success rates, with no
    - Same on a humanoid: the Unitree G1 drawer policy goes from 0.0452 ms to 0.0070 ms (6.5×), actions matching to 2.4e-06 (`docs/LATENCY.md`).
    - The control loop gains only 1.4% (G1) to 3.9%, because physics is 96 to 98% of each tick. Every policy clears the required 50 Hz by at least 7×.
    - hbench's `--workers 4` runs trials 1.66× faster with identical hashes.
-4. **Reproducibility:** 1,875 real-physics trials across all committed runs, every one reproduced exactly on rerun.
+4. **Unitree G1 picks up a can and holds it out for a handover** (scripted controller run through hbench, braced torso): 46/50; firm squeeze 42/50; without the raise step 0/50 (paired McNemar p = 2.8e-14). All three verified 50/50.
+5. **Reproducibility:** 2,045 real-physics trials across all committed runs, every one reproduced exactly on rerun on this Mac. On a Nebius H200 VM (Linux x86), 595 rerun trials gave 595/595 identical outcomes (568 bit-exact; drift only in final-pose hashes of chaotic tasks).
+6. **GPU (Nebius H200):** Kinema physics on MuJoCo Warp reaches 126,502 env steps/s at 4,096 parallel environments, 12.3x the best CPU figure.
 
 ## Why it matters beyond the demo
 - **Results that can be checked:** any lab can publish a results file (suite, seeds, manifest, hashes) that others rerun and check.

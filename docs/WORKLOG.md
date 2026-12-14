@@ -35,6 +35,10 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.
 - 8 seeds of the pick-up task training on Jason's Mac (CPU), 0% success at iteration 170 of 600. MuJoCo Warp needs CUDA, which this Mac lacks; anyone with a Nebius GPU box can train with `--backend mjwarp --device cuda --envs 4096`.
 
+## 16:55 Combined Kaushik's G1 can handover + Nebius into submission (Lane C)
+- Recount: 2,045/2,045 verified real-physics trials, 0 crashes (adds Kaushik's 150 can-handover trials and the g1_real/g1_handover dry runs). SUBMISSION + DEMO updated with the can handover (46/50, p = 2.8e-14 vs no raise) and Nebius results.
+- GPU training switched to Kaushik's fixed layout `nist_arena/can_handover_g1` (original can_pickup layout is geometrically unreachable per his note): MuJoCo Warp, 4,096 envs, 400 iterations, run `can_handover_g1_gpu` on the H200.
+
 ## 17:00 Lane ownership + GPU training (Lane C)
 - Lane B (policies, latency, can tasks) owner changed to Adnan + agents; commits authored as "Jason Chen" were made from this team's setup.
 - `hbench-repro` H200 restarted; G1 can pick-up training on GPU (MuJoCo Warp, 4,096 envs, 600 iterations, ~38k env steps/s vs ~8k on the Mac CPU). 0% success at iteration 60.
