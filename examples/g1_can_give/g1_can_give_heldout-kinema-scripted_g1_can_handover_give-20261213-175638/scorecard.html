@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanoid benchmark — g1_can_give_heldout</title><style>
+:root{color-scheme:light}body{background:#f5f4ef;color:#20262a;font:15px Georgia,serif;margin:0}
+main{max-width:1120px;margin:36px auto;padding:36px;background:#fff;border-top:5px solid #243b48}
+h1{font-size:30px;margin-bottom:8px}h2{font-size:21px;margin-top:32px;border-bottom:1px solid #89969d;padding-bottom:8px}
+p{line-height:1.6}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:12px monospace;color:#52606a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th{text-align:left;background:#eef1f2}
+th,td{padding:10px 8px;border-bottom:1px solid #d9dfe1;vertical-align:top}td,code,pre,.number{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge,.tag{display:inline-block;padding:4px 8px;border:1px solid;border-radius:2px;font:12px monospace}
+.green{color:#166334;background:#edf8ef}.red{color:#982a27;background:#fff0ee}.grey{color:#596169;background:#f0f1f2}
+.tag{color:#735113;background:#fff8e6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5f5;padding:16px}
+.scroll{overflow-x:auto}svg{width:100%;height:auto}summary{cursor:pointer;padding:12px 0}footer{border-top:2px solid #243b48;margin-top:36px}a{color:#214e70}
+@media(max-width:700px){main{margin:0;padding:18px}th,td{padding:7px}}@media print{main{margin:0;padding:0}details{display:block}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}.trace{margin:0}.trace svg{max-width:100%;height:auto}.trace figcaption{font:11px ui-monospace,Menlo,monospace;color:#666}.dtab td:first-child{white-space:nowrap}.dbar{position:relative;height:14px;background:#eceeef;min-width:160px}.dbar span{position:absolute;left:0;top:0;bottom:0;background:#7a939c}.dbar i{position:absolute;top:5px;height:4px;background:#24343c;opacity:.55}</style></head><body><main><p class="eyebrow">HBENCH / laboratory test report</p><h1>Humanoid benchmark — g1_can_give_heldout</h1><p>Robot: g1 · Controller: scripted_g1_can_handover_give · Suite: g1_can_give_heldout · Run: g1_can_give_heldout-kinema-scripted_g1_can_handover_give-20261213-175638 · Date: 2026-12-14T01:56:38+00:00</p><span class="badge green">50/50 reproduced exactly (n=50)</span><h2>Overall score</h2><p class="number">100.0% [mean Wilson bounds 92.9%, 100.0%] (n=1 measured tasks; n=50 trials; n=1 planned tasks)</p><p>Scores are unweighted means of measured task success rates; unrun tasks are excluded. Aggregate brackets are means of task Wilson bounds, not a confidence interval for the aggregate. Task intervals are Wilson 95% CIs. Times use successful trials only; IQR shows Q1–Q3 (linear interpolation).</p><h2>Task success rates</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 87" role="img" aria-label="Task success rates with Wilson 95% confidence intervals"><text x="0" y="24" font-size="13" font-family="monospace">can_give_g1</text><rect x="240" y="10" width="300" height="18" fill="#edf0f1"/><rect x="240" y="10" width="300.0" height="18" fill="#78949e"/><path d="M 518.5949897477044 19 H 540.0 M 518.5949897477044 13 V 25 M 540.0 13 V 25" stroke="#162f3b" stroke-width="2" fill="none"/><text x="560" y="24" font-family="monospace" font-size="12">100.0% [92.9%, 100.0%] (n=50)</text></svg><h2>manipulation</h2><p class="number">100.0% [mean Wilson bounds 92.9%, 100.0%] (n=1 measured tasks; n=50 trials; n=1 planned tasks)</p><div class="scroll"><table><thead><tr><th>Task</th><th>n</th><th>Success rate [95% CI]</th><th>Median time, seconds (IQR)</th><th>Falls/trial</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>can_give_g1</td><td>n=50</td><td>100.0% [92.9%, 100.0%] (n=50)</td><td>7.70 (6.83–7.72; n=50)</td><td>0.00 (n=50)</td><td>hbench stand-in (not the official arena)</td><td>provisional</td></tr></tbody></table></div><h2>Failure breakdown</h2><p>No failures (n=50 trials).</p><h2>Latency and throughput</h2><p>Wall-clock timing on the machine in the manifest, measured per control tick. Timing varies run to run and is never compared by verify.</p><table><thead><tr><th>Task</th><th>Policy ms/tick (mean)</th><th>Physics ms/tick</th><th>Control Hz achievable</th><th>Real-time factor</th><th>Trials</th></tr></thead><tbody><tr><td>can_give_g1</td><td>0.199 (p99 max 0.304)</td><td>2.645</td><td>352 vs 50.0 required</td><td>7.0×</td><td>n=50</td></tr></tbody></table><p class="number">Run throughput: 3.049 trials/s with 4 worker(s), 50 trials in 16.399 s.</p><details><summary>Per-trial observations (n=50)</summary><div class="scroll"><table><thead><tr><th>Task</th><th>Seed (n=1/trial)</th><th>Success (n=1)</th><th>Reason</th><th>Time, seconds</th><th>State hash</th><th>Video</th></tr></thead><tbody><tr><td>can_give_g1</td><td>43000130</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>b0f5a335ab6a</td><td><a href="videos/can_give_g1_001.svg">videos/can_give_g1_001.svg</a></td></tr><tr><td>can_give_g1</td><td>43000129</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>15e7c8c0d7b7</td><td><a href="videos/can_give_g1_000.svg">videos/can_give_g1_000.svg</a></td></tr><tr><td>can_give_g1</td><td>43000131</td><td>true</td><td>—</td><td>7.76 (n=1)</td><td>d8e41bc7dec7</td><td><a href="videos/can_give_g1_002.svg">videos/can_give_g1_002.svg</a></td></tr><tr><td>can_give_g1</td><td>43000132</td><td>true</td><td>—</td><td>7.76 (n=1)</td><td>b906832ef00d</td><td><a href="videos/can_give_g1_003.svg">videos/can_give_g1_003.svg</a></td></tr><tr><td>can_give_g1</td><td>43000134</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>2b8202ad8a76</td><td><a href="videos/can_give_g1_005.svg">videos/can_give_g1_005.svg</a></td></tr><tr><td>can_give_g1</td><td>43000135</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>0cf7b8660951</td><td><a href="videos/can_give_g1_006.svg">videos/can_give_g1_006.svg</a></td></tr><tr><td>can_give_g1</td><td>43000133</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>61eacd2beba8</td><td><a href="videos/can_give_g1_004.svg">videos/can_give_g1_004.svg</a></td></tr><tr><td>can_give_g1</td><td>43000136</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>121dfde1be90</td><td><a href="videos/can_give_g1_007.svg">videos/can_give_g1_007.svg</a></td></tr><tr><td>can_give_g1</td><td>43000137</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>5486abc08d80</td><td><a href="videos/can_give_g1_008.svg">videos/can_give_g1_008.svg</a></td></tr><tr><td>can_give_g1</td><td>43000138</td><td>true</td><td>—</td><td>7.78 (n=1)</td><td>a5d94da0a42b</td><td><a href="videos/can_give_g1_009.svg">videos/can_give_g1_009.svg</a></td></tr><tr><td>can_give_g1</td><td>43000140</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>138c3425ad72</td><td><a href="videos/can_give_g1_011.svg">videos/can_give_g1_011.svg</a></td></tr><tr><td>can_give_g1</td><td>43000139</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>611c1e4faa4a</td><td><a href="videos/can_give_g1_010.svg">videos/can_give_g1_010.svg</a></td></tr><tr><td>can_give_g1</td><td>43000141</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>4c225049f7cf</td><td><a href="videos/can_give_g1_012.svg">videos/can_give_g1_012.svg</a></td></tr><tr><td>can_give_g1</td><td>43000143</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>5aa3439ccc5e</td><td><a href="videos/can_give_g1_014.svg">videos/can_give_g1_014.svg</a></td></tr><tr><td>can_give_g1</td><td>43000144</td><td>true</td><td>—</td><td>6.86 (n=1)</td><td>a1ab6946f373</td><td><a href="videos/can_give_g1_015.svg">videos/can_give_g1_015.svg</a></td></tr><tr><td>can_give_g1</td><td>43000142</td><td>true</td><td>—</td><td>7.76 (n=1)</td><td>76d8047ef1a4</td><td><a href="videos/can_give_g1_013.svg">videos/can_give_g1_013.svg</a></td></tr><tr><td>can_give_g1</td><td>43000145</td><td>true</td><td>—</td><td>7.82 (n=1)</td><td>428bf51a6e7b</td><td><a href="videos/can_give_g1_016.svg">videos/can_give_g1_016.svg</a></td></tr><tr><td>can_give_g1</td><td>43000146</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>818ce4c10e4e</td><td><a href="videos/can_give_g1_017.svg">videos/can_give_g1_017.svg</a></td></tr><tr><td>can_give_g1</td><td>43000148</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>6d89e00bfe59</td><td><a href="videos/can_give_g1_019.svg">videos/can_give_g1_019.svg</a></td></tr><tr><td>can_give_g1</td><td>43000147</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>83c9992ff6a7</td><td><a href="videos/can_give_g1_018.svg">videos/can_give_g1_018.svg</a></td></tr><tr><td>can_give_g1</td><td>43000149</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>4b72a3973c18</td><td><a href="videos/can_give_g1_020.svg">videos/can_give_g1_020.svg</a></td></tr><tr><td>can_give_g1</td><td>43000150</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>3f0142cad8fc</td><td><a href="videos/can_give_g1_021.svg">videos/can_give_g1_021.svg</a></td></tr><tr><td>can_give_g1</td><td>43000151</td><td>true</td><td>—</td><td>7.68 (n=1)</td><td>4d954b51d100</td><td><a href="videos/can_give_g1_022.svg">videos/can_give_g1_022.svg</a></td></tr><tr><td>can_give_g1</td><td>43000152</td><td>true</td><td>—</td><td>7.78 (n=1)</td><td>0f90ae448b82</td><td><a href="videos/can_give_g1_023.svg">videos/can_give_g1_023.svg</a></td></tr><tr><td>can_give_g1</td><td>43000153</td><td>true</td><td>—</td><td>7.76 (n=1)</td><td>5350e3b86c85</td><td><a href="videos/can_give_g1_024.svg">videos/can_give_g1_024.svg</a></td></tr><tr><td>can_give_g1</td><td>43000154</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>8e5974b44d8d</td><td><a href="videos/can_give_g1_025.svg">videos/can_give_g1_025.svg</a></td></tr><tr><td>can_give_g1</td><td>43000155</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>d9dcbcf3d545</td><td><a href="videos/can_give_g1_026.svg">videos/can_give_g1_026.svg</a></td></tr><tr><td>can_give_g1</td><td>43000156</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>4b49426e5601</td><td><a href="videos/can_give_g1_027.svg">videos/can_give_g1_027.svg</a></td></tr><tr><td>can_give_g1</td><td>43000158</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>958126bb4a14</td><td><a href="videos/can_give_g1_029.svg">videos/can_give_g1_029.svg</a></td></tr><tr><td>can_give_g1</td><td>43000157</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>1ba2694bb6c2</td><td><a href="videos/can_give_g1_028.svg">videos/can_give_g1_028.svg</a></td></tr><tr><td>can_give_g1</td><td>43000159</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>7073e82b7bf8</td><td><a href="videos/can_give_g1_030.svg">videos/can_give_g1_030.svg</a></td></tr><tr><td>can_give_g1</td><td>43000160</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>92b98f2d06a4</td><td><a href="videos/can_give_g1_031.svg">videos/can_give_g1_031.svg</a></td></tr><tr><td>can_give_g1</td><td>43000164</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>7457f7143363</td><td><a href="videos/can_give_g1_035.svg">videos/can_give_g1_035.svg</a></td></tr><tr><td>can_give_g1</td><td>43000162</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>dd99f9ca0fd3</td><td><a href="videos/can_give_g1_033.svg">videos/can_give_g1_033.svg</a></td></tr><tr><td>can_give_g1</td><td>43000161</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>bfcf32865f40</td><td><a href="videos/can_give_g1_032.svg">videos/can_give_g1_032.svg</a></td></tr><tr><td>can_give_g1</td><td>43000163</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>627365bda7f8</td><td><a href="videos/can_give_g1_034.svg">videos/can_give_g1_034.svg</a></td></tr><tr><td>can_give_g1</td><td>43000166</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>8291a7ceaf70</td><td><a href="videos/can_give_g1_037.svg">videos/can_give_g1_037.svg</a></td></tr><tr><td>can_give_g1</td><td>43000168</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>68d9f35964d5</td><td><a href="videos/can_give_g1_039.svg">videos/can_give_g1_039.svg</a></td></tr><tr><td>can_give_g1</td><td>43000165</td><td>true</td><td>—</td><td>7.76 (n=1)</td><td>e4c2c8c7ec3f</td><td><a href="videos/can_give_g1_036.svg">videos/can_give_g1_036.svg</a></td></tr><tr><td>can_give_g1</td><td>43000167</td><td>true</td><td>—</td><td>7.72 (n=1)</td><td>67a4b3e6e7c3</td><td><a href="videos/can_give_g1_038.svg">videos/can_give_g1_038.svg</a></td></tr><tr><td>can_give_g1</td><td>43000169</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>659fa3799e5e</td><td><a href="videos/can_give_g1_040.svg">videos/can_give_g1_040.svg</a></td></tr><tr><td>can_give_g1</td><td>43000170</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>486b5c2cc70e</td><td><a href="videos/can_give_g1_041.svg">videos/can_give_g1_041.svg</a></td></tr><tr><td>can_give_g1</td><td>43000171</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>5a5d46f10d3c</td><td><a href="videos/can_give_g1_042.svg">videos/can_give_g1_042.svg</a></td></tr><tr><td>can_give_g1</td><td>43000172</td><td>true</td><td>—</td><td>7.76 (n=1)</td><td>699c33eb0d69</td><td><a href="videos/can_give_g1_043.svg">videos/can_give_g1_043.svg</a></td></tr><tr><td>can_give_g1</td><td>43000173</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>21b6fa81b812</td><td><a href="videos/can_give_g1_044.svg">videos/can_give_g1_044.svg</a></td></tr><tr><td>can_give_g1</td><td>43000174</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>c0c20e2327a2</td><td><a href="videos/can_give_g1_045.svg">videos/can_give_g1_045.svg</a></td></tr><tr><td>can_give_g1</td><td>43000175</td><td>true</td><td>—</td><td>7.74 (n=1)</td><td>499111a71bad</td><td><a href="videos/can_give_g1_046.svg">videos/can_give_g1_046.svg</a></td></tr><tr><td>can_give_g1</td><td>43000176</td><td>true</td><td>—</td><td>6.82 (n=1)</td><td>08157752e5f3</td><td><a href="videos/can_give_g1_047.svg">videos/can_give_g1_047.svg</a></td></tr><tr><td>can_give_g1</td><td>43000177</td><td>true</td><td>—</td><td>6.84 (n=1)</td><td>1480ca4a5f19</td><td><a href="videos/can_give_g1_048.svg">videos/can_give_g1_048.svg</a></td></tr><tr><td>can_give_g1</td><td>43000178</td><td>true</td><td>—</td><td>7.70 (n=1)</td><td>314bdcb3a270</td><td><a href="videos/can_give_g1_049.svg">videos/can_give_g1_049.svg</a></td></tr></tbody></table></div></details><footer><h2>Regenerate</h2><pre>hbench run --suite suites/g1_can_give_heldout.yaml --adapter kinema --workers 4 --out /private/tmp/claude-501/s/710040545391/scratchpad/hb_give --adapter-arg task_spec=nist_arena/can_give_g1/task.yaml --adapter-arg run_dir= --adapter-arg script=g1_can_handover --adapter-arg script_mode=give -q</pre><details><summary>Full manifest JSON</summary><pre>{
+  &quot;run_id&quot;: &quot;g1_can_give_heldout-kinema-scripted_g1_can_handover_give-20261213-175638&quot;,
+  &quot;suite&quot;: {
+    &quot;name&quot;: &quot;g1_can_give_heldout&quot;,
+    &quot;path&quot;: &quot;suites/g1_can_give_heldout.yaml&quot;,
+    &quot;sha256&quot;: &quot;8f6c57c7276948db959c37202d032643023e17cfa405da12bec9311f039cd3c5&quot;,
+    &quot;n_tasks&quot;: 1,
+    &quot;trials_per_task&quot;: 50
+  },
+  &quot;adapter&quot;: {
+    &quot;name&quot;: &quot;kinema&quot;,
+    &quot;sim&quot;: &quot;kinema&quot;,
+    &quot;sim_version&quot;: &quot;3.16.0&quot;,
+    &quot;mujoco_version&quot;: &quot;3.16.0&quot;,
+    &quot;backend&quot;: &quot;mujoco_cpu&quot;,
+    &quot;task_spec_path&quot;: &quot;~/workspace/robohouse-push/nist_arena/can_give_g1/task.yaml&quot;,
+    &quot;task_spec_sha256&quot;: &quot;69ebdf145e761fc01a3c7f2c4ff46118c065ee0e408d0473200a7e196cd229d3&quot;,
+    &quot;policy_checkpoint_path&quot;: null,
+    &quot;policy_checkpoint_sha256&quot;: null,
+    &quot;controller&quot;: &quot;scripted_g1_can_handover_give&quot;,
+    &quot;controller_checksum&quot;: &quot;bbdba7895503219523c705203f9b110011a8fc2df7535784ca8462c678fad0d5&quot;,
+    &quot;robot&quot;: &quot;g1&quot;,
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;adapter_kwargs&quot;: {
+      &quot;cmd&quot;: &quot;~/workspace/robohouse-push/third_party/kinema/kinema-modules/.venv-kinema/bin/python ~/workspace/robohouse-push/examples/kinema_shim/kinema_shim.py --task-spec nist_arena/can_give_g1/task.yaml --run-dir &#x27;&#x27; --script g1_can_handover --script-mode give&quot;,
+      &quot;host&quot;: null,
+      &quot;port&quot;: null,
+      &quot;mode&quot;: &quot;trial&quot;,
+      &quot;timeout_s&quot;: 120.0
+    }
+  },
+  &quot;robot&quot;: &quot;g1&quot;,
+  &quot;controller&quot;: &quot;scripted_g1_can_handover_give&quot;,
+  &quot;controller_checksum&quot;: &quot;bbdba7895503219523c705203f9b110011a8fc2df7535784ca8462c678fad0d5&quot;,
+  &quot;physics&quot;: {
+    &quot;fixed_dt&quot;: 0.02,
+    &quot;solver_iterations&quot;: null,
+    &quot;enhanced_determinism&quot;: null
+  },
+  &quot;seeds&quot;: {
+    &quot;base_seed&quot;: 43,
+    &quot;trials_per_task&quot;: 50,
+    &quot;derivation&quot;: &quot;hbench.types.trial_seed(base_seed, task_index, trial_index)&quot;,
+    &quot;per_task&quot;: {
+      &quot;can_give_g1&quot;: [
+        43000129,
+        43000130,
+        43000131,
+        43000132,
+        43000133,
+        43000134,
+        43000135,
+        43000136,
+        43000137,
+        43000138,
+        43000139,
+        43000140,
+        43000141,
+        43000142,
+        43000143,
+        43000144,
+        43000145,
+        43000146,
+        43000147,
+        43000148,
+        43000149,
+        43000150,
+        43000151,
+        43000152,
+        43000153,
+        43000154,
+        43000155,
+        43000156,
+        43000157,
+        43000158,
+        43000159,
+        43000160,
+        43000161,
+        43000162,
+        43000163,
+        43000164,
+        43000165,
+        43000166,
+        43000167,
+        43000168,
+        43000169,
+        43000170,
+        43000171,
+        43000172,
+        43000173,
+        43000174,
+        43000175,
+        43000176,
+        43000177,
+        43000178
+      ]
+    }
+  },
+  &quot;git&quot;: {
+    &quot;commit&quot;: &quot;0d7fe497c5a481deb200ab41c7f0204303cf92cb&quot;,
+    &quot;dirty&quot;: true
+  },
+  &quot;platform&quot;: {
+    &quot;os&quot;: &quot;Darwin 25.6.0&quot;,
+    &quot;machine&quot;: &quot;arm64&quot;,
+    &quot;cpu&quot;: &quot;Apple M4&quot;,
+    &quot;gpu&quot;: &quot;Apple arm64 integrated&quot;,
+    &quot;python&quot;: &quot;3.12.8&quot;
+  },
+  &quot;packages&quot;: {
+    &quot;hbench&quot;: &quot;0.1.0&quot;,
+    &quot;pyyaml&quot;: &quot;6.0.4&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-14T01:56:38+00:00&quot;,
+  &quot;ended_at&quot;: &quot;2026-12-14T01:56:54+00:00&quot;,
+  &quot;command&quot;: [
+    &quot;hbench&quot;,
+    &quot;run&quot;,
+    &quot;--suite&quot;,
+    &quot;suites/g1_can_give_heldout.yaml&quot;,
+    &quot;--adapter&quot;,
+    &quot;kinema&quot;,
+    &quot;--workers&quot;,
+    &quot;4&quot;,
+    &quot;--out&quot;,
+    &quot;/private/tmp/claude-501/s/710040545391/scratchpad/hb_give&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;task_spec=nist_arena/can_give_g1/task.yaml&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;run_dir=&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;script=g1_can_handover&quot;,
+    &quot;--adapter-arg&quot;,
+    &quot;script_mode=give&quot;,
+    &quot;-q&quot;
+  ],
+  &quot;determinism_note&quot;: &quot;Unity physics determinism holds for the same build on the same machine. Reruns on a different build, OS, or CPU may legitimately drift.&quot;,
+  &quot;throughput&quot;: {
+    &quot;workers&quot;: 4,
+    &quot;trials&quot;: 50,
+    &quot;wall_s&quot;: 16.399,
+    &quot;trials_per_s&quot;: 3.049
+  }
+}</pre></details></footer></main></body></html>

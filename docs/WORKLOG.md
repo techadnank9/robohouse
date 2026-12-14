@@ -2,6 +2,11 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 18:04 Lane A (after the freeze): real-size drink can handed to a moving hand, 50/50 and 50/50 held out
+- `nist_arena/can_give_g1/`: 330 ml can (66 x 122 mm, 0.37 kg); a hand (cupped plate on a soft weld to a scripted target) reaches in, takes the can's weight and withdraws 23 cm. Controller mode `give`: shoulder-roll limit (upper arms were jamming on the torso) and wrist-orientation control in the IK.
+- Through hbench, 50 trials each, verify 50/50 on all: seed 42 50/50; held-out seed 43 50/50; no wrist levelling 0/50; no shoulder limit 0/50 (paired p = 1.8e-15 each); no raise step 50/50. Runs in `examples/g1_can_give/`. Earlier suites re-run unchanged (46, 49, 37). 112 tests pass.
+- Open: hand is a rigid plate on a fixed line, driven by the same script; exact state, +/- 2 cm start jitter; handover height 0.84 m; torso braced.
+
 ## 17:47 Lane A (after the freeze): bottle handed to an open palm, 37/50
 - `nist_arena/bottle_handover_g1/`: the G1 carries a bottle to a fixed open palm (a plate standing in for a hand), sets it down and lets go. Controller mode `to_palm`. `suites/g1_bottle_handover.yaml`, run in `examples/g1_bottle_handover/`: 37/50, 13 timeouts, verify 50/50. Can and mug re-run: 46/50 and 49/50. 102 tests pass.
 - `unity_real_scene/`: the same episode rendered with a seated avatar whose hand is under the palm position.

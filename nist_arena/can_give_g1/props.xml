@@ -1,0 +1,26 @@
+<!-- hbench-built stand-in (hand-written MJCF, not a Unity export, not the official arena): a 330 ml drink can on a table in front of a braced
+     Unitree G1, and a person's hand: a cupped plate on a free body, pulled by a soft weld toward a scripted target (it reaches in, takes the
+     can's weight, and withdraws with it) -->
+<mujoco>
+  <worldbody>
+    <geom name="table_geom" type="box" size="0.15 0.25 0.355" pos="0.29 0 0.355" rgba="0.45 0.35 0.25 1"/>
+    <geom name="brace_front_geom" type="box" size="0.008 0.04 0.08" pos="0.094 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <geom name="brace_back_geom" type="box" size="0.008 0.1 0.08" pos="-0.086 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <body name="can" pos="0.20 0 0.771">
+      <freejoint name="can_free"/>
+      <geom name="can_geom" type="cylinder" size="0.033 0.061" mass="0.37" friction="2 0.02 0.001" condim="4" rgba="0.8 0.05 0.05 1"/>
+    </body>
+    <body name="hand_target" mocap="true" pos="0.56 0 0.84"/>
+    <body name="hand" pos="0.56 0 0.84" gravcomp="1">
+      <freejoint name="hand_free"/>
+      <geom name="hand_palm" type="box" size="0.05 0.045 0.008" pos="0 0 -0.008" mass="0.35" friction="2 0.02 0.001" condim="4" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_l" type="box" size="0.05 0.005 0.012" pos="0 0.05 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_r" type="box" size="0.05 0.005 0.012" pos="0 -0.05 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_f" type="box" size="0.005 0.045 0.012" pos="-0.055 0 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+      <geom name="hand_rim_b" type="box" size="0.005 0.045 0.012" pos="0.055 0 0.004" mass="0.02" friction="2 0.02 0.001" rgba="0.85 0.68 0.55 1"/>
+    </body>
+  </worldbody>
+  <equality>
+    <weld name="hand_weld" body1="hand_target" body2="hand" solref="0.06 1" solimp="0.9 0.95 0.002"/>
+  </equality>
+</mujoco>
