@@ -26,14 +26,17 @@ centre; the hand shells in the model are visual only and do not collide.
 | No raise step (arms go straight forward into the table) | 1/50 | |
 | Trained PPO, 600 iterations, on the original Lane B task | 0% (2 seeds here, 8 in Lane B) | |
 
-Median time to success 2.6 to 2.9 s of simulated time. The can was lifted at least 3 cm in every default and
-firm episode but two.
+Median time to success 2.6 to 2.9 s of simulated time. The can was lifted at least 3 cm in every firm-squeeze
+episode (100 of 100) and in 95 of the 100 default episodes.
 
 ```sh
 cd third_party/kinema/kinema-modules      # needs: python -m taskdef robots fetch g1
 .venv-kinema/bin/python ../../../scripts/g1_scripted_handover.py ../../../nist_arena/can_handover_g1/task.yaml 50 42 full
 # modes: full | firm_squeeze | no_raise      TRACE=1 prints wrist, can and contact states for episode 0
 ```
+
+`handover_seed42_episode0.mp4`: one successful episode (seed 42, episode 0) at half speed, drawn by MuJoCo's own
+renderer (not Unity). The yellow ball is the handover point; the episode ends the moment the hold is achieved.
 
 Limits:
 - **Not run through `hbench`** (its Kinema adapter loads trained policies, not scripts): no state hashes, no
