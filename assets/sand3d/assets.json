@@ -1,0 +1,392 @@
+{
+ "refrigerator_d01": {
+  "tris": 6760,
+  "min": [
+   -0.06199999898672104,
+   -0.3610000014305115,
+   -0.004000000189989805
+  ],
+  "max": [
+   0.7020000219345093,
+   0.3019999861717224,
+   1.8940000534057617
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"refrigerator_d01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/refrigerator_d01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "facilitySystem_kitchenette_module_a01": {
+  "tris": 14422,
+  "min": [
+   -0.30000001192092896,
+   -0.9100000262260437,
+   0.0
+  ],
+  "max": [
+   0.3059999942779541,
+   0.9100000262260437,
+   1.2130000591278076
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"facilitySystem_kitchenette_module_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/facilitySystem_kitchenette_module_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "fixture_island_a01": {
+  "tris": 10210,
+  "min": [
+   -0.5770000219345093,
+   -0.3720000088214874,
+   0.0
+  ],
+  "max": [
+   0.6690000295639038,
+   0.27000001072883606,
+   0.8999999761581421
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"fixture_island_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/fixture_island_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "sofa_soft_b03": {
+  "tris": 13112,
+  "min": [
+   -1.5740000009536743,
+   -0.3840000033378601,
+   0.0
+  ],
+  "max": [
+   1.4600000381469727,
+   0.3440000116825104,
+   0.7289999723434448
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"sofa_soft_b03\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/sofa_soft_b03, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "furniture_table_coffee_low_a01": {
+  "tris": 184,
+  "min": [
+   -0.30000001192092896,
+   -0.6000000238418579,
+   0.0010000000474974513
+  ],
+  "max": [
+   0.30000001192092896,
+   0.6000000238418579,
+   0.4440000057220459
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"furniture_table_coffee_low_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/furniture_table_coffee_low_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "chair_office_amf_black_a01": {
+  "tris": 25636,
+  "min": [
+   -0.2669999897480011,
+   -0.28600001335144043,
+   -0.0020000000949949026
+  ],
+  "max": [
+   0.2669999897480011,
+   0.27300000190734863,
+   0.8100000023841858
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"chair_office_amf_black_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/chair_office_amf_black_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "desk_a01": {
+  "tris": 2572,
+  "min": [
+   -0.4009999930858612,
+   -0.9020000100135803,
+   0.0
+  ],
+  "max": [
+   0.4009999930858612,
+   0.9020000100135803,
+   0.7599999904632568
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"desk_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/desk_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "stool_mobile_padded_vinyl_a01": {
+  "tris": 36092,
+  "min": [
+   -0.27000001072883606,
+   -0.25,
+   0.0
+  ],
+  "max": [
+   0.2720000147819519,
+   0.2709999978542328,
+   0.5600000023841858
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"stool_mobile_padded_vinyl_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/stool_mobile_padded_vinyl_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "table_bedside_b01": {
+  "tris": 18880,
+  "min": [
+   -0.23999999463558197,
+   -0.22599999606609344,
+   0.0
+  ],
+  "max": [
+   0.22200000286102295,
+   0.3490000069141388,
+   0.8870000243186951
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"table_bedside_b01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/table_bedside_b01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "lamp_table_bedside_a01": {
+  "tris": 5080,
+  "min": [
+   -0.10700000077486038,
+   -0.1120000034570694,
+   0.0
+  ],
+  "max": [
+   0.09099999815225601,
+   0.0860000029206276,
+   0.3720000088214874
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"lamp_table_bedside_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/lamp_table_bedside_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "storage_shelf_basic_a01": {
+  "tris": 108,
+  "min": [
+   -0.6340000033378601,
+   -1.246999979019165,
+   0.0020000000949949026
+  ],
+  "max": [
+   0.6340000033378601,
+   1.246999979019165,
+   2.4260001182556152
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"storage_shelf_basic_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/storage_shelf_basic_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "kitchenware_pan_b01": {
+  "tris": 2356,
+  "min": [
+   -0.13500000536441803,
+   -0.3089999854564667,
+   0.0
+  ],
+  "max": [
+   0.13500000536441803,
+   0.13500000536441803,
+   0.07100000232458115
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"kitchenware_pan_b01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/kitchenware_pan_b01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "kitchenware_cuttingBoard_f01": {
+  "tris": 1900,
+  "min": [
+   -0.012000000104308128,
+   -0.125,
+   0.0010000000474974513
+  ],
+  "max": [
+   0.012000000104308128,
+   0.125,
+   0.4009999930858612
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"kitchenware_cuttingBoard_f01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/kitchenware_cuttingBoard_f01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "kitchenware_bowl_k01": {
+  "tris": 12076,
+  "min": [
+   -0.05999999865889549,
+   -0.05999999865889549,
+   0.0
+  ],
+  "max": [
+   0.05999999865889549,
+   0.05999999865889549,
+   0.05400000140070915
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"kitchenware_bowl_k01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/kitchenware_bowl_k01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "food_beverage_bottledDrink_b01": {
+  "tris": 25340,
+  "min": [
+   -0.029999999329447746,
+   -0.029999999329447746,
+   0.0
+  ],
+  "max": [
+   0.029999999329447746,
+   0.029999999329447746,
+   0.20999999344348907
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"food_beverage_bottledDrink_b01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/food_beverage_bottledDrink_b01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "container_jar_glass_red_a02": {
+  "tris": 4480,
+  "min": [
+   -0.05700000002980232,
+   -0.20100000500679016,
+   0.0
+  ],
+  "max": [
+   0.05700000002980232,
+   0.05700000002980232,
+   0.18400000035762787
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"container_jar_glass_red_a02\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/container_jar_glass_red_a02, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "misc_glass_vase_a01": {
+  "tris": 24764,
+  "min": [
+   -0.03999999910593033,
+   -0.03999999910593033,
+   0.0
+  ],
+  "max": [
+   0.03999999910593033,
+   0.03999999910593033,
+   0.2029999941587448
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"misc_glass_vase_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/misc_glass_vase_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "water_cooler_a01": {
+  "tris": 11380,
+  "min": [
+   -0.23800000548362732,
+   -0.27399998903274536,
+   0.0
+  ],
+  "max": [
+   0.36800000071525574,
+   0.23199999332427979,
+   2.0980000495910645
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"water_cooler_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/water_cooler_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "washBasin_a01": {
+  "tris": 11302,
+  "min": [
+   -0.34299999475479126,
+   -0.164000004529953,
+   0.0
+  ],
+  "max": [
+   0.23499999940395355,
+   0.18400000035762787,
+   0.46000000834465027
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"washBasin_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/washBasin_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "lamp_ceiling_1m_rectangle_a01": {
+  "tris": 1828,
+  "min": [
+   -0.5,
+   -0.20000000298023224,
+   0.0010000000474974513
+  ],
+  "max": [
+   0.5,
+   0.20000000298023224,
+   0.3009999990463257
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"lamp_ceiling_1m_rectangle_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/lamp_ceiling_1m_rectangle_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "blinds_window_2m_closed_a01": {
+  "tris": 24,
+  "min": [
+   -0.003000000026077032,
+   -0.9070000052452087,
+   0.0
+  ],
+  "max": [
+   0.0560000017285347,
+   0.9860000014305115,
+   0.4429999887943268
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"blinds_window_2m_closed_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/blinds_window_2m_closed_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "dishware_cup_paper_a01": {
+  "tris": 3150,
+  "min": [
+   -0.03999999910593033,
+   -0.03999999910593033,
+   0.0
+  ],
+  "max": [
+   0.03999999910593033,
+   0.03999999910593033,
+   0.10999999940395355
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"dishware_cup_paper_a01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/dishware_cup_paper_a01, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "box_corrugated_brown_b10": {
+  "tris": 12,
+  "min": [
+   -0.20200000703334808,
+   -0.20499999821186066,
+   0.0
+  ],
+  "max": [
+   0.20200000703334808,
+   0.20499999821186066,
+   0.4169999957084656
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"box_corrugated_brown_b10\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/box_corrugated_brown_b10, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "cabinet_file_a02": {
+  "tris": 2718,
+  "min": [
+   -0.4449999928474426,
+   -0.23899999260902405,
+   0.0
+  ],
+  "max": [
+   0.38100001215934753,
+   0.15000000596046448,
+   2.0
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"cabinet_file_a02\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/cabinet_file_a02, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "table_metal_stainless_a03": {
+  "tris": 728,
+  "min": [
+   -0.8999999761581421,
+   -0.3499999940395355,
+   -0.7950000166893005
+  ],
+  "max": [
+   0.8999999761581421,
+   0.3479999899864197,
+   0.054999999701976776
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"table_metal_stainless_a03\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03, CC BY 4.0; modified: rewritten as a sand3d program"
+ },
+ "fixture_cabinet_b01": {
+  "tris": 1112,
+  "min": [
+   -0.4269999861717224,
+   -0.2849999964237213,
+   0.0010000000474974513
+  ],
+  "max": [
+   0.33500000834465027,
+   0.3930000066757202,
+   0.9290000200271606
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "NVIDIA SimReady assets: \"fixture_cabinet_b01\" by NVIDIA, https://huggingface.co/datasets/nvidia/simready-assets/tree/653d91e182011f357cf1644013cc94ddf194d349/fixture_cabinet_b01, CC BY 4.0; modified: rewritten as a sand3d program"
+ }
+}

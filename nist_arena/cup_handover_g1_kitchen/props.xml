@@ -1,56 +1,28 @@
-<!-- kitchen dressing: visual-only geoms (no contacts) added by scripts/make_scenes.py. hbench-built stand-in (hand-written MJCF, not a Unity export, not the official arena): a tall hollow mug, 14 cm high and 9 cm across (16 wall segments, base, handle pointing away from the robot) on a table in front of a braced Unitree G1 -->
+<!-- kitchen: visual-only room with Sand3D SimReady models (CC-BY-4.0, see assets/sand3d/assets.json) from scripts/make_scenes_sand3d.py. hbench-built stand-in (hand-written MJCF, not a Unity export, not the official arena): a tall hollow mug, 14 cm high and 9 cm across (16 wall segments, base, handle pointing away from the robot) on a table in front of a braced Unitree G1 -->
 <mujoco>
+  <asset>
+    <mesh name="m_blinds_window_2m_closed_a01" file="../../assets/sand3d/blinds_window_2m_closed_a01.stl"/>
+    <mesh name="m_box_corrugated_brown_b10" file="../../assets/sand3d/box_corrugated_brown_b10.stl"/>
+    <mesh name="m_container_jar_glass_red_a02" file="../../assets/sand3d/container_jar_glass_red_a02.stl"/>
+    <mesh name="m_facilitySystem_kitchenette_module_a01" file="../../assets/sand3d/facilitySystem_kitchenette_module_a01.stl"/>
+    <mesh name="m_fixture_island_a01" file="../../assets/sand3d/fixture_island_a01.stl"/>
+    <mesh name="m_food_beverage_bottledDrink_b01" file="../../assets/sand3d/food_beverage_bottledDrink_b01.stl"/>
+    <mesh name="m_kitchenware_bowl_k01" file="../../assets/sand3d/kitchenware_bowl_k01.stl"/>
+    <mesh name="m_kitchenware_cuttingBoard_f01" file="../../assets/sand3d/kitchenware_cuttingBoard_f01.stl"/>
+    <mesh name="m_kitchenware_pan_b01" file="../../assets/sand3d/kitchenware_pan_b01.stl"/>
+    <mesh name="m_lamp_ceiling_1m_rectangle_a01" file="../../assets/sand3d/lamp_ceiling_1m_rectangle_a01.stl"/>
+    <mesh name="m_refrigerator_d01" file="../../assets/sand3d/refrigerator_d01.stl"/>
+    <mesh name="m_stool_mobile_padded_vinyl_a01" file="../../assets/sand3d/stool_mobile_padded_vinyl_a01.stl"/>
+    <mesh name="m_water_cooler_a01" file="../../assets/sand3d/water_cooler_a01.stl"/>
+  </asset>
   <worldbody>
-    <geom name="floor_finish" type="box" pos="0.4 0 -0.002" size="2.2 2.2 0.004" quat="1 0 0 0" rgba="0.80 0.78 0.74 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="floor_finish" type="box" pos="0.4 0 -0.002" size="2.2 2.2 0.004" quat="1 0 0 0" rgba="0.82 0.80 0.76 1" contype="0" conaffinity="0" group="1"/>
     <geom name="wall_back" type="box" pos="2.6 0 1.3" size="0.03 2.2 1.3" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
     <geom name="wall_left" type="box" pos="0.4 2.2 1.3" size="2.2 0.03 1.3" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
     <geom name="wall_right_low" type="box" pos="-1.2 -2.2 1.3" size="0.6 0.03 1.3" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
     <geom name="wall_behind" type="box" pos="-1.8000000000000003 0 1.3" size="0.03 2.2 1.3" quat="1 0 0 0" rgba="0.93 0.91 0.86 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_cab0" type="box" pos="2.33 -1.5 0.44" size="0.27 0.29 0.44" quat="1 0 0 0" rgba="0.55 0.38 0.22 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_door0" type="box" pos="2.05 -1.5 0.46" size="0.008 0.26 0.38" quat="1 0 0 0" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_knob0" type="box" pos="2.035 -1.3 0.70" size="0.01 0.04 0.008" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_upper0" type="box" pos="2.45 -1.5 1.85" size="0.17 0.29 0.35" quat="1 0 0 0" rgba="0.96 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_cab1" type="box" pos="2.33 -0.9 0.44" size="0.27 0.29 0.44" quat="1 0 0 0" rgba="0.55 0.38 0.22 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_door1" type="box" pos="2.05 -0.9 0.46" size="0.008 0.26 0.38" quat="1 0 0 0" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_knob1" type="box" pos="2.035 -0.7 0.70" size="0.01 0.04 0.008" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_upper1" type="box" pos="2.45 -0.9 1.85" size="0.17 0.29 0.35" quat="1 0 0 0" rgba="0.96 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_cab2" type="box" pos="2.33 -0.3 0.44" size="0.27 0.29 0.44" quat="1 0 0 0" rgba="0.55 0.38 0.22 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_door2" type="box" pos="2.05 -0.3 0.46" size="0.008 0.26 0.38" quat="1 0 0 0" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_knob2" type="box" pos="2.035 -0.09999999999999998 0.70" size="0.01 0.04 0.008" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_upper2" type="box" pos="2.45 -0.3 1.85" size="0.17 0.29 0.35" quat="1 0 0 0" rgba="0.96 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_cab3" type="box" pos="2.33 0.3 0.44" size="0.27 0.29 0.44" quat="1 0 0 0" rgba="0.55 0.38 0.22 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_door3" type="box" pos="2.05 0.3 0.46" size="0.008 0.26 0.38" quat="1 0 0 0" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_knob3" type="box" pos="2.035 0.5 0.70" size="0.01 0.04 0.008" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_upper3" type="box" pos="2.45 0.3 1.85" size="0.17 0.29 0.35" quat="1 0 0 0" rgba="0.96 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_cab4" type="box" pos="2.33 0.9 0.44" size="0.27 0.29 0.44" quat="1 0 0 0" rgba="0.55 0.38 0.22 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_door4" type="box" pos="2.05 0.9 0.46" size="0.008 0.26 0.38" quat="1 0 0 0" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_knob4" type="box" pos="2.035 1.1 0.70" size="0.01 0.04 0.008" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_upper4" type="box" pos="2.45 0.9 1.85" size="0.17 0.29 0.35" quat="1 0 0 0" rgba="0.96 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_cab5" type="box" pos="2.33 1.5 0.44" size="0.27 0.29 0.44" quat="1 0 0 0" rgba="0.55 0.38 0.22 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_door5" type="box" pos="2.05 1.5 0.46" size="0.008 0.26 0.38" quat="1 0 0 0" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_knob5" type="box" pos="2.035 1.7 0.70" size="0.01 0.04 0.008" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_upper5" type="box" pos="2.45 1.5 1.85" size="0.17 0.29 0.35" quat="1 0 0 0" rgba="0.96 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_counter" type="box" pos="2.33 0 0.90" size="0.30 1.80 0.03" quat="1 0 0 0" rgba="0.20 0.20 0.22 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_backsplash" type="box" pos="2.59 0 1.20" size="0.01 1.80 0.28" quat="1 0 0 0" rgba="0.55 0.70 0.75 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_sink" type="box" pos="2.30 0.6 0.925" size="0.20 0.28 0.008" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_tap" type="capsule" fromto="2.48 0.6 0.93 2.48 0.6 1.15" size="0.015" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_tap2" type="capsule" fromto="2.48 0.6 1.15 2.36 0.6 1.15" size="0.015" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_hob" type="box" pos="2.30 -0.6 0.93" size="0.24 0.30 0.006" quat="1 0 0 0" rgba="0.05 0.05 0.06 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_fridge" type="box" pos="2.25 -2.0 1.0" size="0.35 0.18 1.0" quat="1 0 0 0" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_fridge_handle" type="box" pos="1.89 -1.9 1.2" size="0.01 0.015 0.35" quat="1 0 0 0" rgba="0.4 0.4 0.42 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_kettle" type="cylinder" pos="2.30 -0.6 1.03" size="0.08 0.1" rgba="0.85 0.15 0.15 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_bottle1" type="cylinder" pos="2.30 1.2 1.06" size="0.035 0.13" rgba="0.15 0.55 0.25 0.9" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_bottle2" type="cylinder" pos="2.22 1.32 1.04" size="0.035 0.11" rgba="0.75 0.45 0.10 0.9" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_jar" type="cylinder" pos="2.35 -1.2 1.0" size="0.06 0.07" rgba="0.95 0.85 0.55 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_bread" type="box" pos="2.30 0.0 0.98" size="0.12 0.18 0.05" quat="1 0 0 0" rgba="0.70 0.45 0.20 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_plant_pot" type="cylinder" pos="2.35 1.6 1.0" size="0.08 0.07" rgba="0.65 0.35 0.25 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_plant" type="sphere" pos="2.35 1.6 1.17" size="0.14" rgba="0.20 0.55 0.25 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="k_backsplash" type="box" pos="2.59 0 1.35" size="0.01 1.6 0.25" quat="1 0 0 0" rgba="0.55 0.70 0.75 1" contype="0" conaffinity="0" group="1"/>
     <geom name="k_window" type="box" pos="0.4 2.17 1.5" size="0.6 0.01 0.45" quat="1 0 0 0" rgba="0.60 0.80 0.95 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_window_frame" type="box" pos="0.4 2.16 1.5" size="0.64 0.008 0.49" quat="1 0 0 0" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_pendant1" type="cylinder" pos="0.6 0 2.15" size="0.12 0.07" rgba="0.95 0.75 0.30 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_pendant_cord" type="cylinder" pos="0.6 0 2.45" size="0.005 0.25" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_island_stool_seat" type="box" pos="0.95 0.65 0.72" size="0.18 0.18 0.03" quat="1 0 0 0" rgba="0.30 0.30 0.32 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="k_island_stool_leg" type="cylinder" pos="0.95 0.65 0.36" size="0.03 0.36" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_leg_l" type="capsule" fromto="0.78 0.10 0.06 0.78 0.10 0.86" size="0.065" rgba="0.18 0.20 0.28 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_leg_r" type="capsule" fromto="0.78 -0.10 0.06 0.78 -0.10 0.86" size="0.065" rgba="0.18 0.20 0.28 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_shoe_l" type="box" pos="0.74 0.10 0.03" size="0.12 0.05 0.03" quat="1 0 0 0" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" group="1"/>
@@ -66,6 +38,20 @@
     <geom name="p_arm_r_up" type="capsule" fromto="0.78 -0.22 1.40 0.60 -0.14 1.12" size="0.045" rgba="0.20 0.45 0.70 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_arm_r_lo" type="capsule" fromto="0.60 -0.14 1.12 0.36 -0.05 0.96" size="0.04" rgba="0.86 0.68 0.55 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_hand_r" type="sphere" pos="0.335 -0.04 0.955" size="0.045" rgba="0.86 0.68 0.55 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_1_facilitySystem_kitchenet" type="mesh" mesh="m_facilitySystem_kitchenette_module_a01" pos="2.247 0.000 0.000" quat="1.00000 0 0 0.00000" rgba="0.62 0.44 0.27 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_2_refrigerator_d01" type="mesh" mesh="m_refrigerator_d01" pos="2.470 -1.580 0.004" quat="0.00000 0 0 1.00000" rgba="0.86 0.87 0.90 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_3_fixture_island_a01" type="mesh" mesh="m_fixture_island_a01" pos="1.304 1.401 0.000" quat="1.00000 0 0 0.00000" rgba="0.92 0.90 0.86 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_4_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.049 0.840 0.000" quat="1.00000 0 0 0.00000" rgba="0.20 0.20 0.22 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_5_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.649 0.840 0.000" quat="1.00000 0 0 0.00000" rgba="0.20 0.20 0.22 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_6_kitchenware_pan_b01" type="mesh" mesh="m_kitchenware_pan_b01" pos="1.150 1.487 0.900" quat="1.00000 0 0 0.00000" rgba="0.15 0.15 0.16 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_7_kitchenware_cuttingBoard" type="mesh" mesh="m_kitchenware_cuttingBoard_f01" pos="1.550 1.450 0.899" quat="0.70711 0 0 0.70711" rgba="0.72 0.52 0.30 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_8_kitchenware_bowl_k01" type="mesh" mesh="m_kitchenware_bowl_k01" pos="1.750 1.300 0.900" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_9_food_beverage_bottledDri" type="mesh" mesh="m_food_beverage_bottledDrink_b01" pos="1.850 1.500 0.900" quat="1.00000 0 0 0.00000" rgba="0.15 0.55 0.25 0.9" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_10_container_jar_glass_red_" type="mesh" mesh="m_container_jar_glass_red_a02" pos="1.400 1.272 0.900" quat="1.00000 0 0 0.00000" rgba="0.80 0.20 0.15 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_11_water_cooler_a01" type="mesh" mesh="m_water_cooler_a01" pos="-1.265 1.871 0.000" quat="1.00000 0 0 0.00000" rgba="0.85 0.88 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_12_lamp_ceiling_1m_rectangl" type="mesh" mesh="m_lamp_ceiling_1m_rectangle_a01" pos="0.800 0.000 2.249" quat="1.00000 0 0 0.00000" rgba="0.95 0.93 0.85 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_13_blinds_window_2m_closed_" type="mesh" mesh="m_blinds_window_2m_closed_a01" pos="0.439 2.093 1.250" quat="0.70711 0 0 0.70711" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_14_box_corrugated_brown_b10" type="mesh" mesh="m_box_corrugated_brown_b10" pos="-1.300 -1.800 0.000" quat="1.00000 0 0 0.00000" rgba="0.65 0.48 0.30 1" contype="0" conaffinity="0" group="1"/>
     <geom name="table_geom" type="box" size="0.15 0.25 0.355" pos="0.29 0 0.355" rgba="0.80 0.62 0.42 1"/>
     <geom name="brace_front_geom" type="box" size="0.008 0.04 0.08" pos="0.094 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
     <geom name="brace_back_geom" type="box" size="0.008 0.1 0.08" pos="-0.086 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>

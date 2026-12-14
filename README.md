@@ -25,7 +25,7 @@ RENDERLINK_PLAYER=$PWD/scripts/kinema_player_big.sh HB_SHADING=urp \
 |---|---|---|
 | ![kitchen](docs/media/unity_kitchen_factory_1.png) | ![cafe](docs/media/unity_cafe_factory_1.png) | ![office](docs/media/unity_office_factory_1.png) |
 
-Rooms come from `scripts/make_scenes.py`: every added object is visual only (no contacts), so the physics, and the
+Rooms come from `scripts/make_scenes_sand3d.py`, furnished with real 3D models from [Sand3D](https://sandflow.ai/sand3d/) SimReady (NVIDIA SimReady assets as sand3d programs, CC-BY-4.0, exported by `scripts/sand3d_export.py`; attributions in `assets/sand3d/assets.json`). Every added object is visual only (no contacts), so the physics, and the
 49/50 handover result, are identical across scenes. `bash scripts/capture_unity_scenes.sh factory kitchen cafe office`
 opens each one live in Unity and saves screenshots. Live: `scripts/unity_live.py kitchen` (or `cafe`, `office`, `mug`, `can`).
 

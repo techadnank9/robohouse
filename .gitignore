@@ -8,3 +8,5 @@ third_party/
 site/
 .venv-g1real/
 nist_arena_rebuilt/
+.venv-sand3d/
+third_party/sand3d_assets/*.parquet

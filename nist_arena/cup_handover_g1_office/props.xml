@@ -1,5 +1,15 @@
-<!-- office dressing: visual-only geoms (no contacts) added by scripts/make_scenes.py. hbench-built stand-in (hand-written MJCF, not a Unity export, not the official arena): a tall hollow mug, 14 cm high and 9 cm across (16 wall segments, base, handle pointing away from the robot) on a table in front of a braced Unitree G1 -->
+<!-- office: visual-only room with Sand3D SimReady models (CC-BY-4.0, see assets/sand3d/assets.json) from scripts/make_scenes_sand3d.py. hbench-built stand-in (hand-written MJCF, not a Unity export, not the official arena): a tall hollow mug, 14 cm high and 9 cm across (16 wall segments, base, handle pointing away from the robot) on a table in front of a braced Unitree G1 -->
 <mujoco>
+  <asset>
+    <mesh name="m_blinds_window_2m_closed_a01" file="../../assets/sand3d/blinds_window_2m_closed_a01.stl"/>
+    <mesh name="m_box_corrugated_brown_b10" file="../../assets/sand3d/box_corrugated_brown_b10.stl"/>
+    <mesh name="m_cabinet_file_a02" file="../../assets/sand3d/cabinet_file_a02.stl"/>
+    <mesh name="m_chair_office_amf_black_a01" file="../../assets/sand3d/chair_office_amf_black_a01.stl"/>
+    <mesh name="m_desk_a01" file="../../assets/sand3d/desk_a01.stl"/>
+    <mesh name="m_lamp_ceiling_1m_rectangle_a01" file="../../assets/sand3d/lamp_ceiling_1m_rectangle_a01.stl"/>
+    <mesh name="m_misc_glass_vase_a01" file="../../assets/sand3d/misc_glass_vase_a01.stl"/>
+    <mesh name="m_water_cooler_a01" file="../../assets/sand3d/water_cooler_a01.stl"/>
+  </asset>
   <worldbody>
     <geom name="floor_finish" type="box" pos="0.4 0 -0.002" size="2.2 2.2 0.004" quat="1 0 0 0" rgba="0.42 0.45 0.50 1" contype="0" conaffinity="0" group="1"/>
     <geom name="wall_back" type="box" pos="2.6 0 1.3" size="0.03 2.2 1.3" quat="1 0 0 0" rgba="0.88 0.90 0.92 1" contype="0" conaffinity="0" group="1"/>
@@ -7,35 +17,11 @@
     <geom name="wall_right_low" type="box" pos="-1.2 -2.2 1.3" size="0.6 0.03 1.3" quat="1 0 0 0" rgba="0.88 0.90 0.92 1" contype="0" conaffinity="0" group="1"/>
     <geom name="wall_behind" type="box" pos="-1.8000000000000003 0 1.3" size="0.03 2.2 1.3" quat="1 0 0 0" rgba="0.88 0.90 0.92 1" contype="0" conaffinity="0" group="1"/>
     <geom name="o_whiteboard" type="box" pos="2.58 0 1.45" size="0.01 1.0 0.55" quat="1 0 0 0" rgba="0.98 0.98 0.98 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_wb_frame" type="box" pos="2.585 0 1.45" size="0.008 1.04 0.59" quat="1 0 0 0" rgba="0.6 0.6 0.62 1" contype="0" conaffinity="0" group="1"/>
     <geom name="o_wb_note1" type="box" pos="2.565 -0.5 1.6" size="0.002 0.12 0.12" quat="1 0 0 0" rgba="1.0 0.85 0.2 1" contype="0" conaffinity="0" group="1"/>
     <geom name="o_wb_note2" type="box" pos="2.565 -0.2 1.4" size="0.002 0.12 0.12" quat="1 0 0 0" rgba="0.4 0.8 1.0 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_wb_note3" type="box" pos="2.565 0.3 1.65" size="0.002 0.12 0.12" quat="1 0 0 0" rgba="1.0 0.5 0.6 1" contype="0" conaffinity="0" group="1"/>
     <geom name="o_window" type="box" pos="0.4 2.17 1.45" size="1.2 0.01 0.6" quat="1 0 0 0" rgba="0.65 0.82 0.95 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_desk0" type="box" pos="1.6 -1.4 0.74" size="0.40 0.70 0.02" quat="1 0 0 0" rgba="0.90 0.88 0.84 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_desk_leg0a" type="box" pos="1.6 -2.0 0.37" size="0.35 0.02 0.37" quat="1 0 0 0" rgba="0.3 0.3 0.32 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_desk_leg0b" type="box" pos="1.6 -0.7999999999999999 0.37" size="0.35 0.02 0.37" quat="1 0 0 0" rgba="0.3 0.3 0.32 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_monitor0" type="box" pos="1.85 -1.4 1.05" size="0.02 0.30 0.18" quat="1 0 0 0" rgba="0.08 0.08 0.10 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_screen0" type="box" pos="1.83 -1.4 1.05" size="0.002 0.28 0.16" quat="1 0 0 0" rgba="0.20 0.45 0.75 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_stand0" type="cylinder" pos="1.87 -1.4 0.82" size="0.02 0.07" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_keyboard0" type="box" pos="1.55 -1.4 0.77" size="0.07 0.22 0.01" quat="1 0 0 0" rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_chair_seat0" type="box" pos="1.05 -1.4 0.48" size="0.24 0.24 0.04" quat="1 0 0 0" rgba="0.15 0.15 0.18 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_chair_back0" type="box" pos="0.82 -1.4 0.80" size="0.03 0.22 0.28" quat="1 0 0 0" rgba="0.15 0.15 0.18 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_chair_post0" type="cylinder" pos="1.05 -1.4 0.24" size="0.03 0.22" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_desk1" type="box" pos="1.6 1.4 0.74" size="0.40 0.70 0.02" quat="1 0 0 0" rgba="0.90 0.88 0.84 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_desk_leg1a" type="box" pos="1.6 0.7999999999999999 0.37" size="0.35 0.02 0.37" quat="1 0 0 0" rgba="0.3 0.3 0.32 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_desk_leg1b" type="box" pos="1.6 2.0 0.37" size="0.35 0.02 0.37" quat="1 0 0 0" rgba="0.3 0.3 0.32 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_monitor1" type="box" pos="1.85 1.4 1.05" size="0.02 0.30 0.18" quat="1 0 0 0" rgba="0.08 0.08 0.10 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_screen1" type="box" pos="1.83 1.4 1.05" size="0.002 0.28 0.16" quat="1 0 0 0" rgba="0.20 0.45 0.75 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_stand1" type="cylinder" pos="1.87 1.4 0.82" size="0.02 0.07" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_keyboard1" type="box" pos="1.55 1.4 0.77" size="0.07 0.22 0.01" quat="1 0 0 0" rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_chair_seat1" type="box" pos="1.05 1.4 0.48" size="0.24 0.24 0.04" quat="1 0 0 0" rgba="0.15 0.15 0.18 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_chair_back1" type="box" pos="0.82 1.4 0.80" size="0.03 0.22 0.28" quat="1 0 0 0" rgba="0.15 0.15 0.18 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_chair_post1" type="cylinder" pos="1.05 1.4 0.24" size="0.03 0.22" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_plant_pot" type="cylinder" pos="2.3 1.9 0.25" size="0.18 0.25" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_plant" type="sphere" pos="2.3 1.9 0.82" size="0.35" rgba="0.20 0.55 0.28 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_cabinet" type="box" pos="2.35 -1.8 0.55" size="0.22 0.35 0.55" quat="1 0 0 0" rgba="0.70 0.72 0.75 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="o_light1" type="cylinder" pos="0.6 0 2.55" size="0.4 0.02" rgba="1.0 1.0 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="o_monitor0" type="box" pos="1.95 -1.45 1.02" size="0.02 0.30 0.18" quat="1 0 0 0" rgba="0.08 0.08 0.10 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="o_monitor1" type="box" pos="1.95 1.45 1.02" size="0.02 0.30 0.18" quat="1 0 0 0" rgba="0.08 0.08 0.10 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_leg_l" type="capsule" fromto="0.78 0.10 0.06 0.78 0.10 0.86" size="0.065" rgba="0.25 0.28 0.35 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_leg_r" type="capsule" fromto="0.78 -0.10 0.06 0.78 -0.10 0.86" size="0.065" rgba="0.25 0.28 0.35 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_shoe_l" type="box" pos="0.74 0.10 0.03" size="0.12 0.05 0.03" quat="1 0 0 0" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" group="1"/>
@@ -51,6 +37,17 @@
     <geom name="p_arm_r_up" type="capsule" fromto="0.78 -0.22 1.40 0.60 -0.14 1.12" size="0.045" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_arm_r_lo" type="capsule" fromto="0.60 -0.14 1.12 0.36 -0.05 0.96" size="0.04" rgba="0.95 0.80 0.70 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_hand_r" type="sphere" pos="0.335 -0.04 0.955" size="0.045" rgba="0.95 0.80 0.70 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_1_desk_a01" type="mesh" mesh="m_desk_a01" pos="1.700 -1.450 0.000" quat="1.00000 0 0 0.00000" rgba="0.90 0.88 0.84 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_2_chair_office_amf_black_a" type="mesh" mesh="m_chair_office_amf_black_a01" pos="1.050 -1.457 0.002" quat="0.00000 0 0 1.00000" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_3_desk_a01" type="mesh" mesh="m_desk_a01" pos="1.700 1.450 0.000" quat="1.00000 0 0 0.00000" rgba="0.90 0.88 0.84 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_4_chair_office_amf_black_a" type="mesh" mesh="m_chair_office_amf_black_a01" pos="1.050 1.443 0.002" quat="0.00000 0 0 1.00000" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_5_cabinet_file_a02" type="mesh" mesh="m_cabinet_file_a02" pos="2.306 -0.168 0.000" quat="0.70711 0 0 0.70711" rgba="0.70 0.72 0.75 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_6_water_cooler_a01" type="mesh" mesh="m_water_cooler_a01" pos="-1.365 1.871 0.000" quat="1.00000 0 0 0.00000" rgba="0.85 0.88 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_7_misc_glass_vase_a01" type="mesh" mesh="m_misc_glass_vase_a01" pos="1.550 1.200 0.760" quat="1.00000 0 0 0.00000" rgba="0.60 0.85 0.75 0.8" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_8_box_corrugated_brown_b10" type="mesh" mesh="m_box_corrugated_brown_b10" pos="-1.300 -1.850 0.000" quat="1.00000 0 0 0.00000" rgba="0.65 0.48 0.30 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_9_box_corrugated_brown_b10" type="mesh" mesh="m_box_corrugated_brown_b10" pos="-0.850 -1.850 0.000" quat="1.00000 0 0 0.00000" rgba="0.70 0.55 0.35 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_10_lamp_ceiling_1m_rectangl" type="mesh" mesh="m_lamp_ceiling_1m_rectangle_a01" pos="0.800 0.000 2.299" quat="1.00000 0 0 0.00000" rgba="1.0 1.0 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_11_blinds_window_2m_closed_" type="mesh" mesh="m_blinds_window_2m_closed_a01" pos="0.439 2.093 1.600" quat="0.70711 0 0 0.70711" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
     <geom name="table_geom" type="box" size="0.15 0.25 0.355" pos="0.29 0 0.355" rgba="0.70 0.72 0.75 1"/>
     <geom name="brace_front_geom" type="box" size="0.008 0.04 0.08" pos="0.094 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
     <geom name="brace_back_geom" type="box" size="0.008 0.1 0.08" pos="-0.086 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
