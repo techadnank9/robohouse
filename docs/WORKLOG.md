@@ -5,6 +5,13 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 ## 18:30 Lane A (after the freeze): dressed Unity scene for the mug handover
 - `unity_real_scene/`: one successful mug handover played back in a furnished Unity room with a person (Poly Haven CC0 furniture and lighting, Microsoft Rocketbox avatar, MIT). Video, still, builder script and motion exporter. Render only: the person is static, nothing is released, furniture has no physics. Assets not committed.
 
+## 2026-12-13 Codex: cup PPO diagnosis and dense-reward experiment (uncommitted)
+- Added `nist_arena/cup_handover_g1_learn/` with byte-identical props and unchanged success/reset/action contract; corrected wrist reach geometry, staged contact-gated rewards and dt-aware terminal bonus. No Kinema vendor changes.
+- Matched 92,160-step CPU PPO runs: fixed-seed learn-task return -8.253 -> 17.207 -> 21.583 -> 23.414 at iterations 0/40/80/120; mean wrist reach .399/.398 m -> .103/.151 m. Original and variant both 0/16 successes; no learned pickup claim. Raw diagnostic trials/checkpoints and exact GPU command are linked in `.codex-logs/policy_report.md`.
+- Lower-noise/longer-horizon matched runs and unsuccessful neural imitation probes also recorded in the report. These are experiments, not benchmark submissions. B7's separate BC implementation was not changed.
+- Verified identical props and success dependencies, consecutive-contact hold semantics and terminal reward. Project tests: 110 passed, 1 skipped before and after; repo-wide pytest collection fails on three pre-existing downloaded Unitree SDK examples. `git diff --check` passes. Pull/rebase blocked by existing unstaged changes; user explicitly requested no commit/push.
+- Open: reliable learned bilateral clamp, lift and hold, multi-seed training validation and GPU/CPU physics parity.
+
 ## 17:10 Lane A: one-hand mug pick-up, first version, 22/50
 - `nist_arena/cup_onehand_g1/`: mug with an overhead hook handle; the G1's right wrist slides under the bar and lifts (no fingers on this model, so a hook, not a grasp). Controller mode `one_hand`. `suites/g1_cup_onehand.yaml`, run in `examples/g1_cup_onehand/`: 22/50, verify 50/50. Two-arm mug re-run after the controller change: still 49/50. 100 tests pass.
 - Open: 28/50 failures not diagnosed; no baseline run.

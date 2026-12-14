@@ -21,7 +21,7 @@ spec = ROOT / {"mug": "nist_arena/cup_handover_g1/task.yaml", "can": "nist_arena
 task = make_task("spec", spec=str(spec)); be = MujocoCpuBackend(nthread=1)
 env = KinemaVecEnv(task, be, 1, seed=42, stagger=False); env.reset(); m = be.model
 import os
-eye = np.array([float(v) for v in os.environ.get("HB_EYE", "-0.55,-1.75,1.75").split(",")]); tgt = np.array([0.75, 0.15, 1.0])
+eye = np.array([float(v) for v in os.environ.get("HB_EYE", "-1.6,-2.9,2.3").split(",")]); tgt = np.array([0.75, 0.15, 1.0])
 f = (tgt - eye) / np.linalg.norm(tgt - eye); x = np.cross(f, [0, 0, 1]); x /= np.linalg.norm(x); y = np.cross(x, f)
 q = np.zeros(4); mujoco.mju_mat2Quat(q, np.stack([x, y, -f], axis=1).flatten())
 free = [j for j in range(m.njnt) if m.jnt_type[j] == 0]

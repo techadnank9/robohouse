@@ -14,14 +14,14 @@
     <mesh name="m_water_cooler_a01" file="../../assets/sand3d/water_cooler_a01.stl"/>
   </asset>
   <worldbody>
-    <geom name="floor_finish" type="box" pos="0.4 0 -0.002" size="2.2 2.2 0.004" quat="1 0 0 0" rgba="0.48 0.32 0.20 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="wall_back" type="box" pos="2.6 0 1.3" size="0.03 2.2 1.3" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="wall_left" type="box" pos="0.4 2.2 1.3" size="2.2 0.03 1.3" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="wall_right_low" type="box" pos="-1.2 -2.2 1.3" size="0.6 0.03 1.3" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="wall_behind" type="box" pos="-1.8000000000000003 0 1.3" size="0.03 2.2 1.3" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="c_menu" type="box" pos="2.57 0 1.95" size="0.01 1.0 0.35" quat="1 0 0 0" rgba="0.08 0.08 0.08 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="c_menu_line1" type="box" pos="2.555 0 2.10" size="0.002 0.8 0.015" quat="1 0 0 0" rgba="0.95 0.95 0.9 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="c_menu_line2" type="box" pos="2.555 0 1.98" size="0.002 0.7 0.015" quat="1 0 0 0" rgba="0.95 0.95 0.9 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="floor_finish" type="box" pos="0.4 0 -0.002" size="4.0 4.0 0.004" quat="1 0 0 0" rgba="0.48 0.32 0.20 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_back" type="box" pos="4.4 0 1.5" size="0.03 4.0 1.5" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_left" type="box" pos="0.4 4.0 1.5" size="4.0 0.03 1.5" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_right_low" type="box" pos="-1.2 -4.0 1.5" size="0.6 0.03 1.5" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="wall_behind" type="box" pos="-3.6 0 1.5" size="0.03 4.0 1.5" quat="1 0 0 0" rgba="0.30 0.24 0.20 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="c_menu" type="box" pos="4.37 0 1.95" size="0.01 1.0 0.35" quat="1 0 0 0" rgba="0.08 0.08 0.08 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="c_menu_line1" type="box" pos="4.355 0 2.10" size="0.002 0.8 0.015" quat="1 0 0 0" rgba="0.95 0.95 0.9 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="c_menu_line2" type="box" pos="4.355 0 1.98" size="0.002 0.7 0.015" quat="1 0 0 0" rgba="0.95 0.95 0.9 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_leg_l" type="capsule" fromto="0.78 0.10 0.06 0.78 0.10 0.86" size="0.065" rgba="0.20 0.20 0.22 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_leg_r" type="capsule" fromto="0.78 -0.10 0.06 0.78 -0.10 0.86" size="0.065" rgba="0.20 0.20 0.22 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_shoe_l" type="box" pos="0.74 0.10 0.03" size="0.12 0.05 0.03" quat="1 0 0 0" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" group="1"/>
@@ -37,20 +37,26 @@
     <geom name="p_arm_r_up" type="capsule" fromto="0.78 -0.22 1.40 0.60 -0.14 1.12" size="0.045" rgba="0.85 0.30 0.25 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_arm_r_lo" type="capsule" fromto="0.60 -0.14 1.12 0.36 -0.05 0.96" size="0.04" rgba="0.55 0.38 0.28 1" contype="0" conaffinity="0" group="1"/>
     <geom name="p_hand_r" type="sphere" pos="0.335 -0.04 0.955" size="0.045" rgba="0.55 0.38 0.28 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_1_table_metal_stainless_a0" type="mesh" mesh="m_table_metal_stainless_a03" pos="2.199 0.000 0.795" quat="0.70711 0 0 0.70711" rgba="0.70 0.70 0.72 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_2_dishware_cup_paper_a01" type="mesh" mesh="m_dishware_cup_paper_a01" pos="2.150 -0.500 0.850" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_3_dishware_cup_paper_a01" type="mesh" mesh="m_dishware_cup_paper_a01" pos="2.200 -0.350 0.850" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_4_food_beverage_bottledDri" type="mesh" mesh="m_food_beverage_bottledDrink_b01" pos="2.200 0.400 0.850" quat="1.00000 0 0 0.00000" rgba="0.75 0.45 0.10 0.9" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_5_sofa_soft_b03" type="mesh" mesh="m_sofa_soft_b03" pos="0.457 1.870 0.000" quat="1.00000 0 0 0.00000" rgba="0.45 0.25 0.18 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_6_furniture_table_coffee_l" type="mesh" mesh="m_furniture_table_coffee_low_a01" pos="0.400 1.150 -0.001" quat="0.70711 0 0 0.70711" rgba="0.30 0.20 0.12 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_7_misc_glass_vase_a01" type="mesh" mesh="m_misc_glass_vase_a01" pos="0.200 1.150 0.440" quat="1.00000 0 0 0.00000" rgba="0.60 0.85 0.75 0.8" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_8_dishware_cup_paper_a01" type="mesh" mesh="m_dishware_cup_paper_a01" pos="0.600 1.100 0.440" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_9_table_bedside_b01" type="mesh" mesh="m_table_bedside_b01" pos="-1.191 1.738 0.000" quat="1.00000 0 0 0.00000" rgba="0.35 0.22 0.13 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_10_lamp_table_bedside_a01" type="mesh" mesh="m_lamp_table_bedside_a01" pos="-1.192 1.813 0.890" quat="1.00000 0 0 0.00000" rgba="1.0 0.85 0.55 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_11_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.699 -0.610 0.000" quat="1.00000 0 0 0.00000" rgba="0.55 0.25 0.15 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_12_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.699 0.590 0.000" quat="1.00000 0 0 0.00000" rgba="0.55 0.25 0.15 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_1_table_metal_stainless_a0" type="mesh" mesh="m_table_metal_stainless_a03" pos="3.999 0.000 0.795" quat="0.70711 0 0 0.70711" rgba="0.70 0.70 0.72 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_2_dishware_cup_paper_a01" type="mesh" mesh="m_dishware_cup_paper_a01" pos="3.950 -0.750 0.850" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_3_dishware_cup_paper_a01" type="mesh" mesh="m_dishware_cup_paper_a01" pos="4.000 -0.525 0.850" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_4_food_beverage_bottledDri" type="mesh" mesh="m_food_beverage_bottledDrink_b01" pos="4.000 0.600 0.850" quat="1.00000 0 0 0.00000" rgba="0.75 0.45 0.10 0.9" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_5_sofa_soft_b03" type="mesh" mesh="m_sofa_soft_b03" pos="0.457 3.670 0.000" quat="1.00000 0 0 0.00000" rgba="0.45 0.25 0.18 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_6_furniture_table_coffee_l" type="mesh" mesh="m_furniture_table_coffee_low_a01" pos="0.400 1.725 -0.001" quat="0.70711 0 0 0.70711" rgba="0.30 0.20 0.12 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_7_misc_glass_vase_a01" type="mesh" mesh="m_misc_glass_vase_a01" pos="0.200 1.725 0.440" quat="1.00000 0 0 0.00000" rgba="0.60 0.85 0.75 0.8" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_8_dishware_cup_paper_a01" type="mesh" mesh="m_dishware_cup_paper_a01" pos="0.600 1.650 0.440" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_9_table_bedside_b01" type="mesh" mesh="m_table_bedside_b01" pos="-1.911 3.538 0.000" quat="1.00000 0 0 0.00000" rgba="0.35 0.22 0.13 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_10_lamp_table_bedside_a01" type="mesh" mesh="m_lamp_table_bedside_a01" pos="-1.912 3.613 0.890" quat="1.00000 0 0 0.00000" rgba="1.0 0.85 0.55 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_11_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.699 -0.910 0.000" quat="1.00000 0 0 0.00000" rgba="0.55 0.25 0.15 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_12_stool_mobile_padded_viny" type="mesh" mesh="m_stool_mobile_padded_vinyl_a01" pos="1.699 0.890 0.000" quat="1.00000 0 0 0.00000" rgba="0.55 0.25 0.15 1" contype="0" conaffinity="0" group="1"/>
     <geom name="s3d_13_lamp_ceiling_1m_rectangl" type="mesh" mesh="m_lamp_ceiling_1m_rectangle_a01" pos="1.200 0.000 2.249" quat="1.00000 0 0 0.00000" rgba="1.0 0.80 0.45 1" contype="0" conaffinity="0" group="1"/>
-    <geom name="s3d_14_water_cooler_a01" type="mesh" mesh="m_water_cooler_a01" pos="-1.365 -1.779 0.000" quat="1.00000 0 0 0.00000" rgba="0.85 0.88 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_14_water_cooler_a01" type="mesh" mesh="m_water_cooler_a01" pos="-2.145 -3.579 0.000" quat="1.00000 0 0 0.00000" rgba="0.85 0.88 0.92 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_15_sofa_soft_b03" type="mesh" mesh="m_sofa_soft_b03" pos="-3.257 -3.920 0.000" quat="0.00000 0 0 1.00000" rgba="0.25 0.35 0.30 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_16_furniture_table_coffee_l" type="mesh" mesh="m_furniture_table_coffee_low_a01" pos="-3.200 -1.950 -0.001" quat="0.70711 0 0 0.70711" rgba="0.30 0.20 0.12 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_17_dishware_cup_paper_a01" type="mesh" mesh="m_dishware_cup_paper_a01" pos="-3.360 -1.950 0.440" quat="1.00000 0 0 0.00000" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_18_table_bedside_b01" type="mesh" mesh="m_table_bedside_b01" pos="1.509 -3.962 0.000" quat="1.00000 0 0 0.00000" rgba="0.35 0.22 0.13 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_19_lamp_table_bedside_a01" type="mesh" mesh="m_lamp_table_bedside_a01" pos="1.508 -3.887 0.890" quat="1.00000 0 0 0.00000" rgba="1.0 0.85 0.55 1" contype="0" conaffinity="0" group="1"/>
+    <geom name="s3d_20_misc_glass_vase_a01" type="mesh" mesh="m_misc_glass_vase_a01" pos="4.000 1.200 0.850" quat="1.00000 0 0 0.00000" rgba="0.60 0.85 0.75 0.8" contype="0" conaffinity="0" group="1"/>
     <geom name="table_geom" type="box" size="0.15 0.25 0.355" pos="0.29 0 0.355" rgba="0.35 0.22 0.13 1"/>
     <geom name="brace_front_geom" type="box" size="0.008 0.04 0.08" pos="0.094 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
     <geom name="brace_back_geom" type="box" size="0.008 0.1 0.08" pos="-0.086 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
