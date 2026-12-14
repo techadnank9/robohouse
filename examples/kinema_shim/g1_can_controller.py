@@ -7,7 +7,7 @@ Modes: full (gentle squeeze) | firm_squeeze | no_raise (skips the raise step: ar
 import numpy as np
 
 JOINTS = ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_roll", "wrist_pitch", "wrist_yaw")
-MODES = ("full", "firm_squeeze", "no_raise")
+MODES = ("full", "firm_squeeze", "no_raise", "one_hand")
 OFF = np.array([0.02, 0.0, 0.0])   # centre of the wrist link's collision box (the hand shell does not collide)
 WIDE, STEP, LIFT_STEP, FWD, GRIP_HEIGHT, HOLD, SCALE = 0.17, 0.012, 0.004, 0.015, 0.04, 15, 0.8
 
@@ -34,6 +34,7 @@ class G1CanHandover:
         names = [model.body(i).name for i in range(model.nbody)]
         self.can = model.body("props/cup" if "props/cup" in names else "props/can").id   # mug or can
         self.phase = self.timer = self.held = self.t = 0
+        self.bias = np.zeros(3)
 
     def _point(self, qpos, a):
         mj, kd = self.mj, self.kd
@@ -45,7 +46,36 @@ class G1CanHandover:
         mj.mj_jac(self.m, kd, jac, None, p, a["body"])
         return p.copy(), jac[:, a["v"]]
 
+    def act_one_hand(self, d, goal):
+        """Right wrist only: go beside the mug at hook height, slide under the overhead bar, lift to the goal."""
+        can = d.xpos[self.can].copy(); goal = np.asarray(goal, dtype=float)
+        a = self.arms[1]
+        here = d.xpos[a["body"]] + d.xmat[a["body"]].reshape(3, 3) @ OFF
+        p, step = self.phase, STEP
+        if p == 0:
+            tg = np.array([can[0] + 0.005, can[1] - 0.17, can[2] + 0.15])
+        elif p == 1:
+            tg = np.array([can[0] + 0.005, can[1], can[2] + 0.15])
+        else:
+            tg, step = np.array([goal[0] + 0.005, goal[1], goal[2] + 0.20]), LIFT_STEP
+        self.timer += 1
+        if p < 2 and (float(np.linalg.norm(here - tg)) < 0.02 or self.timer > 100):
+            self.phase, self.timer = p + 1, 0
+        qpos = d.qpos.copy(); qpos[a["q"]] = a["cmd"]
+        pc, jac = self._point(qpos, a)
+        if float(np.linalg.norm(tg + self.bias - pc)) < 2 * step:   # the arm sags under position control: integrate the error
+            self.bias = np.clip(self.bias + 0.1 * (tg - here), -0.1, 0.1)
+        dx = tg + self.bias - pc; n = float(np.linalg.norm(dx))
+        if n > step:
+            dx *= step / n
+        a["cmd"] = np.clip(a["cmd"] + jac.T @ np.linalg.solve(jac @ jac.T + 1e-3 * np.eye(3), dx), a["lo"], a["hi"])
+        action = np.zeros(14, dtype=np.float32)
+        action[7:] = (a["cmd"] - a["home"]) / SCALE
+        return np.clip(action, -1.5, 1.5)
+
     def act(self, d, goal):
+        if self.mode == "one_hand":
+            return self.act_one_hand(d, goal)
         """d: the env's MjData; goal: handover point (3,). Returns the 14 actions (left arm, then right)."""
         m = self.m
         can = d.xpos[self.can].copy()

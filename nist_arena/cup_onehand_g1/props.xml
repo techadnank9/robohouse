@@ -1,0 +1,32 @@
+<!-- hbench-built stand-in (hand-written MJCF, not a Unity export, not the official arena): a tall hollow mug, 14 cm high and 9 cm across (16 wall segments, base, an overhead hook handle (post on the far side, bar back over the mug) for a one-wrist lift) on a table in front of a braced Unitree G1 -->
+<mujoco>
+  <worldbody>
+    <geom name="table_geom" type="box" size="0.15 0.25 0.355" pos="0.29 0 0.355" rgba="0.45 0.35 0.25 1"/>
+    <geom name="brace_front_geom" type="box" size="0.008 0.04 0.08" pos="0.094 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <geom name="brace_back_geom" type="box" size="0.008 0.1 0.08" pos="-0.086 0 0.93" quat="1 0 0 0" rgba="0.55 0.55 0.6 1"/>
+    <body name="cup" pos="0.20 0 0.781">
+      <freejoint name="cup_free"/>
+      <geom name="cup_wall0" type="box" size="0.003 0.0094 0.065" pos="0.0420 0.0000 0.005" quat="1.00000 0 0 0.00000" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall1" type="box" size="0.003 0.0094 0.065" pos="0.0388 0.0161 0.005" quat="0.98079 0 0 0.19509" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall2" type="box" size="0.003 0.0094 0.065" pos="0.0297 0.0297 0.005" quat="0.92388 0 0 0.38268" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall3" type="box" size="0.003 0.0094 0.065" pos="0.0161 0.0388 0.005" quat="0.83147 0 0 0.55557" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall4" type="box" size="0.003 0.0094 0.065" pos="0.0000 0.0420 0.005" quat="0.70711 0 0 0.70711" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall5" type="box" size="0.003 0.0094 0.065" pos="-0.0161 0.0388 0.005" quat="0.55557 0 0 0.83147" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall6" type="box" size="0.003 0.0094 0.065" pos="-0.0297 0.0297 0.005" quat="0.38268 0 0 0.92388" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall7" type="box" size="0.003 0.0094 0.065" pos="-0.0388 0.0161 0.005" quat="0.19509 0 0 0.98079" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall8" type="box" size="0.003 0.0094 0.065" pos="-0.0420 0.0000 0.005" quat="0.00000 0 0 1.00000" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall9" type="box" size="0.003 0.0094 0.065" pos="-0.0388 -0.0161 0.005" quat="-0.19509 0 0 0.98079" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall10" type="box" size="0.003 0.0094 0.065" pos="-0.0297 -0.0297 0.005" quat="-0.38268 0 0 0.92388" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall11" type="box" size="0.003 0.0094 0.065" pos="-0.0161 -0.0388 0.005" quat="-0.55557 0 0 0.83147" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall12" type="box" size="0.003 0.0094 0.065" pos="-0.0000 -0.0420 0.005" quat="-0.70711 0 0 0.70711" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall13" type="box" size="0.003 0.0094 0.065" pos="0.0161 -0.0388 0.005" quat="-0.83147 0 0 0.55557" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall14" type="box" size="0.003 0.0094 0.065" pos="0.0297 -0.0297 0.005" quat="-0.92388 0 0 0.38268" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_wall15" type="box" size="0.003 0.0094 0.065" pos="0.0388 -0.0161 0.005" quat="-0.98079 0 0 0.19509" mass="0.01" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_base" type="cylinder" size="0.045 0.005" pos="0 0 -0.065" mass="0.03" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_drink" type="cylinder" size="0.038 0.002" pos="0 0 0.045" mass="0.001" contype="0" conaffinity="0" rgba="0.25 0.13 0.05 1"/>
+      <geom name="cup_hook_post" type="box" size="0.006 0.008 0.091" pos="0.051 0 0.155" mass="0.004" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_hook_bar" type="box" size="0.062 0.008 0.006" pos="-0.005 0 0.240" mass="0.004" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+      <geom name="cup_hook_lip" type="box" size="0.005 0.008 0.03" pos="-0.062 0 0.212" mass="0.001" friction="2 0.02 0.001" condim="4" rgba="0.10 0.40 0.85 1"/>
+    </body>
+  </worldbody>
+</mujoco>
