@@ -1,0 +1,3 @@
+carcass
+drawer_front
+pull_bar

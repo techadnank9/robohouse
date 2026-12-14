@@ -2,6 +2,12 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 16:15 Lane A: Unity render-server video and Domain Randomizer dataset
+- Render server (Kinema module 6): built the render player and rendered an 8 s, 1280x720 URP video of the G1 opening the drawer (400 frames, 18 episodes). Recipe and a macOS gotcha in `docs/UNITY_RENDER_AND_DR.md`.
+- Domain Randomizer: `unity/Assets/HBenchArena/Editor/StandinDrDataset.cs` builds a scenario on the drawer station (drawer opening, light, camera); a headless run wrote 40 labelled frames (carcass, drawer_front, pull_bar; 120 instances), exit code 0. Text outputs in `examples/dr_drawer_dataset/`.
+- Not committed: the video and the images (pending an OK from Ultimate Bots on publishing renders). They are on Kaushik's Mac.
+- Open: dataset is not used by any policy (ours are state-based); colour randomization had no visible effect; video camera angle hides the hand.
+
 ## 15:55 Lane B: experimental G1 can pick-up and handover tasks (no passing policy yet)
 - `nist_arena_standin/can_pickup_g1` and `can_handover_g1`: hand-written MJCF + task.yaml (not Unity exports). Braced G1, both arms, clamp a can between the wrists and lift it 8 cm / hold it at a handover point. Thresholds ours, provisional. Details and train command in `can_pickup_g1/README.md`.
 - Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.

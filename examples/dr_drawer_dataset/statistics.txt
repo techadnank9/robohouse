@@ -1,0 +1,13 @@
+Dataset statistics
+==================
+frames: 40 (40 with objects)
+instances: 120  per-frame min/avg/max: 3/3/3
+
+per class (instances / frames):
+  carcass: 40 / 40
+  drawer_front: 40 / 40
+  pull_bar: 40 / 40
+
+distance histogram: <5m=120, 5-10m=0, 10-20m=0, 20-30m=0, 30-50m=0, >50m=0
+pixel-area histogram: <16px=0, 16-64px=0, 64-256px=0, 256-1024px=2, 1024-4096px=38, >4096px=80
+splits: train=32 val=4 test=4 

@@ -1,0 +1,7 @@
+{
+  "classes": [
+    {"id": 1, "name": "carcass", "color_rgb": [85, 131, 242], "class_index": 0},
+    {"id": 2, "name": "drawer_front", "color_rgb": [177, 242, 85], "class_index": 1},
+    {"id": 3, "name": "pull_bar", "color_rgb": [242, 85, 223], "class_index": 2}
+  ]
+}
