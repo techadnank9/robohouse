@@ -92,6 +92,11 @@ def _adapter_from_manifest(manifest: dict, overrides: dict):
     import os
     kwargs = {k: (os.path.expanduser(v).replace(" ~/", " " + os.path.expanduser("~/")) if isinstance(v, str) else v)
               for k, v in dict(ad.get("adapter_kwargs") or {}).items()}  # manifests store home as ~
+    import re
+    repo = str(Path(__file__).resolve().parents[1])
+    for k, v in list(kwargs.items()):   # paths into another machine's checkout -> this checkout
+        if isinstance(v, str):
+            kwargs[k] = re.sub(r"\S*?/((?:third_party|examples)/)", lambda m: f"{repo}/{m.group(1)}", v)
     kwargs.update(overrides)
     return ad["name"], get_adapter(ad["name"], **kwargs)
 
