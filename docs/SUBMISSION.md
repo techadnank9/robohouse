@@ -37,7 +37,8 @@ Humanoid capability is reported as demo videos and single success rates, with no
    - Review caught an exploit: version 1 of the drawer could be opened without its bar (fingers wedged behind the panel). We withdrew those results and fixed the scene (v2), which is exactly why a benchmark needs inspectable trials.
 3. **Latency:**
    - Policy inference: 0.0333 ms in PyTorch vs 0.0061 ms in ONNX Runtime (5.5×), with actions matching to 1.9e-06.
-   - The control loop gains only 3.7%, because physics is 96% of each tick. Both clear the required 50 Hz by 26×.
+   - Same on a humanoid: the Unitree G1 drawer policy goes from 0.0452 ms to 0.0070 ms (6.5×), actions matching to 2.4e-06 (`docs/LATENCY.md`).
+   - The control loop gains only 1.4% (G1) to 3.9%, because physics is 96 to 98% of each tick. Every policy clears the required 50 Hz by at least 7×.
    - hbench's `--workers 4` runs trials 1.66× faster with identical hashes.
 4. **Reproducibility:** 1,875 real-physics trials across all committed runs, every one reproduced exactly on rerun.
 
