@@ -1,0 +1,9 @@
+--- a/02_task_definition/python/src/taskdef/tasks/declarative/task.py
++++ b/02_task_definition/python/src/taskdef/tasks/declarative/task.py
+@@
+     "robot",
++    "robot_variant",  # hbench patch: MJCF variant, e.g. scene_with_hands.xml (G1 with Dex3 hands)
+     "props",
+@@
+-        scene = robot_scene(sp["robot"])
++        scene = robot_scene(sp["robot"], sp.get("robot_variant", "scene.xml"))
