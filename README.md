@@ -6,6 +6,22 @@ hbench runs a humanoid through seeded, NIST-style tasks and writes a scorecard a
 
 > Agents and teammates: start with [HANDOFF.md](HANDOFF.md) (current status, blockers, next steps) , [TASKS.md](TASKS.md) (pending work and owners) and [docs/WORKLOG.md](docs/WORKLOG.md) (what changed, newest first).
 
+
+## Live in Unity: Unitree G1 picks up a mug and hands it over
+
+![G1 mug handover rendered live in Unity (URP)](docs/media/unity_live_mug_1.png)
+
+MuJoCo (through Kinema) steps the physics and the grasp/handover controller; Kinema's Unity render player draws every
+frame live with URP lighting and shadows. Mug handover: **49/50** through hbench, reproduced 50/50.
+
+```bash
+RENDERLINK_PLAYER=$PWD/scripts/kinema_player_big.sh HB_SHADING=urp \
+  third_party/kinema/kinema-modules/.venv-kinema/bin/python scripts/unity_live.py mug   # or: can
+```
+
+![Results](docs/media/results.png)
+![Infrastructure](docs/media/infra.png)
+
 ## Headline results (simulation, every trial reproduced)
 
 **Unitree G1 walking** with Unitree's own pretrained policy, MuJoCo, 40 seeded trials per task per controller (`examples/g1_walk/`):
