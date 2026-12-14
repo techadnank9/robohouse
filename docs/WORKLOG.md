@@ -2,6 +2,10 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 19:00 GPU runs stopped, results archived (Lane C)
+- Nebius H200 VM shut down after saving logs/checkpoints to `docs/training/gpu_runs/`. PPO fine-tune of the behaviour-cloned can policy (`can_bc_ft_gpu`): 62.6% training-rollout success at it 220 (not a held-out eval). PPO from scratch on v2 rewards: rising return, 0% success at it 580.
+- Unity: handover scene plays in the Editor (`unity_real_scene/HBenchTrajPlayer.cs`, menu HBench > Make Handover Scene Playable); screen recording `docs/media/videos/unity_editor_handover.mp4`; Dex3 handover videos in kitchen/cafe/office.
+
 ## 18:35 Lane A (after the freeze): can handover rendered in the Unity scene
 - `unity_real_scene/`: the `can_give_g1` episode rendered with a modelled drink can (generic label) and a seated avatar whose arm follows the simulated hand frame by frame. Video, still, label texture, updated builder and exporter.
 

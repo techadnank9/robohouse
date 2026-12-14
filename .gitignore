@@ -10,3 +10,4 @@ site/
 nist_arena_rebuilt/
 .venv-sand3d/
 third_party/sand3d_assets/*.parquet
+results/
