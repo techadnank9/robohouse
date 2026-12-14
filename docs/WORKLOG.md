@@ -2,6 +2,9 @@
 
 All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: what changed, how it was verified, what is open.
 
+## 18:35 Lane A (after the freeze): can handover rendered in the Unity scene
+- `unity_real_scene/`: the `can_give_g1` episode rendered with a modelled drink can (generic label) and a seated avatar whose arm follows the simulated hand frame by frame. Video, still, label texture, updated builder and exporter.
+
 ## 2026-12-13 Codex: natural right-hand Dex3 can handover (uncommitted)
 - New `nist_arena/can_hand_g1_dex3/`: real-size 66 × 122 mm can, colliding Dex3 fingers, unchanged torso brace and compliant receiving palm. Right arm pose IK + thumb/index/middle closure, upright chest-height carry, contact-force-gated release and initial retraction; left arm relaxed. No robot-object weld or object pose overrides.
 - Full controller **50/50 (Wilson 95% 92.9–100%)**, no-finger-close **0/50 (0–7.1%)**; both **50/50 fully reproduced**, matched seeds, no transport crashes in final runs. Curated evidence `examples/g1_dex3_can_handover/`. Initial over-parallelized runs with transport timeouts archived in `.codex-logs/dex3/interrupted_parallel_runs/`; complete suites rerun with one worker each.

@@ -1,4 +1,4 @@
-// Builds a dressed handover scene and renders recorded G1 mug, can or bottle handovers.
+// Builds a dressed handover scene from openly licensed assets and renders the G1's recorded mug handover in it.
 // Assets: Poly Haven (CC0) furniture, textures and HDRI; Microsoft Rocketbox avatar (MIT). Robot motion: Assets/Real/traj.json.
 using System.Collections.Generic;
 using System.IO;
@@ -13,7 +13,7 @@ public static class RealScene
 {
     const string A = "Assets/Real/";
     [System.Serializable] class Geom { public int body; public string obj; public float r, g, b; }
-    [System.Serializable] class Traj { public int nframes, nbodies; public string[] names; public Geom[] geoms; public float[] data; public float[] goal; public float[] palm; public string kind; public float object_radius, object_height; }
+    [System.Serializable] class Traj { public int nframes, nbodies; public string[] names; public Geom[] geoms; public float[] data; public float[] goal; public float[] palm; public string kind; public int hand; }
 
     static string Arg(string k, string d) { var a = System.Environment.GetCommandLineArgs(); int i = System.Array.IndexOf(a, k); return i >= 0 && i + 1 < a.Length ? a[i + 1] : d; }
 
@@ -95,11 +95,11 @@ public static class RealScene
 
     static Mesh Lathe(List<Vector2> prof, int seg)
     {
-        var v = new List<Vector3>(); var t = new List<int>();
-        for (int i = 0; i < prof.Count; i++) for (int s = 0; s <= seg; s++) { float a = 2 * Mathf.PI * s / seg; v.Add(new Vector3(prof[i].x * Mathf.Cos(a), prof[i].y, prof[i].x * Mathf.Sin(a))); }
+        var v = new List<Vector3>(); var t = new List<int>(); var uv = new List<Vector2>(); float y0 = prof.Min(q => q.y), y1 = prof.Max(q => q.y);
+        for (int i = 0; i < prof.Count; i++) for (int s = 0; s <= seg; s++) { float a = 2 * Mathf.PI * s / seg; v.Add(new Vector3(prof[i].x * Mathf.Cos(a), prof[i].y, prof[i].x * Mathf.Sin(a))); uv.Add(new Vector2(s / (float)seg, (prof[i].y - y0) / Mathf.Max(1e-6f, y1 - y0))); }
         for (int i = 0; i < prof.Count - 1; i++) for (int s = 0; s < seg; s++)
             { int a = i * (seg + 1) + s, b = a + 1, c = a + seg + 1, d = c + 1; t.AddRange(new[] { a, c, b, b, c, d }); }
-        var m = new Mesh(); m.SetVertices(v); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateBounds(); return m;
+        var m = new Mesh(); m.SetVertices(v); m.SetUVs(0, uv); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateBounds(); return m;
     }
     static Mesh Tube(List<Vector3> path, float rad, int seg)
     {
@@ -132,48 +132,20 @@ public static class RealScene
         return root;
     }
 
-    static GameObject Can(float radius, float height)
+    static GameObject ColaCan()   // 330 ml: 66 mm across, 122 mm high (the physics cylinder); generic label, no real brand marks
     {
-        var root = new GameObject("generic_red_cola_can");
-        float h = height / 2;
-        var red = Lit(new Color(0.72f, 0.015f, 0.025f), 0.65f, 0.3f);
-        var silver = Lit(new Color(0.75f, 0.78f, 0.81f), 0.82f, 0.8f);
-        var white = Lit(new Color(0.97f, 0.96f, 0.91f), 0.55f, 0.05f);
-        // Closed spun aluminium profile; outer envelope equals the physics cylinder.
-        MeshGo("red_body", Lathe(new List<Vector2> {
-            new Vector2(0, -h), new Vector2(radius * .86f, -h),
-            new Vector2(radius, -h + .008f), new Vector2(radius, h - .012f),
-            new Vector2(radius * .87f, h - .004f), new Vector2(0, h - .004f)
-        }, 96), red, root.transform);
-        foreach (float y in new[] { -h + .002f, h - .002f })
-        {
-            float r = radius * .90f;
-            MeshGo("silver_rolled_rim", Lathe(new List<Vector2> {
-                new Vector2(r - .002f, y - .002f), new Vector2(r + .001f, y - .002f),
-                new Vector2(r + .002f, y), new Vector2(r + .001f, y + .002f),
-                new Vector2(r - .002f, y + .002f), new Vector2(r - .002f, y - .002f)
-            }, 96), silver, root.transform);
-        }
-        MeshGo("silver_lid", Lathe(new List<Vector2> { new Vector2(radius * .88f, h - .003f), new Vector2(0, h - .003f) }, 96), silver, root.transform);
-        var tab = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        Object.DestroyImmediate(tab.GetComponent<Collider>()); tab.name = "pull_tab";
-        tab.transform.SetParent(root.transform, false); tab.transform.localPosition = new Vector3(0, h - .001f, .003f);
-        tab.transform.localScale = new Vector3(.012f, .002f, .023f); tab.GetComponent<Renderer>().sharedMaterial = silver;
-        // A generic sinusoidal white band, no logo, letters or trademark graphics.
-        var v = new List<Vector3>(); var triangles = new List<int>();
-        for (int i = 0; i <= 128; i++)
-        {
-            float a = 2 * Mathf.PI * i / 128f;
-            float y = .018f * Mathf.Sin(2 * a + .4f);
-            foreach (float edge in new[] { -.009f, .009f })
-                v.Add(new Vector3((radius + .0003f) * Mathf.Cos(a), y + edge, (radius + .0003f) * Mathf.Sin(a)));
-            if (i < 128) { int k = 2 * i; triangles.AddRange(new[] { k, k+1, k+2, k+2, k+1, k+3 }); }
-        }
-        var wave = new Mesh(); wave.SetVertices(v); wave.SetTriangles(triangles, 0); wave.RecalculateNormals(); wave.RecalculateBounds();
-        MeshGo("white_wave", wave, white, root.transform);
+        var root = new GameObject("cola_can"); const float h = 0.061f;
+        var paint = Lit(Color.white, 0.78f, 0.55f, A + "Can/label.png"); paint.SetFloat("_Cull", 0);
+        MeshGo("side", Lathe(new List<Vector2> { new Vector2(0.0330f, -h + 0.012f), new Vector2(0.0330f, h - 0.016f) }, 96), paint, root.transform);
+        var alu = Lit(new Color(0.80f, 0.81f, 0.83f), 0.82f, 1f); alu.SetFloat("_Cull", 0);
+        MeshGo("bottom", Lathe(new List<Vector2> { new Vector2(0.0330f, -h + 0.012f), new Vector2(0.0318f, -h + 0.006f), new Vector2(0.0285f, -h + 0.001f), new Vector2(0.0250f, -h), new Vector2(0.0235f, -h + 0.002f), new Vector2(0.018f, -h + 0.007f), new Vector2(0, -h + 0.009f) }, 96), alu, root.transform);
+        MeshGo("top", Lathe(new List<Vector2> { new Vector2(0.0330f, h - 0.016f), new Vector2(0.0322f, h - 0.011f), new Vector2(0.0290f, h - 0.004f), new Vector2(0.0272f, h - 0.0015f), new Vector2(0.0270f, h), new Vector2(0.0260f, h), new Vector2(0.0255f, h - 0.004f), new Vector2(0.0245f, h - 0.0055f), new Vector2(0, h - 0.0055f) }, 96), alu, root.transform);
+        var tab = GameObject.CreatePrimitive(PrimitiveType.Cylinder); Object.DestroyImmediate(tab.GetComponent<Collider>()); tab.name = "tab"; tab.transform.SetParent(root.transform, false);
+        tab.transform.localPosition = new Vector3(0.006f, h - 0.0045f, 0); tab.transform.localScale = new Vector3(0.017f, 0.0006f, 0.011f); tab.GetComponent<Renderer>().sharedMaterial = alu;
+        var hole = GameObject.CreatePrimitive(PrimitiveType.Cylinder); Object.DestroyImmediate(hole.GetComponent<Collider>()); hole.name = "opening"; hole.transform.SetParent(root.transform, false);
+        hole.transform.localPosition = new Vector3(-0.011f, h - 0.0052f, 0); hole.transform.localScale = new Vector3(0.014f, 0.0003f, 0.010f); hole.GetComponent<Renderer>().sharedMaterial = Lit(new Color(0.55f, 0.56f, 0.58f), 0.6f, 1f);
         return root;
     }
-
     static GameObject Bottle()
     {
         var root = new GameObject("bottle");
@@ -199,6 +171,20 @@ public static class RealScene
         up.rotation = Quaternion.FromToRotation(fore.position - up.position, elbow - up.position) * up.rotation;
         fore.rotation = Quaternion.FromToRotation(hand.position - fore.position, target - fore.position) * fore.rotation;
         Debug.Log("REAL reach " + hand.name + " arm " + (la + lb).ToString("F3") + " need " + toT.magnitude.ToString("F3") + " miss " + (target - hand.position).magnitude.ToString("F3"));
+    }
+    class Rig { public Transform root, up, fore, hand, f2, f0; public Transform[] spine; public Quaternion[] spineBase; public Quaternion upB, foreB, handB; public Vector3 fwd, side; }
+    static Rig rig;
+    static void PoseRig(Vector3 wrist, float lean)
+    {
+        var r = rig; if (r == null || r.up == null) return;
+        for (int i = 0; i < r.spine.Length; i++) { r.spine[i].localRotation = r.spineBase[i]; r.spine[i].rotation = Quaternion.AngleAxis(lean / r.spine.Length, r.side) * r.spine[i].rotation; }
+        r.up.localRotation = r.upB; r.fore.localRotation = r.foreB; r.hand.localRotation = r.handB;
+        Debug.Log("REAL pose lean " + lean.ToString("F1") + " spine " + r.spine.Length);
+        Reach(r.up, r.fore, r.hand, wrist, new Vector3(0, -0.9f, 0) + r.side * 0.35f);
+        Vector3 wantF = (r.fwd + Vector3.up * 0.04f).normalized;
+        r.hand.rotation = Quaternion.FromToRotation(r.f2.position - r.hand.position, wantF) * r.hand.rotation;
+        Vector3 f = (r.f2.position - r.hand.position).normalized; Vector3 n = Vector3.Cross(f, r.f0.position - r.hand.position);
+        r.hand.rotation = Quaternion.AngleAxis(Vector3.SignedAngle(Vector3.ProjectOnPlane(n, f), Vector3.up, f), f) * r.hand.rotation;
     }
     static GameObject Human(Vector3 pos, Vector3 lookAt, Vector3 rTarget, Vector3 lTarget, bool seated = false, float height = 1.68f, bool palmUp = false)
     {
@@ -231,7 +217,11 @@ public static class RealScene
                 Aim(th, cf, (fwd + new Vector3(0, -0.08f, 0) + side * (sd == "L" ? -0.12f : 0.12f)).normalized); Aim(cf, ft, (Vector3.down + fwd * 0.12f).normalized); Aim(ft, to, (fwd + Vector3.down * 0.25f).normalized);
             }
             float lean = float.Parse(Arg("-realLean", "38"));
-            foreach (var sp in new[] { "Bip01 Spine", "Bip01 Spine1", "Bip01 Spine2" }) { var t = Bone(g.transform, sp); if (t != null) t.rotation = Quaternion.AngleAxis(lean / 3f, side) * t.rotation; else Debug.LogWarning("REAL no bone " + sp); }
+            var sps = new[] { "Bip01 Spine", "Bip01 Spine1", "Bip01 Spine2" }.Select(n => Bone(g.transform, n)).Where(t => t != null).ToArray();
+            rig = new Rig { root = g.transform, spine = sps, spineBase = sps.Select(t => t.localRotation).ToArray(), fwd = fwd, side = side,
+                up = Bone(g.transform, "Bip01 R UpperArm"), fore = Bone(g.transform, "Bip01 R Forearm"), hand = Bone(g.transform, "Bip01 R Hand"), f2 = Bone(g.transform, "Bip01 R Finger2"), f0 = Bone(g.transform, "Bip01 R Finger0") };
+            if (rig.up != null) { rig.upB = rig.up.localRotation; rig.foreB = rig.fore.localRotation; rig.handB = rig.hand.localRotation; }
+            foreach (var t in sps) t.rotation = Quaternion.AngleAxis(lean / 3f, side) * t.rotation;
             Transform pel = Bone(g.transform, "Bip01 Pelvis"), toe0 = Bone(g.transform, "Bip01 L Toe0");
             if (pel != null && toe0 != null) g.transform.position += new Vector3(pos.x - pel.position.x, 0.035f - toe0.position.y, pos.z - pel.position.z);
             Debug.Log("REAL seated pelvis " + (pel != null ? pel.position.ToString("F2") : "none"));
@@ -263,23 +253,16 @@ public static class RealScene
     {
         string outDir = Arg("-realOut", "/tmp/real_frames"); int maxFrames = int.Parse(Arg("-realFrames", "100000")); int W = int.Parse(Arg("-realW", "1920")), H = int.Parse(Arg("-realH", "1080"));
         Directory.CreateDirectory(outDir);
-        ShaderUtil.allowAsyncCompilation = false;
         FixImports();
         QualitySettings.SetQualityLevel(QualitySettings.names.Length - 1, true);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var traj = JsonUtility.FromJson<Traj>(File.ReadAllText(A + Arg("-realTraj", "traj") + ".json")); bool toPalm = traj.palm != null && traj.palm.Length == 3;
-
-        // This checkout's generic Kinema profile disables HDR and clips room shadows.
-        // Prefer its existing cinematic URP profile when available; other URP projects
-        // continue to use their own assigned pipeline.
-        var cinematic = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Kinema/URP/KinemaURP_Cinematic.asset");
-        if (traj.kind == "can" && cinematic != null) QualitySettings.renderPipeline = cinematic;
+        var traj = JsonUtility.FromJson<Traj>(File.ReadAllText(A + Arg("-realTraj", "traj") + ".json")); bool toPalm = traj.palm != null && traj.palm.Length == 3; bool give = traj.hand == 1; int nRobot = traj.nbodies - 1 - (give ? 1 : 0);
 
         // lighting
         var sky = new Material(Shader.Find("Skybox/Cubemap")); sky.SetTexture("_Tex", AssetDatabase.LoadAssetAtPath<Cubemap>(A + "HDRI/room.hdr")); sky.SetFloat("_Exposure", 1.0f);
         RenderSettings.skybox = sky; RenderSettings.ambientMode = AmbientMode.Skybox; RenderSettings.ambientIntensity = 1.0f; RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox; RenderSettings.reflectionIntensity = 1f;
-        var sun = new GameObject("window_light").AddComponent<Light>(); sun.type = LightType.Directional; sun.transform.rotation = Quaternion.Euler(42, 150, 0); sun.color = new Color(1f, 0.97f, 0.92f); sun.intensity = traj.kind == "can" ? 1.2f : 2.6f; sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.85f;
-        var fill = new GameObject("fill_light").AddComponent<Light>(); fill.type = LightType.Point; fill.transform.position = new Vector3(0.3f, 2.3f, -0.4f); fill.intensity = traj.kind == "can" ? 2f : 6f; fill.range = 7f; fill.color = new Color(1f, 0.9f, 0.78f); fill.shadows = LightShadows.Soft;
+        var sun = new GameObject("window_light").AddComponent<Light>(); sun.type = LightType.Directional; sun.transform.rotation = Quaternion.Euler(42, 150, 0); sun.color = new Color(1f, 0.97f, 0.92f); sun.intensity = 2.6f; sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.85f;
+        var fill = new GameObject("fill_light").AddComponent<Light>(); fill.type = LightType.Point; fill.transform.position = new Vector3(0.3f, 2.3f, -0.4f); fill.intensity = 6f; fill.range = 7f; fill.color = new Color(1f, 0.9f, 0.78f); fill.shadows = LightShadows.Soft;
         DynamicGI.UpdateEnvironment();
 
         // room
@@ -293,13 +276,14 @@ public static class RealScene
         Furniture("small_wooden_table_01", new Vector3(0.29f, 0, 0), 0, new Vector3(0.30f, 0.71f, 0.50f));
         Furniture("wooden_bookshelf_worn", new Vector3(-1.25f, 0, 2.25f), 0);
         Furniture("potted_plant_02", new Vector3(-0.1f, 0, 2.15f), 0);
-        if (toPalm) Furniture("modern_arm_chair_01", new Vector3(float.Parse(Arg("-realSeatX", "0.79")) + 0.10f, 0, 0), float.Parse(Arg("-realChairYaw", "-90")));
+        if (give) Furniture("modern_arm_chair_01", new Vector3(float.Parse(Arg("-realGiveSeatX", "0.87")) + 0.10f, 0, 0), -90);
+        else if (toPalm) Furniture("modern_arm_chair_01", new Vector3(float.Parse(Arg("-realSeatX", "0.79")) + 0.10f, 0, 0), float.Parse(Arg("-realChairYaw", "-90")));
         else Furniture("modern_arm_chair_01", new Vector3(1.75f, 0, 1.75f), 180);
         Furniture("side_table_01", new Vector3(2.75f, 0, 2.1f), 0);
 
         // robot
         var robot = new GameObject("unitree_g1"); var bodies = new Transform[traj.nbodies]; var matCache = new Dictionary<string, Material>();
-        for (int i = 0; i < traj.nbodies; i++) { var go = i == traj.nbodies - 1 ? (traj.kind == "can" ? Can(traj.object_radius, traj.object_height) : traj.kind == "bottle" ? Bottle() : Mug()) : new GameObject(traj.names[i]); if (i < traj.nbodies - 1) go.transform.SetParent(robot.transform, false); bodies[i] = go.transform; }
+        for (int i = 0; i < traj.nbodies; i++) { var go = i == traj.nbodies - 1 ? (traj.kind == "cola" ? ColaCan() : traj.kind == "bottle" ? Bottle() : Mug()) : new GameObject(traj.names[i]); if (i < nRobot) go.transform.SetParent(robot.transform, false); bodies[i] = go.transform; }
         foreach (var ge in traj.geoms)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(A + "G1/" + ge.obj + ".obj"); if (prefab == null) continue;
@@ -314,22 +298,12 @@ public static class RealScene
 
         // person, hands just beyond the handover point
         Vector3 goal = new Vector3(traj.goal[0], traj.goal[1], traj.goal[2]);
-        if (toPalm)
+        Vector3 wristOff = give ? new Vector3(0.045f, -0.004f, 0f) : new Vector3(0.085f, -0.022f, 0f); float gx = float.Parse(Arg("-realGiveSeatX", "0.87"));
+        if (give) Human(new Vector3(gx, 0, 0), new Vector3(0, 0, 0), new Vector3(0.6f, 0.82f, 0), new Vector3(gx - 0.30f, 0.50f, -0.15f), true, 1.66f, false);
+        else if (toPalm)
         {
             Vector3 palm = new Vector3(traj.palm[0], traj.palm[1], traj.palm[2]); float sx = float.Parse(Arg("-realSeatX", "0.79"));
             Human(new Vector3(sx, 0, 0), new Vector3(0, 0, 0), palm + new Vector3(0.085f, -0.022f, 0.0f), new Vector3(sx - 0.38f, 0.60f, -0.20f), true, 1.66f, true);
-        }
-        else if (traj.kind == "can")
-        {
-            // Render-only receiving pose: the simulated can stays clamped by the robot.
-            var person = Human(new Vector3(0.70f, 0, 0), Vector3.zero,
-                goal + new Vector3(0.15f, -0.025f, 0.09f), goal + new Vector3(0.15f, -0.025f, -0.09f), false, 1.58f);
-            foreach (var sd in new[] { "R", "L" })
-            {
-                var hand = Bone(person.transform, "Bip01 " + sd + " Hand");
-                var finger = Bone(person.transform, "Bip01 " + sd + " Finger2");
-                Aim(hand, finger, new Vector3(-1, 0.15f, 0));
-            }
         }
         else Human(new Vector3(0.80f, 0, 0), new Vector3(0, 0, 0), goal + new Vector3(0.30f, -0.02f, 0.09f), goal + new Vector3(0.30f, -0.02f, -0.09f));
 
@@ -341,35 +315,34 @@ public static class RealScene
         var bl = prof.Add<Bloom>(true); bl.intensity.Override(0.25f); bl.threshold.Override(1.0f);
         var vg = prof.Add<Vignette>(true); vg.intensity.Override(0.22f);
         var ca = prof.Add<ColorAdjustments>(true); ca.postExposure.Override(float.Parse(Arg("-realExposure", "0.5"))); ca.contrast.Override(8f); ca.saturation.Override(-4f);
-        AssetDatabase.DeleteAsset(A + "PostProfile.asset");
         AssetDatabase.CreateAsset(prof, A + "PostProfile.asset");
-        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (traj.kind == "can" ? "RealCanHandover" : toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (give ? "RealCanGive" : toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
 
         var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); rt.antiAliasing = 4; var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
         int lead = 20, hold = 70, total = Mathf.Min(maxFrames, lead + traj.nframes + hold); int stride = maxFrames < 1000 ? Mathf.Max(1, (lead + traj.nframes + hold) / maxFrames) : 1;
-        Vector3 look = toPalm ? new Vector3(0.48f, 0.88f, 0) : new Vector3(0.36f, 0.98f, 0);
-        Shader.WarmupAllShaders();
+        Vector3 look = give ? new Vector3(0.50f, 0.90f, 0) : toPalm ? new Vector3(0.48f, 0.88f, 0) : new Vector3(0.36f, 0.98f, 0);
         for (int f = 0; f < total; f++)
         {
-            int ff = f * stride; if (Arg("-realPose", "") == "final") ff = lead + traj.nframes + hold - 1; int k = Mathf.Clamp(ff - lead, 0, traj.nframes - 1);
+            int ff = f * stride; int k = Mathf.Clamp(ff - lead, 0, traj.nframes - 1);
             for (int i = 0; i < traj.nbodies; i++)
             {
                 int o = (k * traj.nbodies + i) * 7;
                 bodies[i].SetPositionAndRotation(new Vector3(traj.data[o], traj.data[o + 1], traj.data[o + 2]), new Quaternion(traj.data[o + 3], traj.data[o + 4], traj.data[o + 5], traj.data[o + 6]));
             }
+            if (give)
+            {
+                int oh = (k * traj.nbodies + nRobot) * 7; Vector3 hp = new Vector3(traj.data[oh], traj.data[oh + 1], traj.data[oh + 2]);
+                float reach = Mathf.InverseLerp(0.56f, 0.33f, hp.x); PoseRig(hp + wristOff, Mathf.Lerp(float.Parse(Arg("-realLeanBack", "8")), float.Parse(Arg("-realLeanFwd", "42")), reach));
+                if (f % 100 == 0 || f == total - 1) Debug.Log("REAL dbg f" + f + " palm " + hp.ToString("F3") + " can " + bodies[traj.nbodies - 1].position.ToString("F3") + " wrist " + rig.hand.position.ToString("F3") + " finger " + rig.f2.position.ToString("F3") + " scale " + rig.root.lossyScale.x.ToString("F3"));
+            }
             float u = ff / (float)(lead + traj.nframes + hold);
             camGo.transform.position = new Vector3(Mathf.Lerp(0.15f, 0.55f, u), Mathf.Lerp(1.38f, 1.30f, u), Mathf.Lerp(-2.75f, -2.45f, u)); camGo.transform.LookAt(look);
-            if (Arg("-realShot", "wide") == "close") { camGo.transform.position = new Vector3(.60f, 1.25f, -1.25f); camGo.transform.LookAt(new Vector3(.30f, 1.02f, 0)); cam.fieldOfView = 32; }
             if (Arg("-realDebug", "") == "front") { camGo.transform.position = new Vector3(0.75f, 1.15f, -0.45f); camGo.transform.LookAt(new Vector3(0, 1.05f, 0)); }
-            cam.targetTexture = rt;
-            // URP's first renders can use stale material bindings after batch imports.
-            // Warm the exact scene/camera before saving frame zero.
-            if (f == 0) for (int warm = 0; warm < 16; warm++) cam.Render();
-            cam.Render();
+            cam.targetTexture = rt; cam.Render();
             RenderTexture.active = rt; tex.ReadPixels(new Rect(0, 0, W, H), 0, 0); tex.Apply(); RenderTexture.active = null;
             File.WriteAllBytes(Path.Combine(outDir, "f_" + f.ToString("D4") + ".jpg"), tex.EncodeToJPG(95));
         }
-        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (traj.kind == "can" ? "RealCanHandover" : toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (give ? "RealCanGive" : toPalm ? "RealBottleHandover" : "RealHandover") + ".unity");
         Debug.Log("REAL rendered " + total + " frames to " + outDir);
         EditorApplication.Exit(0);
     }

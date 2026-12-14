@@ -7,6 +7,22 @@ episode 0, scripted controller) played back at half speed inside a furnished Uni
 236 frames, rendered in Unity 6 (URP) batch mode by `RealScene.cs`. The renderer does not use Kinema or Domain Randomizer at render time; the motion itself was simulated
 with Kinema's environment and exported as body poses. The local project may have those packages installed.
 
+## Drink can handed to a person whose hand moves (latest)
+
+![still](still_can.jpg)
+
+`g1_cola_can_handover_real_scene.mp4`: one successful episode of `nist_arena/can_give_g1` (seed 42, episode 0),
+475 frames. The robot lifts a 330 ml can; the person's hand reaches in under it, takes it and draws back.
+
+- The hand's motion is the simulation's: the avatar's right arm is re-solved every frame so her palm follows the
+  simulated hand (wrist within 4 cm of its target at full reach, within 1.5 cm otherwise), and she leans in as
+  she reaches. The simulated hand is a cupped plate; her fingers do not close on the can.
+- The can is modelled to the physics cylinder's size (66 x 122 mm). Its label (`cola_label.png`) is a generic
+  design drawn by script; it is not a real brand's artwork.
+- Her other arm, her legs and her head are a fixed pose. Furniture has no physics.
+- Rebuild: step 3 with two more arguments, `give traj_give`; step 4 with `-realTraj traj_give`; put
+  `cola_label.png` at `Assets/Real/Can/label.png`.
+
 ## Bottle handed to a seated person
 
 ![still](still_bottle.jpg)
