@@ -30,6 +30,11 @@ All times PST, Sunday Dec 13 2026. Add an entry at the top whenever you push: wh
 - Verified: both compile (`taskdef inspect`); a 3-iteration training run completes. Not verified: that success is reachable; not run through `check_arena_export.py` or hbench.
 - 8 seeds of the pick-up task training on Jason's Mac (CPU), 0% success at iteration 170 of 600. MuJoCo Warp needs CUDA, which this Mac lacks; anyone with a Nebius GPU box can train with `--backend mjwarp --device cuda --envs 4096`.
 
+## 16:50 Nebius H200: cross-machine reproducibility + GPU throughput (Lane C)
+- Cross-machine (Mac arm64 -> Linux x86 Xeon): 568/595 trials bit-exact, 595/595 identical outcomes; drift only in final-state hashes of chaotic tasks. Details `docs/nebius/README.md`.
+- Kinema GPU physics (MuJoCo Warp, H200) on the Unity drawer task: 126,502 env steps/s at 4,096 envs vs best CPU 10,276 (12.3x); GPU slower than CPU for 1 env.
+- VM stopped. verify's cross-machine note no longer says 'Unity physics'.
+
 ## 16:15 Drink hand-over for the physical G1 (Lane C)
 - `hbench/handover_plan.py`: IK on the G1-with-hands model (pelvis fixed): pre-grasp, grasp, lift, hand-over, retract; all within 1 mm, no arm-to-body contact.
 - `hbench/adapters/g1_handover.py`: plays the waypoints at <= 0.5 rad/s (smoothstep). Real robot: right arm only via `rt/arm_sdk` with weight blend (Unitree's arm example gains kp 60/kd 1.5); legs stay with the stock controller. Optional Dex3 grip (`rt/dex3/right/cmd`, provisional close angles). Gates: GO, A to start, hold still until A (person has it), B abort with slow retract (not interruptible by a held B), SELECT releases arm_sdk, 20 s hold timeout; operator scores X/Y.

@@ -1,0 +1,10 @@
+== throughput (env steps/s)
+{"task": "/home/hbench/Documents/robohouse-hbench/nist_arena/drawer/task.yaml", "backend": "mujoco_cpu", "envs": 1, "steps": 200, "obs_dim": 27, "action_dim": 7, "seconds": 0.677, "env_steps_per_s": 295, "terminated": 0, "truncated": 0}
+{"task": "/home/hbench/Documents/robohouse-hbench/nist_arena/drawer/task.yaml", "backend": "mujoco_cpu", "envs": 64, "steps": 200, "obs_dim": 27, "action_dim": 7, "seconds": 2.091, "env_steps_per_s": 6121, "terminated": 0, "truncated": 44}
+{"task": "/home/hbench/Documents/robohouse-hbench/nist_arena/drawer/task.yaml", "backend": "mujoco_cpu", "envs": 1024, "steps": 200, "obs_dim": 27, "action_dim": 7, "seconds": 19.93, "env_steps_per_s": 10276, "terminated": 0, "truncated": 687}
+{"task": "/home/hbench/Documents/robohouse-hbench/nist_arena/drawer/task.yaml", "backend": "mjwarp", "envs": 1, "steps": 200, "obs_dim": 27, "action_dim": 7, "seconds": 1.076, "env_steps_per_s": 186, "terminated": 0, "truncated": 0}
+{"task": "/home/hbench/Documents/robohouse-hbench/nist_arena/drawer/task.yaml", "backend": "mjwarp", "envs": 64, "steps": 200, "obs_dim": 27, "action_dim": 7, "seconds": 2.165, "env_steps_per_s": 5912, "terminated": 0, "truncated": 44}
+{"task": "/home/hbench/Documents/robohouse-hbench/nist_arena/drawer/task.yaml", "backend": "mjwarp", "envs": 1024, "steps": 200, "obs_dim": 27, "action_dim": 7, "seconds": 4.416, "env_steps_per_s": 46379, "terminated": 0, "truncated": 687}
+{"task": "/home/hbench/Documents/robohouse-hbench/nist_arena/drawer/task.yaml", "backend": "mjwarp", "envs": 4096, "steps": 200, "obs_dim": 27, "action_dim": 7, "seconds": 6.476, "env_steps_per_s": 126502, "terminated": 2, "truncated": 2785}
+== same policy, two engines (drawer strong, v2_drawer_strong)
+GPU_DONE

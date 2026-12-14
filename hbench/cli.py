@@ -162,8 +162,8 @@ def cmd_verify(a) -> int:
     same = bool(out["platform"]) and out["platform"].get("os") == orig.get("os") and out["platform"].get("cpu") == orig.get("cpu")
     out["same_machine_as_run"] = same
     if not same:
-        print("NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed "
-              "deterministic for the same build on the same machine, so drift here may be legitimate.")
+        print("NOTE: verifying on a different OS/CPU than the original run. Physics engines and policy inference are "
+              "only guaranteed bit-identical for the same build on the same machine, so drift here may be legitimate.")
     (run_dir / "verify.json").write_text(json.dumps(out, indent=2))
     n_bad = len({(x["task_id"], x["trial_index"]) for x in drifted})
     print(f"\n{reproduced} of {checked} trials reproduced exactly" + (f", {n_bad} drifted" if n_bad else ""))

@@ -1,0 +1,29 @@
+== examples/g1_walk/g1_walk-g1_walk-rl_walk_0.5-20261213-132734/
+  DRIFT  walk_push          trial 11 seed 40039      state_hash  91ad50c21e9c -> 75fbf0429445
+  DRIFT  walk_push          trial 12 seed 40040      state_hash  0548f13b5127 -> f75a9fc57b69
+NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed deterministic for the same build on the same machine, so drift here may be legitimate.
+185 of 200 trials reproduced exactly, 15 drifted
+== examples/g1_walk/g1_walk-g1_walk-rl_walk_0.8-20261213-132758/
+  DRIFT  step_field         trial 30 seed 30051      state_hash  396e00d32f83 -> adfddd69e617
+  DRIFT  step_field         trial 34 seed 30055      state_hash  f48cf4242262 -> 01700f9f24ea
+NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed deterministic for the same build on the same machine, so drift here may be legitimate.
+189 of 200 trials reproduced exactly, 11 drifted
+== examples/mujoco_g1/mujoco_g1-mujoco_g1-hold_soft-20261213-122956/
+NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed deterministic for the same build on the same machine, so drift here may be legitimate.
+80 of 80 trials reproduced exactly
+== examples/mujoco_g1/mujoco_g1-mujoco_g1-hold_stiff-20261213-120840/
+NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed deterministic for the same build on the same machine, so drift here may be legitimate.
+80 of 80 trials reproduced exactly
+== examples/g1_walk_videos/g1_walk-g1_walk-rl_walk_0.5-20261213-125811/
+  DRIFT  step_field         trial 0  seed 30021      state_hash  bdb97049adef -> 421c57b88623
+NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed deterministic for the same build on the same machine, so drift here may be legitimate.
+14 of 15 trials reproduced exactly, 1 drifted
+== examples/g1_real/g1_real-g1_real-real_walk_0.3-20261213-155012/
+NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed deterministic for the same build on the same machine, so drift here may be legitimate.
+15 of 15 trials reproduced exactly
+== examples/g1_handover/g1_handover-g1_handover-scripted_handover_ik-20261213-160659/
+NOTE: verifying on a different OS/CPU than the original run. Unity physics is only guaranteed deterministic for the same build on the same machine, so drift here may be legitimate.
+5 of 5 trials reproduced exactly
+XREPRO_DONE
+NVIDIA H200, 580.196.07
+Model name:                              Intel(R) Xeon(R) Platinum 8468
